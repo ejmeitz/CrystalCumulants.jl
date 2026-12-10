@@ -5,7 +5,8 @@
     15
   ],
   "ordinate": "raw elapsed wall time in seconds",
-  "abscissa": "atoms in computational cell",
+  "abscissa": "atoms in primitive cell",
+  "publication_plan": "candidates/candidate_plan.json",
   "color": "measured N_IBZ",
   "normalize_times": false,
   "graphene": false,
@@ -36,7 +37,7 @@
       "atoms": 4,
       "primitive_atoms": 1,
       "source": "data/existing/LJ_Argon_80K",
-      "status": "periodic_IFC_remapping_pending"
+      "status": "removed_from_future_comparison_preserve_historical_results"
     },
     {
       "name": "GaN_wurtzite",

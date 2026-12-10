@@ -4,8 +4,9 @@
   "benchmark_workers": 40,
   "benchmark_authorized": true,
   "campaign_status": "complete",
-  "removed_future_case": "SW_Si_conventional",
-  "selected_benchmark_cases": ["LJ_Ar_primitive", "SW_Si_primitive", "LJ_Ar_conventional", "GaN_wurtzite", "beta_Zr", "MgO", "LiCoO2", "SnSe", "LJ_Ne_primitive"],
+  "removed_future_cases": ["SW_Si_conventional", "LJ_Ar_conventional"],
+  "publication_folder": "publication",
+  "selected_benchmark_cases": ["LJ_Ar_primitive", "SW_Si_primitive", "GaN_wurtzite", "beta_Zr", "MgO", "LiCoO2", "SnSe", "LJ_Ne_primitive"],
   "cases": [
     {"name": "beta_Zr", "primitive_atoms": 1, "space_group": 229, "n_ibz": 120, "status": "fit_validated_benchmark_complete", "priority": "selected"},
     {"name": "MgO", "primitive_atoms": 2, "space_group": 225, "n_ibz": 120, "status": "fit_validated_benchmark_complete", "priority": "selected"},

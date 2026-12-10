@@ -1,0 +1,23 @@
+{
+  "fit": {
+    "mpi_ranks": 8,
+    "elapsed_seconds": 245.7293198108673,
+    "stride": 2,
+    "status": "fit_completed_pending_rank_and_spectrum_validation",
+    "case": "MgO",
+    "cutoffs_A": [
+      100.0,
+      4.4,
+      3.2
+    ]
+  },
+  "total_equations": 388800,
+  "cumulative_parameters": {
+    "2": 33,
+    "3": 149,
+    "4": 408
+  },
+  "solver_rank_note": "TDEP completed without reported rank failure; explicit numerical matrix rank was not printed.",
+  "force_diagnostics": "rms          rms(res)     std(res)     R^2(res)     normalized std(res)\n          input:     0.995419     0.995419     0.574706     -            -\n   second order:     0.978983     0.180145     0.104007     0.967248     0.180974             <-- anharmonicity measure\n    third order:     0.161661     0.079486     0.045891     0.993624     0.079852\n   fourth order:     0.047240     0.063925     0.036907     0.995876     0.064219",
+  "log_sha256": "8f06c70b61c3e98e8663316c7dba4c5f8efeb801e2531c5a79af8214798dcb25"
+}

@@ -9,12 +9,12 @@ reviewed status and measurement limitations. No per-worker thread pinning or
 pinning dependency is included in the accepted implementation. The one-off
 pinning diagnostic is retained as results only, not a production protocol.
 
-The next dataset assessment is in [candidates/README.md](candidates/README.md).
-Eight-atom conventional silicon has been removed from the planned comparison;
-its old measurements remain archived. The current nine-case campaign is run by
-`candidates/run_selected.py`; its results and figures live in `candidates/final/`.
-It adds beta-Zr, MgO, LiCoO2, SnSe and the existing neon fixture to the four
-retained original cases. CsPbBr3 is deferred.
+The current publication package is [candidates/publication/](candidates/publication/README.md):
+eight primitive-cell datasets, self-contained plotting code, large-font figures
+and empirical trend guides. Both conventional-cell cases are excluded; CsPbBr3
+is deferred. The complete historical nine-case campaign remains archived under
+`candidates/final/`. Future runs use the selected eight cases in
+`candidates/run_selected.py`. Preparation details are in [candidates/README.md](candidates/README.md).
 
 The campaign sections below describe the original baseline setup. That campaign
 was stopped before completion; its partial plot is not a final optimized scaling

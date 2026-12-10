@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,os,subprocess,sys,time
 ROOT=Path(__file__).resolve().parent
 VALIDATED=ROOT.parent/'optimizations/branch_validation'
-CASES=['LJ_Ar_primitive','SW_Si_primitive','LJ_Ar_conventional','GaN_wurtzite','beta_Zr','MgO','LiCoO2','SnSe','LJ_Ne_primitive']
+CASES=['LJ_Ar_primitive','SW_Si_primitive','GaN_wurtzite','beta_Zr','MgO','LiCoO2','SnSe','LJ_Ne_primitive']
 def cpu():
     v=list(map(int,Path('/proc/stat').read_text().splitlines()[0].split()[1:9]))
     return sum(v),v[3]+v[4]

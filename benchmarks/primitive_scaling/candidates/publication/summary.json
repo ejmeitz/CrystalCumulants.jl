@@ -1,0 +1,343 @@
+{
+  "cases": [
+    "LJ_Ar_primitive",
+    "LJ_Ne_primitive",
+    "beta_Zr",
+    "SW_Si_primitive",
+    "MgO",
+    "GaN_wurtzite",
+    "LiCoO2",
+    "SnSe"
+  ],
+  "rows": [
+    {
+      "case": "LJ_Ar_primitive",
+      "kernel": "F1",
+      "n": 1,
+      "n_ibz": 120,
+      "mean_seconds": 2.879855363666666,
+      "std_seconds": 0.05861468599910476,
+      "repetitions_seconds": [
+        2.946794758,
+        2.837724285,
+        2.855047048
+      ],
+      "interaction_blocks": [
+        79,
+        2935,
+        1255
+      ]
+    },
+    {
+      "case": "LJ_Ar_primitive",
+      "kernel": "F2",
+      "n": 1,
+      "n_ibz": 120,
+      "mean_seconds": 3.5998186826666667,
+      "std_seconds": 0.037557091329826875,
+      "repetitions_seconds": [
+        3.642868525,
+        3.582829003,
+        3.57375852
+      ],
+      "interaction_blocks": [
+        79,
+        2935,
+        1255
+      ]
+    },
+    {
+      "case": "LJ_Ne_primitive",
+      "kernel": "F1",
+      "n": 1,
+      "n_ibz": 120,
+      "mean_seconds": 0.9200091810000001,
+      "std_seconds": 0.02059243247296081,
+      "repetitions_seconds": [
+        0.918665431,
+        0.900121532,
+        0.94124058
+      ],
+      "interaction_blocks": [
+        55,
+        1423,
+        421
+      ]
+    },
+    {
+      "case": "LJ_Ne_primitive",
+      "kernel": "F2",
+      "n": 1,
+      "n_ibz": 120,
+      "mean_seconds": 1.8370739276666666,
+      "std_seconds": 0.009781662495282518,
+      "repetitions_seconds": [
+        1.830109798,
+        1.84825707,
+        1.832854915
+      ],
+      "interaction_blocks": [
+        55,
+        1423,
+        421
+      ]
+    },
+    {
+      "case": "beta_Zr",
+      "kernel": "F1",
+      "n": 1,
+      "n_ibz": 120,
+      "mean_seconds": 1.4880598196666668,
+      "std_seconds": 0.04724008755071121,
+      "repetitions_seconds": [
+        1.453666862,
+        1.468589294,
+        1.541923303
+      ],
+      "interaction_blocks": [
+        59,
+        343,
+        675
+      ]
+    },
+    {
+      "case": "beta_Zr",
+      "kernel": "F2",
+      "n": 1,
+      "n_ibz": 120,
+      "mean_seconds": 1.2044019673333333,
+      "std_seconds": 0.0059212799407746645,
+      "repetitions_seconds": [
+        1.202726037,
+        1.199499288,
+        1.210980577
+      ],
+      "interaction_blocks": [
+        59,
+        343,
+        675
+      ]
+    },
+    {
+      "case": "SW_Si_primitive",
+      "kernel": "F1",
+      "n": 2,
+      "n_ibz": 120,
+      "mean_seconds": 3.5665400359999997,
+      "std_seconds": 0.023732767444969022,
+      "repetitions_seconds": [
+        3.540917096,
+        3.57093468,
+        3.587768332
+      ],
+      "interaction_blocks": [
+        34,
+        266,
+        1522
+      ]
+    },
+    {
+      "case": "SW_Si_primitive",
+      "kernel": "F2",
+      "n": 2,
+      "n_ibz": 120,
+      "mean_seconds": 4.667630102666666,
+      "std_seconds": 0.032036122759159215,
+      "repetitions_seconds": [
+        4.703919146,
+        4.655701863,
+        4.643269299
+      ],
+      "interaction_blocks": [
+        34,
+        266,
+        1522
+      ]
+    },
+    {
+      "case": "MgO",
+      "kernel": "F1",
+      "n": 2,
+      "n_ibz": 120,
+      "mean_seconds": 5.458405958333333,
+      "std_seconds": 0.08622294486454536,
+      "repetitions_seconds": [
+        5.370026002,
+        5.462895386,
+        5.542296487
+      ],
+      "interaction_blocks": [
+        186,
+        1046,
+        2318
+      ]
+    },
+    {
+      "case": "MgO",
+      "kernel": "F2",
+      "n": 2,
+      "n_ibz": 120,
+      "mean_seconds": 4.419501487,
+      "std_seconds": 0.008809992968797524,
+      "repetitions_seconds": [
+        4.421068038,
+        4.427423119,
+        4.410013304
+      ],
+      "interaction_blocks": [
+        186,
+        1046,
+        2318
+      ]
+    },
+    {
+      "case": "GaN_wurtzite",
+      "kernel": "F1",
+      "n": 4,
+      "n_ibz": 216,
+      "mean_seconds": 19.145229219666668,
+      "std_seconds": 0.05065473216838217,
+      "repetitions_seconds": [
+        19.200510488,
+        19.101039026,
+        19.134138145
+      ],
+      "interaction_blocks": [
+        200,
+        1444,
+        3936
+      ]
+    },
+    {
+      "case": "GaN_wurtzite",
+      "kernel": "F2",
+      "n": 4,
+      "n_ibz": 216,
+      "mean_seconds": 15.576545665333333,
+      "std_seconds": 0.014503753188404626,
+      "repetitions_seconds": [
+        15.591727285,
+        15.57507839,
+        15.562831321
+      ],
+      "interaction_blocks": [
+        200,
+        1444,
+        3936
+      ]
+    },
+    {
+      "case": "LiCoO2",
+      "kernel": "F1",
+      "n": 4,
+      "n_ibz": 344,
+      "mean_seconds": 34.305336839333336,
+      "std_seconds": 0.2909282244287357,
+      "repetitions_seconds": [
+        33.978752207,
+        34.53679139,
+        34.400466921
+      ],
+      "interaction_blocks": [
+        602,
+        1372,
+        4636
+      ]
+    },
+    {
+      "case": "LiCoO2",
+      "kernel": "F2",
+      "n": 4,
+      "n_ibz": 344,
+      "mean_seconds": 23.179618199666667,
+      "std_seconds": 0.04502581170523137,
+      "repetitions_seconds": [
+        23.218414614,
+        23.190194188,
+        23.130245797
+      ],
+      "interaction_blocks": [
+        602,
+        1372,
+        4636
+      ]
+    },
+    {
+      "case": "SnSe",
+      "kernel": "F1",
+      "n": 8,
+      "n_ibz": 512,
+      "mean_seconds": 311.71772246266664,
+      "std_seconds": 62.7691229652931,
+      "repetitions_seconds": [
+        240.832550697,
+        360.253517106,
+        334.067099585
+      ],
+      "interaction_blocks": [
+        664,
+        7280,
+        7600
+      ]
+    },
+    {
+      "case": "SnSe",
+      "kernel": "F2",
+      "n": 8,
+      "n_ibz": 512,
+      "mean_seconds": 155.91368012566667,
+      "std_seconds": 0.1916547750099822,
+      "repetitions_seconds": [
+        156.057424891,
+        155.987528828,
+        155.696086658
+      ],
+      "interaction_blocks": [
+        664,
+        7280,
+        7600
+      ]
+    }
+  ],
+  "trends": {
+    "F1": {
+      "empirical_exponent": 2.36170448431761,
+      "empirical_prefactor_seconds": 1.2581230310491738,
+      "log_space_r_squared": 0.9274047668877606,
+      "exponent_equal_weight_per_size": 2.5411274712896654,
+      "guide_exponent": 2.36170448431761,
+      "guide_prefactor_seconds": 1.2581230310491738,
+      "observations": 8,
+      "fit_definition": "Unweighted least squares of log(mean wall seconds) on log(primitive atoms); one observation per material.",
+      "interpretation": "Descriptive guide for heterogeneous datasets, not an asymptotic complexity estimate; no normalization by N_IBZ or atoms."
+    },
+    "F2": {
+      "empirical_exponent": 1.9356653792433964,
+      "empirical_prefactor_seconds": 1.641473033649814,
+      "log_space_r_squared": 0.9191672977279669,
+      "exponent_equal_weight_per_size": 2.0924917447886346,
+      "guide_exponent": 1.9356653792433964,
+      "guide_prefactor_seconds": 1.641473033649814,
+      "observations": 8,
+      "fit_definition": "Unweighted least squares of log(mean wall seconds) on log(primitive atoms); one observation per material.",
+      "interpretation": "Descriptive guide for heterogeneous datasets, not an asymptotic complexity estimate; no normalization by N_IBZ or atoms."
+    }
+  },
+  "guide_shown": true,
+  "guide_type": "empirical",
+  "full_mesh": [
+    15,
+    15,
+    15
+  ],
+  "workers": 40,
+  "blas_threads": 1,
+  "quantum": true,
+  "repetitions": 3,
+  "error_bars": "Sample standard deviation of three warmed runs; all runs retained.",
+  "software": {
+    "python": "3.13.14",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.1"
+  }
+}

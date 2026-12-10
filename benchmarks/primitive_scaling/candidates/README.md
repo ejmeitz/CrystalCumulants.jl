@@ -1,5 +1,10 @@
 # Additional IFC timing datasets
 
+**Current paper figure:** [publication/README.md](publication/README.md) contains
+the self-contained eight-primitive-cell package, plotting code and camera-ready
+figures. The conventional LJ point has been removed. The nine-case outputs
+described below are the preserved historical campaign, not the current figure.
+
 Prepared 2026-12-09. Four strong candidates and one conditional candidate are staged on gpu02 at:
 
 `/home/emeitz/repos/cumulant-scaling-20261209/candidates`

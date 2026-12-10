@@ -1,3 +1,4 @@
 {
+  "LJ_Ar_conventional": "Removed from future comparisons at the user's request. Preserve historical timings; the current publication figure contains only primitive cells.",
   "SW_Si_conventional": "Removed from the planned comparison at the user's request. Preserve historical optimized timings and diagnostics for provenance; do not queue or include in the new scaling sweep. SnSe is the candidate true eight-atom primitive-cell replacement."
 }

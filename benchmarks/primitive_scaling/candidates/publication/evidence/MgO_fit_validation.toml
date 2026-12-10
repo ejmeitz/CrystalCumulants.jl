@@ -1,0 +1,12 @@
+skipped_modes = 3
+scope = "Nonpolar timing inputs; physical cutoff convergence not established"
+negative_modes = 0
+atoms = 2
+full_mesh = [15, 15, 15]
+interaction_blocks = [186, 1046, 2318]
+actual_cutoffs_A = [5.99472801225918, 4.238912828852918, 2.997364006156049]
+fit_elapsed_seconds = 245.7293198108673
+passed = true
+case = "MgO"
+ifc2_acoustic_sum_relative_residual = 3.5989817850462223e-16
+n_ibz = 120
