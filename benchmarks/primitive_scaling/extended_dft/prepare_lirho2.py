@@ -3,7 +3,8 @@ from pathlib import Path
 import hashlib, json, os, shutil, subprocess, sys, tarfile, time, tomllib
 
 ROOT = Path(__file__).resolve().parent
-NAME = 'LiRhO2'
+NAME = sys.argv[1] if len(sys.argv)>1 else 'LiRhO2'
+MP_ID = {'LiRhO2':'14476','Ca2NH':'24119'}[NAME]
 PYTHON = '/home/emeitz/repos/neon-ti-sweep-20261209/.venv/bin/python'
 JULIA = '/home/emeitz/.juliaup/bin/julia'
 
@@ -41,13 +42,13 @@ def main():
             with archive.open('rb') as f: assert hashlib.file_digest(f,'md5').hexdigest()==expected
             with tarfile.open(archive) as tar:
                 for member in tar:
-                    if not member.isfile() or member.name.split('/')[-2]!='14476': continue
+                    if not member.isfile() or member.name.split('/')[-2]!=MP_ID: continue
                     dest=raw/Path(member.name).name
                     assert not dest.exists(), f'Preserve existing source: {dest}'
                     with tar.extractfile(member) as src,dest.open('wb') as out: shutil.copyfileobj(src,out)
                     files.append(dict(archive=filename,member=member.name,sha256=hashlib.sha256(dest.read_bytes()).hexdigest()))
         assert all((raw/f).exists() for f in ['FORCE_CONSTANTS_2ND','FORCE_CONSTANTS_3RD','FORCE_CONSTANTS_4TH','sc.txt'])
-        provenance=dict(case=NAME,mp_id='mp-14476',source='https://doi.org/10.5281/zenodo.17247230',
+        provenance=dict(case=NAME,mp_id='mp-'+MP_ID,source='https://doi.org/10.5281/zenodo.17247230',
                         license='CC BY 4.0',method='Published VASP/PBEsol and CSLD IFCs; conversion only, no new fit',files=files)
         (base/'provenance.json').write_text(json.dumps(provenance,indent=2)+'\n')
         env=os.environ.copy(); env.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',JULIA_NUM_THREADS='4')
