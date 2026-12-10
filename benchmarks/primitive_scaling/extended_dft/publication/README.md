@@ -14,3 +14,7 @@ Run `python plot.py` with Python 3.11+, NumPy and Matplotlib. All plotting input
 
 gpu02 directory: `/home/emeitz/repos/cumulant-scaling-20261209/extended_dft/publication/`.
 Source provenance and full IFC validation are in `../final/` and the material folders. `evidence/` records node-idleness checks, hardware, source hashes and the combined measurement audit.
+
+## Memory measurements
+
+`memory_summary.md` and `memory_summary.json` report each material's maximum saved Linux VmHWM (peak resident set), in GiB and bytes. Every raw timing record also saves VmRSS after the call and Julia's allocated_bytes during the call. VmHWM is a whole-process high-water mark including setup, compilation, any reference checks, warmup, and both kernels; it cannot be attributed independently to F1 or F2. The process uses shared-memory Julia workers, so do not multiply its resident memory by 40. Julia allocated_bytes is cumulative allocation traffic, not peak memory. Virtual memory reservation (VmPeak) is not the RAM footprint being reported.

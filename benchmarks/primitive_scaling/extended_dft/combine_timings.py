@@ -1,6 +1,7 @@
 """Audit and combine eight historical and nine new cases without altering data."""
 from pathlib import Path
 import json,hashlib,shutil,subprocess,sys,tomllib,zipfile
+from memory_summary import build_report
 ROOT=Path(__file__).resolve().parent
 NEW=['BeTe','CaF2','LiYS2','Li4NCl','Cu3VSe4','CuAlSe2','Rb2AlTlH6','MgAl2O4','CuSbS2']
 OLD=['LJ_Ar_primitive','LJ_Ne_primitive','beta_Zr','SW_Si_primitive','MgO','GaN_wurtzite','LiCoO2','SnSe']
@@ -8,10 +9,11 @@ def main():
     pub=ROOT/'publication';data=pub/'data';evidence=pub/'evidence'
     data.mkdir(exist_ok=True);evidence.mkdir(exist_ok=True)
     original=ROOT.parent/'candidates/publication'
-    reference_hashes=None;audit=[]
+    reference_hashes=None;audit=[];documents=[]
     for name in OLD+NEW:
         src=(original/'data' if name in OLD else ROOT/'timings')/f'{name}.toml'
         d=tomllib.loads(src.read_text())
+        documents.append((name,d))
         assert d['status']=='complete' and len(d['records'])==6
         assert d['atoms']==d['primitive_atoms'] and d['full_mesh']==[15]*3
         assert d['threads']==40 and d['blas_threads']==1
@@ -36,6 +38,14 @@ def main():
     (evidence/'audit.json').write_text(json.dumps(dict(cases=audit,source_sha256=reference_hashes),indent=2)+'\n')
     subprocess.run([sys.executable,str(pub/'plot.py')],check=True)
     summary=json.loads((pub/'summary.json').read_text());sw=summary['software']
+    memory=build_report(documents)
+    (pub/'memory_summary.json').write_text(json.dumps(memory,indent=2)+'\n')
+    lines=['# Peak process memory','',memory['interpretation'],'',
+           '| Material | Primitive atoms | Peak resident memory (GiB) |',
+           '|---|---:|---:|']
+    lines.extend(f"| {r['case']} | {r['n_primitive']} | {r['peak_process_rss_GiB']:.3f} |" for r in memory['rows'])
+    lines+=['',memory['allocations_note'],'']
+    (pub/'memory_summary.md').write_text('\n'.join(lines))
     (pub/'requirements.lock.txt').write_text(f"# Python {sw['python']}\nnumpy=={sw['numpy']}\nmatplotlib=={sw['matplotlib']}\n")
     paths=[p for p in sorted(pub.rglob('*')) if p.is_file() and p.name!='sha256.json' and '__pycache__' not in p.parts]
     manifest={p.relative_to(pub).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
