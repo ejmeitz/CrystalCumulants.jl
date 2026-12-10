@@ -1,0 +1,23 @@
+{
+  "fit": {
+    "mpi_ranks": 8,
+    "elapsed_seconds": 71.81055092811584,
+    "stride": 4,
+    "status": "fit_completed_pending_rank_and_spectrum_validation",
+    "case": "beta_Zr",
+    "cutoffs_A": [
+      100.0,
+      5.2,
+      3.7
+    ]
+  },
+  "total_equations": 196608,
+  "cumulative_parameters": {
+    "2": 13,
+    "3": 53,
+    "4": 136
+  },
+  "solver_rank_note": "TDEP completed without reported rank failure; explicit numerical matrix rank was not printed.",
+  "force_diagnostics": "rms          rms(res)     std(res)     R^2(res)     normalized std(res)\n          input:     2.837833     2.837833     1.638424     -            -\n   second order:     1.268069     2.538759     1.465753     0.199670     0.894612             <-- anharmonicity measure\n    third order:     0.572664     2.473328     1.427977     0.240391     0.871555\n   fourth order:     0.348579     2.448641     1.413724     0.255479     0.862856",
+  "log_sha256": "2d79198043ffab5efb4d03a157ccf6d8946b1be6620a7c47eb6e78ff2249ab62"
+}

@@ -11,7 +11,10 @@ pinning diagnostic is retained as results only, not a production protocol.
 
 The next dataset assessment is in [candidates/README.md](candidates/README.md).
 Eight-atom conventional silicon has been removed from the planned comparison;
-its old measurements remain archived. No new full benchmark sweep has started.
+its old measurements remain archived. The current nine-case campaign is run by
+`candidates/run_selected.py`; its results and figures live in `candidates/final/`.
+It adds beta-Zr, MgO, LiCoO2, SnSe and the existing neon fixture to the four
+retained original cases. CsPbBr3 is deferred.
 
 The campaign sections below describe the original baseline setup. That campaign
 was stopped before completion; its partial plot is not a final optimized scaling

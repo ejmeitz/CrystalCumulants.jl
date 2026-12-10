@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-09",
+  "full_mesh": [15, 15, 15],
+  "benchmark_workers": 40,
+  "benchmark_authorized": true,
+  "campaign_status": "complete",
+  "removed_future_case": "SW_Si_conventional",
+  "selected_benchmark_cases": ["LJ_Ar_primitive", "SW_Si_primitive", "LJ_Ar_conventional", "GaN_wurtzite", "beta_Zr", "MgO", "LiCoO2", "SnSe", "LJ_Ne_primitive"],
+  "cases": [
+    {"name": "beta_Zr", "primitive_atoms": 1, "space_group": 229, "n_ibz": 120, "status": "fit_validated_benchmark_complete", "priority": "selected"},
+    {"name": "MgO", "primitive_atoms": 2, "space_group": 225, "n_ibz": 120, "status": "fit_validated_benchmark_complete", "priority": "selected"},
+    {"name": "LiCoO2", "primitive_atoms": 4, "space_group": 166, "n_ibz": 344, "status": "conversion_validated_benchmark_complete", "priority": "selected"},
+    {"name": "SnSe", "primitive_atoms": 8, "space_group": 62, "n_ibz": 512, "status": "conversion_validated_benchmark_complete", "priority": "selected"},
+    {"name": "CsPbBr3", "primitive_atoms": 10, "space_group": 127, "n_ibz": 288, "status": "deferred_by_user_do_not_run", "priority": "deferred"}
+  ]
+}

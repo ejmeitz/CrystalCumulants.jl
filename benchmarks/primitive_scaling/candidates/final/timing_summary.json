@@ -1,0 +1,446 @@
+{
+  "rows": [
+    {
+      "case": "LJ_Ar_primitive",
+      "kernel": "F1",
+      "atoms": 1,
+      "primitive_atoms": 1,
+      "n_ibz": 120,
+      "mean_seconds": 2.879855363666666,
+      "median_seconds": 2.855047048,
+      "std_seconds": 0.05861468599910476,
+      "repetitions_seconds": [
+        2.946794758,
+        2.837724285,
+        2.855047048
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 1660544.0,
+      "peak_RSS_bytes": 1973084160,
+      "interaction_blocks": [
+        79,
+        2935,
+        1255
+      ]
+    },
+    {
+      "case": "LJ_Ar_primitive",
+      "kernel": "F2",
+      "atoms": 1,
+      "primitive_atoms": 1,
+      "n_ibz": 120,
+      "mean_seconds": 3.5998186826666667,
+      "median_seconds": 3.582829003,
+      "std_seconds": 0.037557091329826875,
+      "repetitions_seconds": [
+        3.642868525,
+        3.582829003,
+        3.57375852
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 111865464.0,
+      "peak_RSS_bytes": 1989095424,
+      "interaction_blocks": [
+        79,
+        2935,
+        1255
+      ]
+    },
+    {
+      "case": "LJ_Ne_primitive",
+      "kernel": "F1",
+      "atoms": 1,
+      "primitive_atoms": 1,
+      "n_ibz": 120,
+      "mean_seconds": 0.9200091810000001,
+      "median_seconds": 0.918665431,
+      "std_seconds": 0.02059243247296081,
+      "repetitions_seconds": [
+        0.918665431,
+        0.900121532,
+        0.94124058
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 1660544.0,
+      "peak_RSS_bytes": 2040221696,
+      "interaction_blocks": [
+        55,
+        1423,
+        421
+      ]
+    },
+    {
+      "case": "LJ_Ne_primitive",
+      "kernel": "F2",
+      "atoms": 1,
+      "primitive_atoms": 1,
+      "n_ibz": 120,
+      "mean_seconds": 1.8370739276666666,
+      "median_seconds": 1.832854915,
+      "std_seconds": 0.009781662495282518,
+      "repetitions_seconds": [
+        1.830109798,
+        1.84825707,
+        1.832854915
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 111865464.0,
+      "peak_RSS_bytes": 2055942144,
+      "interaction_blocks": [
+        55,
+        1423,
+        421
+      ]
+    },
+    {
+      "case": "beta_Zr",
+      "kernel": "F1",
+      "atoms": 1,
+      "primitive_atoms": 1,
+      "n_ibz": 120,
+      "mean_seconds": 1.4880598196666668,
+      "median_seconds": 1.468589294,
+      "std_seconds": 0.04724008755071121,
+      "repetitions_seconds": [
+        1.453666862,
+        1.468589294,
+        1.541923303
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 1660544.0,
+      "peak_RSS_bytes": 2024849408,
+      "interaction_blocks": [
+        59,
+        343,
+        675
+      ]
+    },
+    {
+      "case": "beta_Zr",
+      "kernel": "F2",
+      "atoms": 1,
+      "primitive_atoms": 1,
+      "n_ibz": 120,
+      "mean_seconds": 1.2044019673333333,
+      "median_seconds": 1.202726037,
+      "std_seconds": 0.0059212799407746645,
+      "repetitions_seconds": [
+        1.202726037,
+        1.199499288,
+        1.210980577
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 111865864.0,
+      "peak_RSS_bytes": 2043285504,
+      "interaction_blocks": [
+        59,
+        343,
+        675
+      ]
+    },
+    {
+      "case": "SW_Si_primitive",
+      "kernel": "F1",
+      "atoms": 2,
+      "primitive_atoms": 2,
+      "n_ibz": 120,
+      "mean_seconds": 3.5665400359999997,
+      "median_seconds": 3.57093468,
+      "std_seconds": 0.023732767444969022,
+      "repetitions_seconds": [
+        3.540917096,
+        3.57093468,
+        3.587768332
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 6969077.333333333,
+      "peak_RSS_bytes": 2061533184,
+      "interaction_blocks": [
+        34,
+        266,
+        1522
+      ]
+    },
+    {
+      "case": "SW_Si_primitive",
+      "kernel": "F2",
+      "atoms": 2,
+      "primitive_atoms": 2,
+      "n_ibz": 120,
+      "mean_seconds": 4.667630102666666,
+      "median_seconds": 4.655701863,
+      "std_seconds": 0.032036122759159215,
+      "repetitions_seconds": [
+        4.703919146,
+        4.655701863,
+        4.643269299
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 116771992.0,
+      "peak_RSS_bytes": 2079940608,
+      "interaction_blocks": [
+        34,
+        266,
+        1522
+      ]
+    },
+    {
+      "case": "MgO",
+      "kernel": "F1",
+      "atoms": 2,
+      "primitive_atoms": 2,
+      "n_ibz": 120,
+      "mean_seconds": 5.458405958333333,
+      "median_seconds": 5.462895386,
+      "std_seconds": 0.08622294486454536,
+      "repetitions_seconds": [
+        5.370026002,
+        5.462895386,
+        5.542296487
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 6969872.0,
+      "peak_RSS_bytes": 2036596736,
+      "interaction_blocks": [
+        186,
+        1046,
+        2318
+      ]
+    },
+    {
+      "case": "MgO",
+      "kernel": "F2",
+      "atoms": 2,
+      "primitive_atoms": 2,
+      "n_ibz": 120,
+      "mean_seconds": 4.419501487,
+      "median_seconds": 4.421068038,
+      "std_seconds": 0.008809992968797524,
+      "repetitions_seconds": [
+        4.421068038,
+        4.427423119,
+        4.410013304
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 116771192.0,
+      "peak_RSS_bytes": 2053410816,
+      "interaction_blocks": [
+        186,
+        1046,
+        2318
+      ]
+    },
+    {
+      "case": "LJ_Ar_conventional",
+      "kernel": "F1",
+      "atoms": 4,
+      "primitive_atoms": 1,
+      "n_ibz": 120,
+      "mean_seconds": 12.733330878000002,
+      "median_seconds": 12.740437534,
+      "std_seconds": 0.046337136084441,
+      "repetitions_seconds": [
+        12.683850959,
+        12.775704141,
+        12.740437534
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 37537978.666666664,
+      "peak_RSS_bytes": 2099113984,
+      "interaction_blocks": [
+        316,
+        11740,
+        5020
+      ]
+    },
+    {
+      "case": "LJ_Ar_conventional",
+      "kernel": "F2",
+      "atoms": 4,
+      "primitive_atoms": 1,
+      "n_ibz": 120,
+      "mean_seconds": 17.552290258666662,
+      "median_seconds": 17.539397501,
+      "std_seconds": 0.039573446127677575,
+      "repetitions_seconds": [
+        17.596702283,
+        17.539397501,
+        17.520770992
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 137825581.33333334,
+      "peak_RSS_bytes": 2116632576,
+      "interaction_blocks": [
+        316,
+        11740,
+        5020
+      ]
+    },
+    {
+      "case": "GaN_wurtzite",
+      "kernel": "F1",
+      "atoms": 4,
+      "primitive_atoms": 4,
+      "n_ibz": 216,
+      "mean_seconds": 19.145229219666668,
+      "median_seconds": 19.134138145,
+      "std_seconds": 0.05065473216838217,
+      "repetitions_seconds": [
+        19.200510488,
+        19.101039026,
+        19.134138145
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 38227322.666666664,
+      "peak_RSS_bytes": 2127228928,
+      "interaction_blocks": [
+        200,
+        1444,
+        3936
+      ]
+    },
+    {
+      "case": "GaN_wurtzite",
+      "kernel": "F2",
+      "atoms": 4,
+      "primitive_atoms": 4,
+      "n_ibz": 216,
+      "mean_seconds": 15.576545665333333,
+      "median_seconds": 15.57507839,
+      "std_seconds": 0.014503753188404626,
+      "repetitions_seconds": [
+        15.591727285,
+        15.57507839,
+        15.562831321
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.039215384,
+      "mean_allocated_bytes": 226688018.66666666,
+      "peak_RSS_bytes": 2127228928,
+      "interaction_blocks": [
+        200,
+        1444,
+        3936
+      ]
+    },
+    {
+      "case": "LiCoO2",
+      "kernel": "F1",
+      "atoms": 4,
+      "primitive_atoms": 4,
+      "n_ibz": 344,
+      "mean_seconds": 34.305336839333336,
+      "median_seconds": 34.400466921,
+      "std_seconds": 0.2909282244287357,
+      "repetitions_seconds": [
+        33.978752207,
+        34.53679139,
+        34.400466921
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.0,
+      "mean_allocated_bytes": 39151637.333333336,
+      "peak_RSS_bytes": 2116370432,
+      "interaction_blocks": [
+        602,
+        1372,
+        4636
+      ]
+    },
+    {
+      "case": "LiCoO2",
+      "kernel": "F2",
+      "atoms": 4,
+      "primitive_atoms": 4,
+      "n_ibz": 344,
+      "mean_seconds": 23.179618199666667,
+      "median_seconds": 23.190194188,
+      "std_seconds": 0.04502581170523137,
+      "repetitions_seconds": [
+        23.218414614,
+        23.190194188,
+        23.130245797
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.060192855,
+      "mean_allocated_bytes": 345171997.3333333,
+      "peak_RSS_bytes": 2116481024,
+      "interaction_blocks": [
+        602,
+        1372,
+        4636
+      ]
+    },
+    {
+      "case": "SnSe",
+      "kernel": "F1",
+      "atoms": 8,
+      "primitive_atoms": 8,
+      "n_ibz": 512,
+      "mean_seconds": 311.71772246266664,
+      "median_seconds": 334.067099585,
+      "std_seconds": 62.7691229652931,
+      "repetitions_seconds": [
+        240.832550697,
+        360.253517106,
+        334.067099585
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.12196465,
+      "mean_allocated_bytes": 319995845.3333333,
+      "peak_RSS_bytes": 2465443840,
+      "interaction_blocks": [
+        664,
+        7280,
+        7600
+      ]
+    },
+    {
+      "case": "SnSe",
+      "kernel": "F2",
+      "atoms": 8,
+      "primitive_atoms": 8,
+      "n_ibz": 512,
+      "mean_seconds": 155.91368012566667,
+      "median_seconds": 155.987528828,
+      "std_seconds": 0.1916547750099822,
+      "repetitions_seconds": [
+        156.057424891,
+        155.987528828,
+        155.696086658
+      ],
+      "max_compile_seconds": 0.0,
+      "max_gc_seconds": 0.129515317,
+      "mean_allocated_bytes": 604808941.3333334,
+      "peak_RSS_bytes": 2465443840,
+      "interaction_blocks": [
+        664,
+        7280,
+        7600
+      ]
+    }
+  ],
+  "full_mesh": [
+    15,
+    15,
+    15
+  ],
+  "workers": 40,
+  "quantum": true,
+  "error_bars": "sample standard deviation of three warmed deterministic repetitions",
+  "ordinate": "raw elapsed seconds",
+  "abscissa": "atoms in benchmark cell; LJ conventional has four atoms but one primitive atom"
+}

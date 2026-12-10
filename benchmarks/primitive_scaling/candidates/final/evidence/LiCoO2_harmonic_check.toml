@@ -1,0 +1,11 @@
+skipped_modes = 3
+scope = "Harmonic spectrum and parsing checks only; F1/F2 benchmark has not run"
+minimum_frequency_THz = 0.0
+negative_modes = 0
+atoms = 4
+full_mesh = [15, 15, 15]
+interaction_blocks = [602, 1372, 4636]
+case = "LiCoO2"
+ifc2_acoustic_sum_relative_residual = 8.5115990689852445e-16
+n_ibz = 344
+ready_for_kernel_validation = true

@@ -4,7 +4,7 @@ Prepared 2026-12-09. Four strong candidates and one conditional candidate are st
 
 `/home/emeitz/repos/cumulant-scaling-20261209/candidates`
 
-No candidate force-constant fits or full F1/F2 timing runs have been launched. LiCoO2 and SnSe have been converted and checked. The eight-atom conventional SW silicon case is excluded from the future comparison; historical results remain archived. The four-atom conventional LJ case remains in the plan.
+Execution complete: all nine cases passed reference parity, harmonic-spectrum checks and the final timing audit. Both missing IFC2-4 fits completed successfully. The campaign used the final validated kernels, 40 physical CPU workers, and three warmed repetitions; all accepted timings reported zero compilation. It includes beta-Zr, MgO, LiCoO2, SnSe and the existing LJ Ar primitive/conventional, SW Si primitive, GaN and LJ Ne inputs. Conventional eight-atom SW silicon is excluded and CsPbBr3 is deferred. See [final/RESULTS.md](final/RESULTS.md) for measurements and limitations, and [final/F1_F2_scaling.png](final/F1_F2_scaling.png) for the combined figure. Results live separately from `runs/` and fitting inputs; `selected_ifc_benchmark_final.zip` packages the final figures and compact evidence.
 
 ## Feasibility
 
@@ -12,11 +12,11 @@ Counts below use the supplied primitive structures, a full Gamma-centered 15 x 1
 
 | Candidate | Primitive atoms | Space group | N_IBZ | State and next step |
 |---|---:|---|---:|---|
-| beta-Zr | 1 | Im-3m (229) | 120 | Strong candidate. 2,048 force/position frames for 128 atoms staged; fit IFC2-4, then check rank and phonons. |
-| MgO | 2 | Fm-3m (225) | 120 | Strong candidate. 1,200 frames for 216 atoms plus published IFC2/3 staged; fit a consistent nonpolar IFC2-4 set. |
-| LiCoO2 | 4 | R-3m (166) | 344 | Converted published IFC2/3/4 to TDEP; conversion and full-grid harmonic checks passed. Next: small-grid kernel validation. |
-| SnSe | 8 | Pnma (62) | 512 | Exported IFC2/3/4 from published sixth-order hiPhive model; conversion and full-grid harmonic checks passed. Next: small-grid kernel validation. |
-| CsPbBr3 | 10 | P4/mbm (127) | 288 | Conditional. Structure, NEP3 model and DFT database staged. Generate phase-consistent force data, fit IFC2-4, and establish a usable harmonic reference. |
+| beta-Zr | 1 | Im-3m (229) | 120 | IFC2-4 fitted; harmonic and acoustic-sum checks passed. Source has 2,048 force/position frames for 128 atoms. |
+| MgO | 2 | Fm-3m (225) | 120 | Consistent nonpolar IFC2-4 fitted; harmonic and acoustic-sum checks passed. Source has 1,200 frames for 216 atoms. |
+| LiCoO2 | 4 | R-3m (166) | 344 | Converted published IFC2/3/4 to TDEP; conversion, spectrum, reference parity and full-grid benchmarks passed. |
+| SnSe | 8 | Pnma (62) | 512 | Exported IFC2/3/4 from published sixth-order hiPhive model; conversion, spectrum, reference parity and full-grid benchmarks passed. |
+| CsPbBr3 | 10 | P4/mbm (127) | 288 | Deferred by user. Structure, NEP3 model and DFT database remain staged; no force generation or fitting. |
 
 Prioritize LiCoO2 and SnSe, then beta-Zr and MgO. These provide four additions without new DFT calculations. CsPbBr3 is a useful fifth if its soft-mode/stability checks succeed. Together with existing LJ, SW and GaN cases, these vary both primitive atom count and symmetry; neither atom count nor N_IBZ alone predicts runtime. Interaction-list lengths and cutoffs also affect total cost.
 
@@ -36,9 +36,11 @@ Prioritize LiCoO2 and SnSe, then beta-Zr and MgO. These provide four additions w
 
 **SnSe:** `convert_snse.py` preserves lattice images and tensor permutations when exporting sparse TDEP files. Sixty-four blocks per order agree with hiPhive's independent supercell mapping (maximum absolute errors 0, 0, 4.44e-16). The 15^3 harmonic check found zero negative modes, only three acoustic modes skipped, and relative IFC2 acoustic-sum residual 7.09e-16. Interaction blocks: 664 / 7,280 / 7,600. This supplies a genuine eight-atom primitive-cell point without retaining conventional silicon.
 
-These are parsing/conversion and harmonic checks, not completed F1/F2 validation or timings. Historical `conversion_summary` status fields describe the conversion stage; later `harmonic_check.toml` files record the subsequent checks.
+Historical `conversion_summary` status fields describe the conversion stage; `harmonic_check.toml` files record the subsequent spectrum checks. The completed reference comparisons and full-grid timings are recorded separately in `final/<case>.toml`.
 
-## Fits prepared, not executed
+## Fitting recipes and execution
+
+The beta-Zr fit completed in 71.8 s and MgO in 245.7 s on eight MPI ranks. Both produced finite, nonzero IFC2/3/4 and passed the 15^3 harmonic spectrum (zero negative modes, exactly three acoustic modes excluded) and IFC2 acoustic-sum checks. Detailed evidence is in each case's `fit_validation.toml`. beta-Zr's normalized force residual is large (about 0.863 through fourth order), so this set is accepted as a timing input, not a quantitatively converged thermodynamic model. MgO's corresponding residual is about 0.0642. No physical cutoff convergence is claimed. TDEP did not report a rank failure; the printed overdetermination counts are not an explicit numerical-rank measurement.
 
 `fit_candidates.json`, `prepare_fits.py` and `fit_tdep.jl` define initial recipes. Cutoffs are starting choices based on neighbor shells, not converged physical cutoffs.
 
@@ -58,7 +60,7 @@ CsPbBr3's database has 640 force-bearing structures, spanning multiple phases, v
 
 ## Scripts and environments
 
-All commands below are manual preparation steps, not an automatic benchmark queue. On gpu02:
+Commands below reproduce preparation steps. On gpu02:
 
 ```bash
 cd /home/emeitz/repos/cumulant-scaling-20261209/candidates
@@ -83,11 +85,22 @@ git -C vendor/ifc_converter checkout ab856a8f3b13d789184a6537562ffe605bbf0c99
 $JULIA setup_converter.jl
 ```
 
-Later explicit fitting commands, after checking node availability:
+Explicit fitting commands used after checking node availability:
 
 ```bash
 $JULIA --project=../julia fit_tdep.jl beta_Zr
 $JULIA --project=../julia fit_tdep.jl MgO
 ```
 
-For CsPbBr3, first install/test calorine in a separate preparation environment, run `generate_cs_nep.py --generate`, then rerun `prepare_fits.py` before `fit_tdep.jl CsPbBr3`. The generator and fit driver are staged recipes, not validated completed calculations. Resulting TDEP `outfile` files must be inspected and promoted into each case's `prepared` folder before harmonic/kernel checks. No candidate has been added to an active timing queue. Future timing retains the full 15^3 grid, 40 workers, warmed kernels, and separate F1/F2 panels colored by N_IBZ.
+CsPbBr3 is deferred: do not run its generation or fitting scripts. Its files remain staged for a possible future study.
+
+`validate_fit.jl` checks new fits and promotes passing files into `prepared/`. `benchmark_selected.jl` checks classical and quantum F/S/Cv agreement with the original reference kernels on a 3^3 grid, checks the full 15^3 spectrum, explicitly warms each full-grid kernel, and records three repetitions with at most 1 ms compilation per accepted call. Internal covariance/mode preparation, transforms and allocations are included; input loading, phonons, occupation precomputation and compilation are excluded. These deterministic repeats are timing repetitions, not stochastic seeds. `run_selected.py` enforces source hashes and an idle-node check before every case. No per-worker pinning was added; the existing process mask spans physical CPUs 0-39, with one BLAS thread.
+
+```bash
+$PY launch_work.py benchmark  # refuses to overwrite completed final case files
+$PY progress_selected.py
+$PY plot_selected.py
+$PY archive_selected.py
+```
+
+To resume a future interrupted campaign, pass only unfinished case names to `launch_work.py benchmark`. The existing neon set was added after the initial eight-case queue started and was run separately at its end. Figures report raw wall time with sample-standard-deviation bars and N_IBZ colors. The abscissa is atoms in the benchmark cell: the four-atom conventional LJ point is marked separately because its true primitive cell has one atom. The final zip contains figures, timing records and compact validation/provenance evidence; large IFC files stay under each case's `prepared/` directory. SnSe F1 showed 20.1% timing SD despite zero reported compilation and negligible GC; all three repetitions are retained. No cause for that variation is established here.

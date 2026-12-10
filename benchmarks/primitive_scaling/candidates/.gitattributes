@@ -1,0 +1,4 @@
+# Preserve the bytes covered by final/sha256.json on Windows checkouts.
+final/** -text
+# Generated vector figures are reviewed visually, like their PDF/PNG siblings.
+final/*.svg binary

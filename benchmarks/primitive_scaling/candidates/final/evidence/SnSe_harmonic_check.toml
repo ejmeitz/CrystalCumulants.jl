@@ -1,0 +1,11 @@
+skipped_modes = 3
+scope = "Harmonic spectrum and parsing checks only; F1/F2 benchmark has not run"
+minimum_frequency_THz = 0.0
+negative_modes = 0
+atoms = 8
+full_mesh = [15, 15, 15]
+interaction_blocks = [664, 7280, 7600]
+case = "SnSe"
+ifc2_acoustic_sum_relative_residual = 7.092581102682074e-16
+n_ibz = 512
+ready_for_kernel_validation = true

@@ -11,3 +11,5 @@ nep_venv/
 *.log
 *.tar.gz
 __pycache__/
+/runs/
+*.zip

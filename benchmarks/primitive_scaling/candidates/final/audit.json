@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "LJ_Ar_primitive",
+      "passed": true,
+      "accepted_records": 6,
+      "maximum_compile_seconds": 0.0,
+      "idle_fraction": 0.9999166736105325
+    },
+    {
+      "case": "SW_Si_primitive",
+      "passed": true,
+      "accepted_records": 6,
+      "maximum_compile_seconds": 0.0,
+      "idle_fraction": 1.0
+    },
+    {
+      "case": "LJ_Ar_conventional",
+      "passed": true,
+      "accepted_records": 6,
+      "maximum_compile_seconds": 0.0,
+      "idle_fraction": 1.0
+    },
+    {
+      "case": "GaN_wurtzite",
+      "passed": true,
+      "accepted_records": 6,
+      "maximum_compile_seconds": 0.0,
+      "idle_fraction": 0.9999583454825676
+    },
+    {
+      "case": "beta_Zr",
+      "passed": true,
+      "accepted_records": 6,
+      "maximum_compile_seconds": 0.0,
+      "idle_fraction": 1.0
+    },
+    {
+      "case": "MgO",
+      "passed": true,
+      "accepted_records": 6,
+      "maximum_compile_seconds": 0.0,
+      "idle_fraction": 0.9987501562304711
+    },
+    {
+      "case": "LiCoO2",
+      "passed": true,
+      "accepted_records": 6,
+      "maximum_compile_seconds": 0.0,
+      "idle_fraction": 0.9999583420120808
+    },
+    {
+      "case": "SnSe",
+      "passed": true,
+      "accepted_records": 6,
+      "maximum_compile_seconds": 0.0,
+      "idle_fraction": 0.9999583472175941
+    },
+    {
+      "case": "LJ_Ne_primitive",
+      "passed": true,
+      "accepted_records": 6,
+      "maximum_compile_seconds": 0.0,
+      "idle_fraction": 0.9999166701387442
+    }
+  ],
+  "source_sha256": {
+    "free_energy.jl": "481146d59ce2e5228d92316ae6e2001700c43e2ad38c189256d56eb7a99147b7",
+    "f1_covariance.jl": "bedc971e6c0c3a2e9ca862b50a7403a63245ca148e59bcbaea15ab5a44d27aa1",
+    "f2_mode_transform.jl": "12fcae8c572c3267e1264fbbd7a39f8f6e83ec749ec3d03e24eeb5b41ed53694"
+  }
+}
