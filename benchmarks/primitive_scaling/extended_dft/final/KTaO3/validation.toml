@@ -1,0 +1,19 @@
+skipped_modes = 327
+n_primitive = 5
+scope = "Input parsing, coefficient probes and full-grid harmonic check. No free-energy benchmark."
+minimum_frequency_THz = -1.7505832844189915
+negative_modes = 324
+coefficient_max_absolute_error_au = 1.1102230246251565e-16
+coefficient_probes = 72
+full_mesh = [15, 15, 15]
+interaction_blocks = [315, 1199, 2393]
+case = "KTaO3"
+ifc2_acoustic_sum_relative_residual = 9.927287258127755e-16
+n_ibz = 120
+ready_for_kernel_validation = false
+
+[input_sha256]
+"infile.forceconstant_fourthorder" = "ef02f3ec274744fbb66157e0291a68ceb8a20e4989d3c77f5383973f62945c5a"
+"infile.forceconstant_thirdorder" = "3d9f9731351b894cd4a69bbe9759cf17152f3faa56ec19f1abb09b6aa6338def"
+"infile.ucposcar" = "54b6996c4f4e9e3c1246de8d8fd9830bc94ddddad8e4036201b224e320cd89de"
+"infile.forceconstant" = "b2fcfcd3676d7242dadef177c3fc4cbcd9ef983cbdfd85f26312642d9b12292c"

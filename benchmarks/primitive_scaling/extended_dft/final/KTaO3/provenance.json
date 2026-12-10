@@ -1,0 +1,13 @@
+{
+  "n_primitive": 5,
+  "nims_id": "653ddb96-77c9-4bde-92c4-48328d095ecb",
+  "mp_id": "mp-3614",
+  "case": "KTaO3",
+  "landing_page": "https://mdr.nims.go.jp/datasets/653ddb96-77c9-4bde-92c4-48328d095ecb?locale=en",
+  "download_url": "https://mdr.nims.go.jp/filesets/abd1453a-2dd2-4c05-af7e-678ae3204180/download",
+  "data_origin": "Original VASP/PBEsol DFT training data, not MLP evaluation",
+  "source_author": "Atsushi Togo / NIMS",
+  "license": "CC BY 4.0",
+  "compressed_bytes": 966452,
+  "sha256": "657b9b9a6f40ea4a21dce526d7ba8074398683548608c2e030d38501b3bc63f4"
+}

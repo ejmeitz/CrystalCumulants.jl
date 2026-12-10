@@ -1,0 +1,13 @@
+{
+  "n_primitive": 6,
+  "nims_id": "aefcb33d-f054-4d38-8114-65cc78083f78",
+  "mp_id": "mp-29149",
+  "case": "Li4NCl",
+  "landing_page": "https://mdr.nims.go.jp/datasets/aefcb33d-f054-4d38-8114-65cc78083f78?locale=en",
+  "download_url": "https://mdr.nims.go.jp/filesets/2c9346d6-e22f-42ff-844a-fd8758da57b4/download",
+  "data_origin": "Original VASP/PBEsol DFT training data, not MLP evaluation",
+  "source_author": "Atsushi Togo / NIMS",
+  "license": "CC BY 4.0",
+  "compressed_bytes": 506372,
+  "sha256": "478a9c17cc6c69652b2dc36618bec13fbbec99c870075fa184b7bb05a85a976a"
+}

@@ -1,0 +1,90 @@
+{
+  "case": "KTaO3",
+  "fit": {
+    "mpi_ranks": 8,
+    "finished_utc": "2026-12-10T16:32:03.400",
+    "elapsed_seconds": 26.032382011413574,
+    "status": "fit_completed_pending_validation",
+    "started_utc": "2026-12-10T16:31:37.097",
+    "case": "KTaO3",
+    "cutoffs_A": [
+      100.0,
+      4.1,
+      3.2
+    ]
+  },
+  "holdout_snapshots": 20,
+  "holdout_metrics": {
+    "2": {
+      "component_rmse_eV_A": 0.06426493918485075,
+      "relative_rmse": 0.18206656788428194,
+      "r_squared": 0.9668517648588382
+    },
+    "3": {
+      "component_rmse_eV_A": 0.0610143751017698,
+      "relative_rmse": 0.1728575177583312,
+      "r_squared": 0.9701202785544282
+    },
+    "4": {
+      "component_rmse_eV_A": 0.061009479254316275,
+      "relative_rmse": 0.17284364751813408,
+      "r_squared": 0.970125073512627
+    }
+  },
+  "interaction_blocks": {
+    "2": 315,
+    "3": 1199,
+    "4": 2393
+  },
+  "coefficient_diagnostics": {
+    "2": {
+      "max_abs_coefficient": 26.489433035096216,
+      "permutation_max_abs_error": 0.0,
+      "permutation_relative_error": 0.0,
+      "missing_nonzero_permutations": 0,
+      "acoustic_sum_max_abs": 2.2315482794965646e-14,
+      "acoustic_sum_relative": 8.424296120418868e-16
+    },
+    "3": {
+      "max_abs_coefficient": 76.59605238284625,
+      "permutation_max_abs_error": 0.0,
+      "permutation_relative_error": 0.0,
+      "missing_nonzero_permutations": 0,
+      "acoustic_sum_max_abs": 1.2678746941219288e-13,
+      "acoustic_sum_relative": 1.6552742010577432e-15
+    },
+    "4": {
+      "max_abs_coefficient": 1025.300446482119,
+      "permutation_max_abs_error": 3.069544618483633e-12,
+      "permutation_relative_error": 2.9938001383062547e-15,
+      "missing_nonzero_permutations": 0,
+      "acoustic_sum_max_abs": 1.0963674412778346e-11,
+      "acoustic_sum_relative": 1.0693133364367018e-14
+    }
+  },
+  "actual_max_cluster_diameter_A": {
+    "2": 5.652662732625542,
+    "3": 3.9970361500000005,
+    "4": 2.8263313663127705
+  },
+  "irreducible_output_rows": {
+    "2": 49,
+    "3": 135,
+    "4": 265
+  },
+  "cumulative_fit_parameters": {
+    "2": 49,
+    "3": 184,
+    "4": 449
+  },
+  "force_equations": 72900,
+  "rank_note": "TDEP solver completed. Explicit numerical design-matrix rank and condition number not reported; row counts alone do not establish rank.",
+  "force_diagnostics": " FORCES (eV/A):\n                     rms          rms(res)     std(res)     R^2(res)     normalized std(res)\n          input:     0.617820     0.617820     0.356699     -            -\n   second order:     0.607447     0.112740     0.065091     0.966701     0.182481             <-- anharmonicity measure\n    third order:     0.040187     0.105335     0.060815     0.970932     0.170494\n   fourth order:     0.005119     0.105210     0.060743     0.971000     0.170293\n \n",
+  "input_scope": "DFT random-displacement, short-range force-only timing fit; no physical cutoff convergence claimed.",
+  "prepared_sha256": {
+    "infile.ucposcar": "54b6996c4f4e9e3c1246de8d8fd9830bc94ddddad8e4036201b224e320cd89de",
+    "infile.forceconstant": "b2fcfcd3676d7242dadef177c3fc4cbcd9ef983cbdfd85f26312642d9b12292c",
+    "infile.forceconstant_fourthorder": "ef02f3ec274744fbb66157e0291a68ceb8a20e4989d3c77f5383973f62945c5a",
+    "infile.forceconstant_thirdorder": "3d9f9731351b894cd4a69bbe9759cf17152f3faa56ec19f1abb09b6aa6338def"
+  }
+}

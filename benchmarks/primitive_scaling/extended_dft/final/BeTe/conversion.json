@@ -1,0 +1,133 @@
+{
+  "case": "BeTe",
+  "status": "converted_pending_Julia_validation",
+  "n_primitive": 2,
+  "space_group": 216,
+  "supercell_atoms": 54,
+  "supercell_matrix": [
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      3
+    ]
+  ],
+  "interaction_blocks": {
+    "2": 174,
+    "3": 1166,
+    "4": 346
+  },
+  "cutoffs_A": {
+    "2": 7.29072271221641,
+    "3": 5.612400960646751,
+    "4": 3.968566778011211
+  },
+  "coefficient_diagnostics": {
+    "2": {
+      "max_abs_coefficient": 9.097718689543367,
+      "permutation_max_abs_error": 4.440892098500626e-16,
+      "permutation_relative_error": 4.881324923362215e-17,
+      "missing_nonzero_permutations": 0,
+      "acoustic_sum_max_abs": 7.035604737692935e-15,
+      "acoustic_sum_relative": 7.733372483564961e-16
+    },
+    "3": {
+      "max_abs_coefficient": 20.245527307733322,
+      "permutation_max_abs_error": 0.0,
+      "permutation_relative_error": 0.0,
+      "missing_nonzero_permutations": 0,
+      "acoustic_sum_max_abs": 7.431121690215647e-15,
+      "acoustic_sum_relative": 3.6705004405477405e-16
+    },
+    "4": {
+      "max_abs_coefficient": 28.470367363429652,
+      "permutation_max_abs_error": 0.0,
+      "permutation_relative_error": 0.0,
+      "missing_nonzero_permutations": 0,
+      "acoustic_sum_max_abs": 1.7763568394002505e-15,
+      "acoustic_sum_relative": 6.239318294438276e-17
+    }
+  },
+  "harmonic_mapping_check": {
+    "qpoints": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.137,
+        0.219,
+        0.311
+      ],
+      [
+        0.25,
+        0.0,
+        0.5
+      ],
+      [
+        0.499,
+        0.151,
+        0.025
+      ]
+    ],
+    "max_dynamical_matrix_error": 2.220446049250313e-16,
+    "eigenvalues_eV_A2_amu": [
+      [
+        -7.416569661493901e-17,
+        9.289707502976342e-18,
+        3.9837145328616706e-17,
+        0.8223733959891102,
+        0.8223733959891102,
+        0.8223733959891106
+      ],
+      [
+        0.012106177551644646,
+        0.018574420813378217,
+        0.043652602247928704,
+        0.7932752351574367,
+        0.8007330293995009,
+        0.9283461775733444
+      ],
+      [
+        0.02769271703857744,
+        0.042073008718405344,
+        0.08025411640135002,
+        0.7211115880315846,
+        0.7414792523044061,
+        0.9541321387311748
+      ],
+      [
+        0.02172915751626313,
+        0.028305462197805765,
+        0.08629787617475179,
+        0.752097058265217,
+        0.7815319697083919,
+        0.9312053968928516
+      ]
+    ]
+  },
+  "translation_errors": {
+    "3": 2.220446049250313e-16,
+    "4": 3.4069913236469825e-17
+  },
+  "harmonic_source": "Bare HA FORCE_CONSTANTS_2ND; SCPH not used",
+  "units": "eV/angstrom^order",
+  "source": "https://doi.org/10.5281/zenodo.17247230",
+  "elapsed_seconds": 0.451774924993515,
+  "prepared_sha256": {
+    "infile.ucposcar": "8b1517b90ad72d8f2bc85de0d399a5120be96a3a7170c0e19cfd66e560308223",
+    "infile.forceconstant": "9bef72dd74b4423e0769f35444f04504e5052c1094fcf53f29cd3a2e9b292096",
+    "infile.forceconstant_fourthorder": "f7ce55a410b3d0c9dc962913de551941b0de0e644f7bfc382634535e8be4b6dd",
+    "infile.forceconstant_thirdorder": "a4630581f95bda330cd96adb7f18a6c06f95561392c98ed916e8a47665f0547b"
+  }
+}

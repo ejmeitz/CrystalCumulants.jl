@@ -1,0 +1,230 @@
+{
+  "dataset.tgz": {
+    "md5": "ba9b8558535a271309b0d81c719579da",
+    "source": "https://zenodo.org/records/17247230",
+    "files": [
+      {
+        "case": "Cu3VSe4",
+        "archive_path": "dataset/21855/FORCE_CONSTANTS_2ND_SCPH",
+        "bytes": 655373,
+        "sha256": "eaddb485fe57c535203d0b87c6f4d29dadc98fae30fd60d426100ee0689a7184"
+      },
+      {
+        "case": "Cu3VSe4",
+        "archive_path": "dataset/21855/FORCE_CONSTANTS_2ND",
+        "bytes": 863910,
+        "sha256": "753dfbd0df858d5bdbae5e65dd696556dadbe67d5ec48d52bea8bc0e5975538b"
+      },
+      {
+        "case": "Cu3VSe4",
+        "archive_path": "dataset/21855/sc.txt",
+        "bytes": 18,
+        "sha256": "6ee507e6e2242b5b742278eea313cbf3e6e49292962777f2371368ce93fc8ab8"
+      },
+      {
+        "case": "Cu3VSe4",
+        "archive_path": "dataset/21855/POSCAR-prim-cubic-21855",
+        "bytes": 750,
+        "sha256": "9c97f4bfb490bee84960d7e3c95b6b7d7a2c81ed441c175e71ae558106c0004d"
+      },
+      {
+        "case": "BeTe",
+        "archive_path": "dataset/252/FORCE_CONSTANTS_2ND_SCPH",
+        "bytes": 466573,
+        "sha256": "6a9ceab050b60c7dcfdaf0aa51b1d422edc2dd2db753cffab903588c54a1f69b"
+      },
+      {
+        "case": "BeTe",
+        "archive_path": "dataset/252/POSCAR-prim-cubic-252",
+        "bytes": 377,
+        "sha256": "1f7118f0ee3f93f8209f06a9e31b47d5396001ec37e562d9c8d9f9edd59d4d68"
+      },
+      {
+        "case": "BeTe",
+        "archive_path": "dataset/252/FORCE_CONSTANTS_2ND",
+        "bytes": 610770,
+        "sha256": "ef21310c110b98aafb4ba20548535b15c3fb98ece36ed1f49a15765a07f6517f"
+      },
+      {
+        "case": "BeTe",
+        "archive_path": "dataset/252/sc.txt",
+        "bytes": 18,
+        "sha256": "4e9dd3557bf8e4570082c7970dd529cc5ca7df186fe6614a55be32964afb6f4c"
+      },
+      {
+        "case": "Rb2AlTlH6",
+        "archive_path": "dataset/989539/FORCE_CONSTANTS_2ND_SCPH",
+        "bytes": 1024013,
+        "sha256": "ccd7d260b4047737c8d4571064cc346522c63c22aa1f6b4951ff116315b05659"
+      },
+      {
+        "case": "Rb2AlTlH6",
+        "archive_path": "dataset/989539/FORCE_CONSTANTS_2ND",
+        "bytes": 1361007,
+        "sha256": "ffc2c8fd302fdbce86e0d38af07581bde569455753cecd62d32cce911bd78a3b"
+      },
+      {
+        "case": "Rb2AlTlH6",
+        "archive_path": "dataset/989539/POSCAR-prim-cubic-989539",
+        "bytes": 880,
+        "sha256": "de66d99acdf06f67f255cb65fdb18920dce6b0c498995c4b7e01301834514dd8"
+      },
+      {
+        "case": "Rb2AlTlH6",
+        "archive_path": "dataset/989539/sc.txt",
+        "bytes": 18,
+        "sha256": "6ee507e6e2242b5b742278eea313cbf3e6e49292962777f2371368ce93fc8ab8"
+      },
+      {
+        "case": "CuAlSe2",
+        "archive_path": "dataset/8016/FORCE_CONSTANTS_2ND_SCPH",
+        "bytes": 655373,
+        "sha256": "8a00403f2257f0d586de6c6a986f7618190b239f1876d59456b89d64420fbbc3"
+      },
+      {
+        "case": "CuAlSe2",
+        "archive_path": "dataset/8016/FORCE_CONSTANTS_2ND",
+        "bytes": 850334,
+        "sha256": "2490b80ff0440361be8bcb0d71a47f8538c37842a2b68112458505b5969bb878"
+      },
+      {
+        "case": "CuAlSe2",
+        "archive_path": "dataset/8016/sc.txt",
+        "bytes": 18,
+        "sha256": "6ee507e6e2242b5b742278eea313cbf3e6e49292962777f2371368ce93fc8ab8"
+      },
+      {
+        "case": "CuAlSe2",
+        "archive_path": "dataset/8016/POSCAR-prim-tetra-8016",
+        "bytes": 751,
+        "sha256": "59c59f1d3f696c15c66eb46b1742abac5baae36e804c9167f5f3b2d3bb4c4469"
+      },
+      {
+        "case": "CaF2",
+        "archive_path": "dataset/2741/FORCE_CONSTANTS_2ND_SCPH",
+        "bytes": 1049773,
+        "sha256": "317bf1ff4b47572e0e7db6f6d586c2853f8a68d1257ac18ac4622d5af1340dcc"
+      },
+      {
+        "case": "CaF2",
+        "archive_path": "dataset/2741/FORCE_CONSTANTS_2ND",
+        "bytes": 1350822,
+        "sha256": "112030068f110495cce44e1ee04f95fef753e01f602e6bef5d125e4c96a7496f"
+      },
+      {
+        "case": "CaF2",
+        "archive_path": "dataset/2741/POSCAR-prim-cubic-2741",
+        "bytes": 437,
+        "sha256": "cab562f43a51d856a98de17a562856fe7af0b4e4b25fc1a4c255f46fb5abeb97"
+      },
+      {
+        "case": "CaF2",
+        "archive_path": "dataset/2741/sc.txt",
+        "bytes": 18,
+        "sha256": "4e9dd3557bf8e4570082c7970dd529cc5ca7df186fe6614a55be32964afb6f4c"
+      },
+      {
+        "case": "MgAl2O4",
+        "archive_path": "dataset/3536/FORCE_CONSTANTS_2ND_SCPH",
+        "bytes": 2007053,
+        "sha256": "fc36a162819ab9687782a07cc9f4aa3eaaf7cd535a1f27217a6471147382891c"
+      },
+      {
+        "case": "MgAl2O4",
+        "archive_path": "dataset/3536/POSCAR-prim-cubic-3536",
+        "bytes": 1116,
+        "sha256": "e4c529f141f797dc45ce3f9409d4592dc0cbb95b5a0b1d5cebca2a27ad1c840e"
+      },
+      {
+        "case": "MgAl2O4",
+        "archive_path": "dataset/3536/FORCE_CONSTANTS_2ND",
+        "bytes": 2553101,
+        "sha256": "d2491d1070bce52162b42123c8a50fd6325b86d258c4a4045cd1e7270ce95088"
+      },
+      {
+        "case": "MgAl2O4",
+        "archive_path": "dataset/3536/sc.txt",
+        "bytes": 18,
+        "sha256": "6ee507e6e2242b5b742278eea313cbf3e6e49292962777f2371368ce93fc8ab8"
+      }
+    ]
+  },
+  "ifc34_dataset_suppl.tgz": {
+    "md5": "45b04804a4cee271d7b83f8f672903a1",
+    "source": "https://zenodo.org/records/17247230",
+    "files": [
+      {
+        "case": "Cu3VSe4",
+        "archive_path": "dataset_suppl/21855/FORCE_CONSTANTS_4TH",
+        "bytes": 1516494,
+        "sha256": "379236003942ae38450a6c1a73a7bb5111019c64fbf9662c5639d60fa3d1e97c"
+      },
+      {
+        "case": "Cu3VSe4",
+        "archive_path": "dataset_suppl/21855/FORCE_CONSTANTS_3RD",
+        "bytes": 2243421,
+        "sha256": "37715e375d6be67d485644829023c73a81dbcf309d03fb86ce1daaa82b2350f7"
+      },
+      {
+        "case": "BeTe",
+        "archive_path": "dataset_suppl/252/FORCE_CONSTANTS_4TH",
+        "bytes": 446031,
+        "sha256": "7886362ecaf90fda7543bb9d04072e9cc24adb61a09dea984f879fc6ebf2a895"
+      },
+      {
+        "case": "BeTe",
+        "archive_path": "dataset_suppl/252/FORCE_CONSTANTS_3RD",
+        "bytes": 734694,
+        "sha256": "41b19cf19a54660a84f717a178e27332a62a556b120679379a97b463240b1b4e"
+      },
+      {
+        "case": "Rb2AlTlH6",
+        "archive_path": "dataset_suppl/989539/FORCE_CONSTANTS_4TH",
+        "bytes": 20303020,
+        "sha256": "3731cf9149647895eab533af836681ca14ccb8e25fd88967ee919b39956fbc07"
+      },
+      {
+        "case": "Rb2AlTlH6",
+        "archive_path": "dataset_suppl/989539/FORCE_CONSTANTS_3RD",
+        "bytes": 4513113,
+        "sha256": "b7d2f5a1db7a9ce57195c54e6ce1fd03cdda68801a44e52c3729e7434d558350"
+      },
+      {
+        "case": "CuAlSe2",
+        "archive_path": "dataset_suppl/8016/FORCE_CONSTANTS_4TH",
+        "bytes": 5088857,
+        "sha256": "3c41d836e3ce5bff61879b7f45a863dd2bd811d1bb658efc4b39518d3452f418"
+      },
+      {
+        "case": "CuAlSe2",
+        "archive_path": "dataset_suppl/8016/FORCE_CONSTANTS_3RD",
+        "bytes": 1276013,
+        "sha256": "029ceae208739ebb81f5d3b038f225b9bd81d0fecb5dc2a7bf3f0d33c264f2c3"
+      },
+      {
+        "case": "CaF2",
+        "archive_path": "dataset_suppl/2741/FORCE_CONSTANTS_4TH",
+        "bytes": 10372892,
+        "sha256": "11b6baf8c5f551c5f29ee4a4bc22ff3c65f40ee300166de3b5368bf69441f0c2"
+      },
+      {
+        "case": "CaF2",
+        "archive_path": "dataset_suppl/2741/FORCE_CONSTANTS_3RD",
+        "bytes": 2246481,
+        "sha256": "9cd5bd041ba49fee24f25bcb2d2094655f386f833fa3697f49ecc4b69304fe88"
+      },
+      {
+        "case": "MgAl2O4",
+        "archive_path": "dataset_suppl/3536/FORCE_CONSTANTS_4TH",
+        "bytes": 31423245,
+        "sha256": "56432ef1f7439c3ca45000356cea06aa7e33a084501ac36ca666876f11097ce1"
+      },
+      {
+        "case": "MgAl2O4",
+        "archive_path": "dataset_suppl/3536/FORCE_CONSTANTS_3RD",
+        "bytes": 2806524,
+        "sha256": "f423105e13dad6bb136ef5c121ec3f3dc48c1bbaf753efcfc6d4cf897fc49e64"
+      }
+    ]
+  }
+}

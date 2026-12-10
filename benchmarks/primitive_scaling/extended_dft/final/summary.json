@@ -1,0 +1,279 @@
+{
+  "scope": "Prepared IFC inputs only; no new F1/F2 benchmark timings",
+  "full_mesh": [
+    15,
+    15,
+    15
+  ],
+  "validation": "Primitive counts, coefficient probes, permutation and translational checks, full-grid harmonic spectra; held-out DFT forces for new fits.",
+  "caveats": [
+    "New fits use initial short-range cutoffs, not converged material free energies.",
+    "TDEP numerical rank/conditioning is not printed; overdetermination is not a numerical rank test.",
+    "No temperature interpretation of random-displacement fit; 300 K in infile.meta is an input placeholder.",
+    "F1/F2 reference parity and warmed timing runs are a subsequent stage."
+  ],
+  "rows": [
+    {
+      "case": "BeTe",
+      "n_primitive": 2,
+      "n_ibz": 120,
+      "source": "published IFCs",
+      "ready_for_kernel_validation": true,
+      "negative_modes": 0,
+      "skipped_modes": 3,
+      "interaction_blocks": [
+        174,
+        1166,
+        346
+      ],
+      "max_cluster_diameter_A": {
+        "2": 7.29072271221641,
+        "3": 5.612400960646751,
+        "4": 3.968566778011211
+      }
+    },
+    {
+      "case": "CaF2",
+      "n_primitive": 3,
+      "n_ibz": 120,
+      "source": "published IFCs",
+      "ready_for_kernel_validation": true,
+      "negative_modes": 0,
+      "skipped_modes": 3,
+      "interaction_blocks": [
+        393,
+        3471,
+        5251
+      ],
+      "max_cluster_diameter_A": {
+        "2": 8.139282079718873,
+        "3": 5.426188053145916,
+        "4": 3.8368943683729073
+      }
+    },
+    {
+      "case": "LiYS2",
+      "n_primitive": 4,
+      "n_ibz": 344,
+      "source": "new fit to original DFT forces",
+      "ready_for_kernel_validation": true,
+      "negative_modes": 0,
+      "skipped_modes": 3,
+      "interaction_blocks": [
+        108,
+        700,
+        172
+      ],
+      "max_cluster_diameter_A": {
+        "2": 4.716993851171239,
+        "3": 3.8629504803285304,
+        "4": 2.7069622417974055
+      },
+      "fit_seconds": 3.1117489337921143,
+      "mpi_ranks": 8,
+      "requested_cutoffs_A": [
+        100.0,
+        4.1,
+        3.2
+      ],
+      "holdout": {
+        "component_rmse_eV_A": 0.017940914455404713,
+        "relative_rmse": 0.13922792273184412,
+        "r_squared": 0.9806155855317756
+      },
+      "parameters": {
+        "2": 51,
+        "3": 364,
+        "4": 468
+      },
+      "force_equations": 58320
+    },
+    {
+      "case": "KTaO3",
+      "n_primitive": 5,
+      "n_ibz": 120,
+      "source": "new fit to original DFT forces",
+      "ready_for_kernel_validation": false,
+      "negative_modes": 324,
+      "skipped_modes": 327,
+      "interaction_blocks": [
+        315,
+        1199,
+        2393
+      ],
+      "max_cluster_diameter_A": {
+        "2": 5.652662732625542,
+        "3": 3.9970361500000005,
+        "4": 2.8263313663127705
+      },
+      "fit_seconds": 26.032382011413574,
+      "mpi_ranks": 8,
+      "requested_cutoffs_A": [
+        100.0,
+        4.1,
+        3.2
+      ],
+      "holdout": {
+        "component_rmse_eV_A": 0.061009479254316275,
+        "relative_rmse": 0.17284364751813408,
+        "r_squared": 0.970125073512627
+      },
+      "parameters": {
+        "2": 49,
+        "3": 184,
+        "4": 449
+      },
+      "force_equations": 72900
+    },
+    {
+      "case": "Li4NCl",
+      "n_primitive": 6,
+      "n_ibz": 344,
+      "source": "new fit to original DFT forces",
+      "ready_for_kernel_validation": true,
+      "negative_modes": 0,
+      "skipped_modes": 3,
+      "interaction_blocks": [
+        68,
+        408,
+        760
+      ],
+      "max_cluster_diameter_A": {
+        "2": 3.0259448971235896,
+        "3": 3.0259448971235905,
+        "4": 2.667123573751562
+      },
+      "fit_seconds": 9.4563570022583,
+      "mpi_ranks": 8,
+      "requested_cutoffs_A": [
+        100.0,
+        3.4,
+        2.9
+      ],
+      "holdout": {
+        "component_rmse_eV_A": 0.023086520807297256,
+        "relative_rmse": 0.20229693484904337,
+        "r_squared": 0.9590759501506819
+      },
+      "parameters": {
+        "2": 28,
+        "3": 215,
+        "4": 588
+      },
+      "force_equations": 38880
+    },
+    {
+      "case": "Cu3VSe4",
+      "n_primitive": 8,
+      "n_ibz": 120,
+      "source": "published IFCs",
+      "ready_for_kernel_validation": true,
+      "negative_modes": 0,
+      "skipped_modes": 3,
+      "interaction_blocks": [
+        796,
+        4088,
+        748
+      ],
+      "max_cluster_diameter_A": {
+        "2": 9.558251250405993,
+        "3": 5.518458932403977,
+        "4": 2.7592294662019885
+      }
+    },
+    {
+      "case": "CuAlSe2",
+      "n_primitive": 8,
+      "n_ibz": 288,
+      "source": "published IFCs",
+      "ready_for_kernel_validation": true,
+      "negative_modes": 0,
+      "skipped_modes": 3,
+      "interaction_blocks": [
+        640,
+        1592,
+        2160
+      ],
+      "max_cluster_diameter_A": {
+        "2": 7.86635538400893,
+        "3": 4.586658962701429,
+        "4": 3.9178943788407214
+      }
+    },
+    {
+      "case": "Rb2AlTlH6",
+      "n_primitive": 10,
+      "n_ibz": 120,
+      "source": "published IFCs",
+      "ready_for_kernel_validation": true,
+      "negative_modes": 0,
+      "skipped_modes": 3,
+      "interaction_blocks": [
+        1154,
+        6268,
+        9120
+      ],
+      "max_cluster_diameter_A": {
+        "2": 8.503239032395062,
+        "3": 4.9388153023767885,
+        "4": 3.682010508252766
+      }
+    },
+    {
+      "case": "MgAl2O4",
+      "n_primitive": 14,
+      "n_ibz": 120,
+      "source": "published IFCs",
+      "ready_for_kernel_validation": true,
+      "negative_modes": 0,
+      "skipped_modes": 3,
+      "interaction_blocks": [
+        2146,
+        3590,
+        13702
+      ],
+      "max_cluster_diameter_A": {
+        "2": 8.105301412888473,
+        "3": 3.5096984644456604,
+        "4": 3.360280449911071
+      }
+    },
+    {
+      "case": "CuSbS2",
+      "n_primitive": 16,
+      "n_ibz": 512,
+      "source": "new fit to original DFT forces",
+      "ready_for_kernel_validation": true,
+      "negative_modes": 0,
+      "skipped_modes": 3,
+      "interaction_blocks": [
+        720,
+        304,
+        408
+      ],
+      "max_cluster_diameter_A": {
+        "2": 5.993437345512274,
+        "3": 3.2493122202359905,
+        "4": 2.5904522795996816
+      },
+      "fit_seconds": 11.773082971572876,
+      "mpi_ranks": 40,
+      "requested_cutoffs_A": [
+        100.0,
+        3.4,
+        2.9
+      ],
+      "holdout": {
+        "component_rmse_eV_A": 0.008961905817501802,
+        "relative_rmse": 0.05985173960990744,
+        "r_squared": 0.9964177692656678
+      },
+      "parameters": {
+        "2": 420,
+        "3": 635,
+        "4": 983
+      },
+      "force_equations": 69120
+    }
+  ]
+}

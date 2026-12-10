@@ -1,0 +1,12 @@
+*/raw/
+*/zenodo_raw/
+*/fit/
+*/prepared/
+*/training_arrays.npz
+zenodo/raw/
+*.log
+*.pid
+*.zip
+nims_retry.html
+final/*/prepared/
+!final/summary.json
