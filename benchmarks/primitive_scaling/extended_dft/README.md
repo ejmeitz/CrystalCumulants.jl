@@ -50,3 +50,11 @@ Validation Julia environment: `../optimizations/branch_validation/julia`.
 4. Run `package_inputs.py` to refresh the curated handoff and its checksum manifest.
 
 Set OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1. Before future benchmark timings, perform kernel reference-parity checks, full warmup, and the existing idle-node checks; use 40 workers only when that next stage is requested.
+
+## Deferred high-symmetry 16-atom addition
+
+LiRhO2 (mp-14476, Fd-3m) is selected as the next point: 16 genuine primitive atoms and N_IBZ=120 on the same 15^3 grid. Both archive member inventories contain its published IFC2-4, so no new DFT force fit is required. The source is the same Zenodo dataset above.
+
+`defer_lirho2.py` runs locally on Windows, checking completion every five minutes. It makes no remote writes until all nine current cases and their finalizer have completed and exited. The local machine must remain awake and connected to the VPN until dispatch. State is recorded in `lirho2_dispatch_status.json`; it stops after 24 hours or a failed prior finalizer.
+
+After that gate, `prepare_lirho2.py` runs on gpu02. It checks idle CPU, verifies archive hashes, extracts only mp-14476, preserves source provenance, converts IFCs, and requires the full-grid harmonic and coefficient checks to pass. It then curates `final/LiRhO2` and runs three warmed repetitions with 40 workers using the unchanged validated kernels and existing idle-node checks. Large-system reference sums are skipped under the established validation policy. Results go to `timings/LiRhO2.toml`; peak process memory is retained in the usual timing records. The existing publication package is preserved; include this case when revising the total-time/peak-memory figure.

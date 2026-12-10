@@ -9,7 +9,7 @@ end
 const TEMPERATURES = Dict("beta_Zr"=>1300.,"MgO"=>307.0668660633561,"LiCoO2"=>300.,"SnSe"=>300.)
 const EXPECTED_IBZ = Dict("beta_Zr"=>120,"MgO"=>120,"LiCoO2"=>344,"SnSe"=>512)
 const EXTENDED_IBZ = Dict("BeTe"=>120,"CaF2"=>120,"LiYS2"=>344,"Li4NCl"=>344,
-    "Cu3VSe4"=>120,"CuAlSe2"=>288,"Rb2AlTlH6"=>120,"MgAl2O4"=>120,"CuSbS2"=>512)
+    "Cu3VSe4"=>120,"CuAlSe2"=>288,"Rb2AlTlH6"=>120,"MgAl2O4"=>120,"CuSbS2"=>512,"LiRhO2"=>120)
 kernel(fn,uc,fc,mesh,pd,pi,pa,T,q) = fn(uc,fc,mesh,pd,pi,pa,T,q;n_threads=Threads.nthreads())
 function memory_status()
     text=read("/proc/self/status",String)

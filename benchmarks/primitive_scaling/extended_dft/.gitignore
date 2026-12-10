@@ -6,6 +6,7 @@
 zenodo/raw/
 *.log
 *.pid
+lirho2_dispatch_status.json
 *.zip
 nims_retry.html
 final/*/prepared/
