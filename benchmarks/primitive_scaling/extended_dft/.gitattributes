@@ -1,2 +1,4 @@
 # Preserve archived report bytes used by the handoff checksum manifest.
 final/** -text
+publication/** -text
+publication/figures/*.svg binary

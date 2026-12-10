@@ -1,0 +1,46 @@
+"""Audit and combine eight historical and nine new cases without altering data."""
+from pathlib import Path
+import json,hashlib,shutil,subprocess,sys,tomllib,zipfile
+ROOT=Path(__file__).resolve().parent
+NEW=['BeTe','CaF2','LiYS2','Li4NCl','Cu3VSe4','CuAlSe2','Rb2AlTlH6','MgAl2O4','CuSbS2']
+OLD=['LJ_Ar_primitive','LJ_Ne_primitive','beta_Zr','SW_Si_primitive','MgO','GaN_wurtzite','LiCoO2','SnSe']
+def main():
+    pub=ROOT/'publication';data=pub/'data';evidence=pub/'evidence'
+    data.mkdir(exist_ok=True);evidence.mkdir(exist_ok=True)
+    original=ROOT.parent/'candidates/publication'
+    reference_hashes=None;audit=[]
+    for name in OLD+NEW:
+        src=(original/'data' if name in OLD else ROOT/'timings')/f'{name}.toml'
+        d=tomllib.loads(src.read_text())
+        assert d['status']=='complete' and len(d['records'])==6
+        assert d['atoms']==d['primitive_atoms'] and d['full_mesh']==[15]*3
+        assert d['threads']==40 and d['blas_threads']==1
+        assert d['spectrum']=={'negative_modes':0,'skipped_modes':3}
+        assert all(r['compile_seconds']<=.001 for r in d['records'])
+        if reference_hashes is None:reference_hashes=d['source_sha256']
+        assert d['source_sha256']==reference_hashes
+        shutil.copy2(src,data/src.name)
+        assert (data/src.name).read_bytes()==src.read_bytes()
+        idle_src=original/'evidence'/f'{name}_idle.json' if name in OLD else ROOT/'runs/benchmark'/name/'idle_check.json'
+        idle=json.loads(idle_src.read_text());assert idle['idle_fraction']>=.99 and not idle['gpu_compute_processes']
+        shutil.copy2(idle_src,evidence/f'{name}_idle.json')
+        if name in NEW:
+            validation=tomllib.loads((ROOT/name/'validation.toml').read_text())
+            assert validation['ready_for_kernel_validation'] and validation['input_sha256']==d['input_sha256']
+            shutil.copy2(ROOT/name/'validation.toml',evidence/f'{name}_input_validation.toml')
+        audit.append(dict(case=name,passed=True,input_file_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),
+            reference_checks=len(d['validation']),max_compile_seconds=max(r['compile_seconds'] for r in d['records']),
+            idle_fraction=idle['idle_fraction']))
+    shutil.copy2(original/'evidence/hardware.json',evidence/'hardware.json')
+    shutil.copy2(ROOT/'final/summary.json',evidence/'extended_input_summary.json')
+    (evidence/'audit.json').write_text(json.dumps(dict(cases=audit,source_sha256=reference_hashes),indent=2)+'\n')
+    subprocess.run([sys.executable,str(pub/'plot.py')],check=True)
+    summary=json.loads((pub/'summary.json').read_text());sw=summary['software']
+    (pub/'requirements.lock.txt').write_text(f"# Python {sw['python']}\nnumpy=={sw['numpy']}\nmatplotlib=={sw['matplotlib']}\n")
+    paths=[p for p in sorted(pub.rglob('*')) if p.is_file() and p.name!='sha256.json' and '__pycache__' not in p.parts]
+    manifest={p.relative_to(pub).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    (pub/'sha256.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    with zipfile.ZipFile(ROOT/'combined_benchmark_publication.zip','w',zipfile.ZIP_DEFLATED) as z:
+        for p in paths+[pub/'sha256.json']:z.write(p,Path('publication')/p.relative_to(pub))
+    print('Combined 17 cases, original measurements preserved',flush=True)
+if __name__=='__main__':main()

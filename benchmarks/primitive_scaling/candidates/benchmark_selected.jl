@@ -1,19 +1,33 @@
 # Warmed timings of the final, validated reciprocal-space kernels.
 include(joinpath(@__DIR__,"..","benchmark_common.jl"))
 using Test, SHA, Statistics
-for file in ("f1_branch_sum.jl","f2_branch_sum.jl")
-    Base.include(LDT,joinpath(dirname(pathof(LDT)),"..","test","reference",file))
+if !("--skip-reference" in ARGS)
+    for file in ("f1_branch_sum.jl","f2_branch_sum.jl")
+        Base.include(LDT,joinpath(dirname(pathof(LDT)),"..","test","reference",file))
+    end
 end
 const TEMPERATURES = Dict("beta_Zr"=>1300.,"MgO"=>307.0668660633561,"LiCoO2"=>300.,"SnSe"=>300.)
 const EXPECTED_IBZ = Dict("beta_Zr"=>120,"MgO"=>120,"LiCoO2"=>344,"SnSe"=>512)
+const EXTENDED_IBZ = Dict("BeTe"=>120,"CaF2"=>120,"LiYS2"=>344,"Li4NCl"=>344,
+    "Cu3VSe4"=>120,"CuAlSe2"=>288,"Rb2AlTlH6"=>120,"MgAl2O4"=>120,"CuSbS2"=>512)
 kernel(fn,uc,fc,mesh,pd,pi,pa,T,q) = fn(uc,fc,mesh,pd,pi,pa,T,q;n_threads=Threads.nthreads())
 function memory_status()
     text=read("/proc/self/status",String)
     Dict(key=>parse(Int,match(Regex("(?m)^"*key*":\\s+(\\d+)"),text).captures[1])*1024 for key in ("VmRSS","VmHWM"))
 end
-function main(name;validate_only=false)
+function main(name;validate_only=false,reference=true)
+    @assert reference || !validate_only
     @assert name != "SW_Si_conventional" && name != "CsPbBr3"
-    if name=="LJ_Ne_primitive"
+    extended=haskey(EXTENDED_IBZ,name)
+    campaign_root=extended ? joinpath(ROOT,"extended_dft") : @__DIR__
+    if extended
+        c=(name=name,source=joinpath("extended_dft",name,"prepared"),temperature=300.,conventional=false)
+        validation=TOML.parsefile(joinpath(ROOT,"extended_dft",name,"validation.toml"))
+        @assert validation["ready_for_kernel_validation"]
+        for (file,expected) in validation["input_sha256"]
+            @assert bytes2hex(sha256(read(joinpath(ROOT,c.source,file))))==expected
+        end
+    elseif name=="LJ_Ne_primitive"
         c=(name=name,source="data/existing/LJ_Neon_14K",temperature=14.,conventional=false)
     elseif haskey(TEMPERATURES,name)
         c=(name=name,source=joinpath("candidates",name,"prepared"),temperature=TEMPERATURES[name],conventional=false)
@@ -30,17 +44,19 @@ function main(name;validate_only=false)
         "input_sha256"=>Dict(f=>bytes2hex(sha256(read(joinpath(ROOT,c.source,f)))) for f in ("infile.ucposcar","infile.forceconstant","infile.forceconstant_thirdorder","infile.forceconstant_fourthorder")),
         "validation"=>Any[],"records"=>Any[],"warmup_records"=>Any[],"discarded_compile_records"=>Any[],
         "status"=>"validating","julia_version"=>string(VERSION),
+        "reference_validation_policy"=>reference ? "Classical and quantum F1/F2 parity on 3^3 mesh" : "No new reference run; unchanged kernels validated previously and on smallest new cases",
         "scope"=>"F1/F2 with fused S/Cv, internal preparation, Fourier transforms and allocations; excludes file loading, phonons, occupations and compilation",
         "repetition_note"=>"Three warmed deterministic repetitions, not independent stochastic seeds")
-    runpath=joinpath(@__DIR__,"runs",validate_only ? "validation" : "benchmark",name,"results.toml")
+    runpath=joinpath(campaign_root,"runs",validate_only ? "validation" : "benchmark",name,"results.toml")
     save()=save_toml(runpath,row)
     save()
+    methods=(("F1",LDT.free_energy_fourthorder,reference ? LDT.free_energy_fourthorder_reference : nothing,fcs[3]),
+             ("F2",LDT.free_energy_thirdorder,reference ? LDT.free_energy_thirdorder_reference : nothing,fcs[2]))
+    if reference
     small=benchmark_mesh(uc,3)
     spd=LDT.PhononDispersions(uc,fcs[1],small;n_threads=nt)
     spectrum_check(spd)
     spi,spa=LDT.precompute_planck_data(small,spd,c.temperature,nt)
-    methods=(("F1",LDT.free_energy_fourthorder,LDT.free_energy_fourthorder_reference,fcs[3]),
-             ("F2",LDT.free_energy_thirdorder,LDT.free_energy_thirdorder_reference,fcs[2]))
     @testset "$name reference parity" begin
         for (label,newfn,oldfn,fc) in methods, q in (false,true)
             println("VALIDATING ",name," ",label," quantum=",q);flush(stdout)
@@ -53,6 +69,7 @@ function main(name;validate_only=false)
             save()
         end
     end
+    end # optional reference validation
     if validate_only
         row["status"]="small_grid_validation_passed"
         save();return
@@ -63,6 +80,7 @@ function main(name;validate_only=false)
     row["n_ibz"]=length(mesh)
     @assert length(mesh.k_full)==3375
     haskey(EXPECTED_IBZ,name) && @assert length(mesh)==EXPECTED_IBZ[name]
+    extended && @assert length(mesh)==EXTENDED_IBZ[name]
     pi,pa=LDT.precompute_planck_data(mesh,pd,c.temperature,nt)
     row["status"]="warming"
     save()
@@ -108,10 +126,10 @@ function main(name;validate_only=false)
         "std_seconds"=>std([r["seconds"] for r in row["records"] if r["kernel"]==label]),
         "mean_allocated_bytes"=>mean(r["allocated_bytes"] for r in row["records"] if r["kernel"]==label)) for label in ("F1","F2")]
     row["status"]="complete";delete!(row,"current_kernel");delete!(row,"current_repetition");save()
-    save_toml(joinpath(@__DIR__,"final",name*".toml"),row)
+    save_toml(joinpath(campaign_root,extended ? "timings" : "final",name*".toml"),row)
     println("COMPLETE ",name," ",row["summary"]);flush(stdout)
 end
 validate_only="--validate-only" in ARGS
-names=filter(!=("--validate-only"),ARGS)
+names=filter(x->x ∉ ("--validate-only","--skip-reference"),ARGS)
 length(names)==1 || error("Supply one selected case and optional --validate-only")
-main(only(names);validate_only)
+main(only(names);validate_only,reference=!("--skip-reference" in ARGS))

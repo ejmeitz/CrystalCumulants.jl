@@ -10,3 +10,4 @@ zenodo/raw/
 nims_retry.html
 final/*/prepared/
 !final/summary.json
+publication/figures/
