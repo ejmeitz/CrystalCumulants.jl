@@ -1,0 +1,20 @@
+# Keep scripts and compact scientific records; bulky run artifacts stay on gpu02.
+*.log
+*.pid
+*.tar.gz
+*.jls
+telemetry.jsonl
+idle_check*.json
+status.json
+**/final/summary.json
+**/vendor/
+**/julia/
+**/runs/
+**/logs/
+/data/
+/final/f1_f2_scaling_partial.png
+**/final/cpu_*.txt
+/f2_mode_transform/free_energy_before_f2.jl
+# Pinning was a one-off diagnostic, not part of the accepted benchmark setup.
+/f1_variance/*.py
+/f1_variance/*.jl

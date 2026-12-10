@@ -1,0 +1,68 @@
+{
+  "fit": {
+    "name": "GaN_nonpolar_rc2max_rc3_4.0_rc4_3.4_s10",
+    "thirdorder_cutoff_requested_A": 4.0,
+    "scope": "Fit for computational timing inputs, not a convergence study",
+    "elapsed_seconds": 464.06998801231384,
+    "stride": 10,
+    "polar": false,
+    "mpi_ranks": 8,
+    "finished_utc": "2026-12-09T20:40:39.480",
+    "secondorder_cutoff_requested_A": 100.0,
+    "fourthorder_cutoff_requested_A": 3.4,
+    "status": "validated_for_timing",
+    "started_utc": "2026-12-09T20:32:55.341"
+  },
+  "validation": {
+    "scope": "Timing-input checks, not thermodynamic convergence",
+    "interaction_blocks_IFC2_IFC3_IFC4": [
+      200,
+      1444,
+      3936
+    ],
+    "negative_modes": 0,
+    "minimum_frequency_THz": 0.0,
+    "minimum_nongamma_frequency_THz": 0.5147306040600118,
+    "n_full": 3375,
+    "temperature_K": 300,
+    "spacegroup": 186,
+    "nongamma_skipped_modes": 0,
+    "branches": 12,
+    "maximum_frequency_THz": 20.2002650308369,
+    "primitive_atoms": 4,
+    "full_mesh": [
+      15,
+      15,
+      15
+    ],
+    "actual_cutoffs_A": [
+      5.239962000052918,
+      3.773860006555489,
+      3.265753916932918
+    ],
+    "fit_elapsed_seconds": 464.06998801231384,
+    "passed": true,
+    "kernel_skipped_modes": 3,
+    "polar": false,
+    "input_atoms": 4,
+    "n_ibz": 216
+  },
+  "files_sha256": {
+    "fit.toml": "96d42d75fb68a2f21389675f8021751c6e42520e09c3e3a05aa146c520be7bc7",
+    "infile.forceconstant": "6d9ead2d5745a58f02575a82a6b7c689752dd0cc8bbb9a49b08a3aea829b4756",
+    "infile.forceconstant_fourthorder": "674a3f7dce19a6b5a4e86c150be23fd5b919e71bff459f31971b1e6d9c1a40a7",
+    "infile.forceconstant_thirdorder": "5ea1c3000240939aa7ff769b4cf9f8d7a51b39e15059f1c3d4b16972829b45e9",
+    "infile.ssposcar": "f45d1f4f88991229639d67e73dc68bae6d11163cb25f55094769df675828a019",
+    "infile.ucposcar": "452e0e9b800cb563cafeae3c11e6a79dee525d981280ec5f3dd70d7fba9830a8",
+    "validation.toml": "4ad390504be1b2bf705ba71b8f85677989c5e488eeec523905bee0e4520a96ed"
+  },
+  "force_fit_diagnostics": {
+    "rms_residual_eV_per_A": 0.067274,
+    "component_std_residual_eV_per_A": 0.038841,
+    "r_squared": 0.996324,
+    "scope": "TDEP reported fit diagnostics, not independent validation"
+  },
+  "input_provenance": "data/provenance.json",
+  "cutoff_geometry": "preflight/gan_cutoff_geometry.json",
+  "raw_fit_log": "runs/GaN_nonpolar_rc2max_rc3_4.0_rc4_3.4_s10/extract_forceconstants.log"
+}

@@ -1,0 +1,427 @@
+{
+  "status": "complete",
+  "runs": [
+    {
+      "mode": "unpinned",
+      "index": 2,
+      "seconds": 57.180574792,
+      "compile_seconds": 0.0,
+      "gc_seconds": 0.005273806,
+      "telemetry_seconds": 55.03751349449158,
+      "average_busy_cpu_cores": 38.58113975684096,
+      "worker_migrations": 16,
+      "worker_involuntary_switches": 3117,
+      "worker_cpu_seconds_min": 52.48,
+      "worker_cpu_seconds_max": 53.85,
+      "major_page_faults": 0,
+      "numa_pages_first": {
+        "N0": 316683,
+        "N1": 252825
+      },
+      "numa_pages_last": {
+        "N0": 316934,
+        "N1": 252574
+      },
+      "node_busy_cpu_cores": 38.57805095450949,
+      "node_busy_minus_process_cores": -0.0030888023314687985,
+      "sampled_active_weighted_GHz": 2.454108629925832
+    },
+    {
+      "mode": "pinned",
+      "index": 3,
+      "seconds": 71.584401594,
+      "compile_seconds": 0.0,
+      "gc_seconds": 0.004791702,
+      "telemetry_seconds": 68.03528881072998,
+      "average_busy_cpu_cores": 36.86660325610938,
+      "worker_migrations": 0,
+      "worker_involuntary_switches": 4159,
+      "worker_cpu_seconds_min": 57.21,
+      "worker_cpu_seconds_max": 67.94,
+      "major_page_faults": 0,
+      "numa_pages_first": {
+        "N0": 342035,
+        "N1": 227770
+      },
+      "numa_pages_last": {
+        "N0": 342332,
+        "N1": 227473
+      },
+      "node_busy_cpu_cores": 36.9289238558175,
+      "node_busy_minus_process_cores": 0.06232059970812287,
+      "sampled_active_weighted_GHz": 2.577307759023435
+    },
+    {
+      "mode": "pinned",
+      "index": 4,
+      "seconds": 71.379298319,
+      "compile_seconds": 0.0,
+      "gc_seconds": 0.003835615,
+      "telemetry_seconds": 68.04239416122437,
+      "average_busy_cpu_cores": 36.793825832582236,
+      "worker_migrations": 0,
+      "worker_involuntary_switches": 3258,
+      "worker_cpu_seconds_min": 57.02,
+      "worker_cpu_seconds_max": 67.97,
+      "major_page_faults": 0,
+      "numa_pages_first": {
+        "N0": 327223,
+        "N1": 242603
+      },
+      "numa_pages_last": {
+        "N0": 327206,
+        "N1": 242620
+      },
+      "node_busy_cpu_cores": 36.82836312406013,
+      "node_busy_minus_process_cores": 0.034537291477896304,
+      "sampled_active_weighted_GHz": 2.5870067140924715
+    },
+    {
+      "mode": "unpinned",
+      "index": 5,
+      "seconds": 76.244818103,
+      "compile_seconds": 0.0,
+      "gc_seconds": 0.005097533,
+      "telemetry_seconds": 73.04192233085632,
+      "average_busy_cpu_cores": 36.60815480578346,
+      "worker_migrations": 32,
+      "worker_involuntary_switches": 3635,
+      "worker_cpu_seconds_min": 59.85,
+      "worker_cpu_seconds_max": 72.93,
+      "major_page_faults": 0,
+      "numa_pages_first": {
+        "N0": 342646,
+        "N1": 227197
+      },
+      "numa_pages_last": {
+        "N0": 342643,
+        "N1": 227200
+      },
+      "node_busy_cpu_cores": 36.63594706446478,
+      "node_busy_minus_process_cores": 0.02779225868132329,
+      "sampled_active_weighted_GHz": 2.6170067417049268
+    },
+    {
+      "mode": "unpinned",
+      "index": 6,
+      "seconds": 76.120773345,
+      "compile_seconds": 0.0,
+      "gc_seconds": 0.004658304,
+      "telemetry_seconds": 73.04449415206909,
+      "average_busy_cpu_cores": 36.656972316429595,
+      "worker_migrations": 27,
+      "worker_involuntary_switches": 3431,
+      "worker_cpu_seconds_min": 60.9,
+      "worker_cpu_seconds_max": 72.97,
+      "major_page_faults": 0,
+      "numa_pages_first": {
+        "N0": 342886,
+        "N1": 226982
+      },
+      "numa_pages_last": {
+        "N0": 342884,
+        "N1": 226984
+      },
+      "node_busy_cpu_cores": 36.695168213771176,
+      "node_busy_minus_process_cores": 0.038195897341580576,
+      "sampled_active_weighted_GHz": 2.618895362674647
+    },
+    {
+      "mode": "pinned",
+      "index": 7,
+      "seconds": 71.196874067,
+      "compile_seconds": 0.0,
+      "gc_seconds": 0.004086088,
+      "telemetry_seconds": 68.03861355781555,
+      "average_busy_cpu_cores": 36.67535050342545,
+      "worker_migrations": 0,
+      "worker_involuntary_switches": 3393,
+      "worker_cpu_seconds_min": 58.01,
+      "worker_cpu_seconds_max": 67.95,
+      "major_page_faults": 0,
+      "numa_pages_first": {
+        "N0": 342763,
+        "N1": 227117
+      },
+      "numa_pages_last": {
+        "N0": 342763,
+        "N1": 227117
+      },
+      "node_busy_cpu_cores": 36.72414632430411,
+      "node_busy_minus_process_cores": 0.04879582087865941,
+      "sampled_active_weighted_GHz": 2.590599878242503
+    }
+  ],
+  "summary": [
+    {
+      "mean_seconds": 69.84872208,
+      "std_seconds": 10.971112685518417,
+      "mode": "unpinned"
+    },
+    {
+      "mean_seconds": 71.38685799333332,
+      "std_seconds": 0.1938743344352317,
+      "mode": "pinned"
+    }
+  ],
+  "warmup_and_compile_discarded": [
+    {
+      "gc_seconds": 0.033726284,
+      "seconds": 57.393453923,
+      "compile_seconds": 3.248250709,
+      "worker_mapping_slot_julia_os_cpu": [
+        [
+          1,
+          2,
+          2723703,
+          0
+        ],
+        [
+          2,
+          3,
+          2723704,
+          1
+        ],
+        [
+          3,
+          4,
+          2723705,
+          2
+        ],
+        [
+          4,
+          5,
+          2723706,
+          3
+        ],
+        [
+          5,
+          6,
+          2723707,
+          4
+        ],
+        [
+          6,
+          7,
+          2723708,
+          5
+        ],
+        [
+          7,
+          8,
+          2723709,
+          6
+        ],
+        [
+          8,
+          9,
+          2723710,
+          7
+        ],
+        [
+          9,
+          10,
+          2723711,
+          8
+        ],
+        [
+          10,
+          11,
+          2723712,
+          9
+        ],
+        [
+          11,
+          12,
+          2723713,
+          10
+        ],
+        [
+          12,
+          13,
+          2723714,
+          11
+        ],
+        [
+          13,
+          14,
+          2723715,
+          12
+        ],
+        [
+          14,
+          15,
+          2723716,
+          13
+        ],
+        [
+          15,
+          16,
+          2723717,
+          14
+        ],
+        [
+          16,
+          17,
+          2723718,
+          15
+        ],
+        [
+          17,
+          18,
+          2723719,
+          16
+        ],
+        [
+          18,
+          19,
+          2723720,
+          17
+        ],
+        [
+          19,
+          20,
+          2723721,
+          18
+        ],
+        [
+          20,
+          21,
+          2723722,
+          19
+        ],
+        [
+          21,
+          22,
+          2723723,
+          20
+        ],
+        [
+          22,
+          23,
+          2723724,
+          21
+        ],
+        [
+          23,
+          24,
+          2723725,
+          22
+        ],
+        [
+          24,
+          25,
+          2723726,
+          23
+        ],
+        [
+          25,
+          26,
+          2723727,
+          24
+        ],
+        [
+          26,
+          27,
+          2723728,
+          25
+        ],
+        [
+          27,
+          28,
+          2723729,
+          26
+        ],
+        [
+          28,
+          29,
+          2723730,
+          28
+        ],
+        [
+          29,
+          30,
+          2723731,
+          29
+        ],
+        [
+          30,
+          31,
+          2723732,
+          38
+        ],
+        [
+          31,
+          32,
+          2723733,
+          30
+        ],
+        [
+          32,
+          33,
+          2723734,
+          31
+        ],
+        [
+          33,
+          34,
+          2723735,
+          32
+        ],
+        [
+          34,
+          35,
+          2723736,
+          33
+        ],
+        [
+          35,
+          36,
+          2723737,
+          34
+        ],
+        [
+          36,
+          37,
+          2723738,
+          35
+        ],
+        [
+          37,
+          38,
+          2723739,
+          36
+        ],
+        [
+          38,
+          39,
+          2723740,
+          37
+        ],
+        [
+          39,
+          40,
+          2723741,
+          39
+        ],
+        [
+          40,
+          41,
+          2723742,
+          39
+        ]
+      ],
+      "started_unix": 1796859459.662736,
+      "results": [
+        -2.1882944584157028e-05,
+        2.7039329754126324e-08,
+        2.697848964739968e-08
+      ],
+      "finished_unix": 1796859518.205686,
+      "mode": "warmup",
+      "index": 1,
+      "allocated_bytes": 313250120
+    }
+  ],
+  "note": "Telemetry excludes boundary seconds. CPU frequency is sampled scaling_cur_freq, not a hardware cycle-counter measurement. Initial idle evidence does not continuously exclude all external work."
+}

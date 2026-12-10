@@ -1,0 +1,73 @@
+mean_seconds = 3.621930629
+small_grid_max_relative_error = 4.711103634121521e-16
+std_seconds = 0.03680809964113795
+atoms = 1
+full_mesh = [15, 15, 15]
+case = "LJ_Ar_primitive"
+speedup = 1.810977474687575
+threads = 40
+blas_threads = 1
+baseline_mean_seconds = 6.559234784
+n_ibz = 120
+
+[[baseline_records]]
+gc_seconds = 1.878160911
+seconds = 6.592859026
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.9356335286905e-7, 7.014431559617588e-7]
+kernel = "F2"
+allocated_bytes = 19021172312
+measurement_driver_sha256 = "4d9c5a9881218e4ee2158274ec9d6eecd84126d38ddb4848e205135c49efd5cb"
+[[baseline_records]]
+gc_seconds = 1.879688235
+seconds = 6.546239477
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.9356335286905e-7, 7.014431559617588e-7]
+kernel = "F2"
+allocated_bytes = 19021174744
+measurement_driver_sha256 = "4d9c5a9881218e4ee2158274ec9d6eecd84126d38ddb4848e205135c49efd5cb"
+[[baseline_records]]
+gc_seconds = 1.882128843
+seconds = 6.538605849
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.9356335286905e-7, 7.014431559617588e-7]
+kernel = "F2"
+allocated_bytes = 19021172296
+measurement_driver_sha256 = "4d9c5a9881218e4ee2158274ec9d6eecd84126d38ddb4848e205135c49efd5cb"
+
+[[records]]
+gc_seconds = 0.031472147
+seconds = 3.66340986
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.935633528690499e-7, 7.014431559617587e-7]
+max_relative_error = 1.5265962073803272e-16
+allocated_bytes = 111866648
+[[records]]
+gc_seconds = 0.012791402
+seconds = 3.609218544
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.935633528690499e-7, 7.014431559617587e-7]
+max_relative_error = 1.5265962073803272e-16
+allocated_bytes = 111865448
+[[records]]
+gc_seconds = 0.014842173
+seconds = 3.593163483
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.935633528690499e-7, 7.014431559617587e-7]
+max_relative_error = 1.5265962073803272e-16
+allocated_bytes = 111865448
+
+[[discarded_compile_records]]
+gc_seconds = 0.053773536
+seconds = 3.877858222
+repetition = 1
+compile_seconds = 0.064322369
+result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.935633528690499e-7, 7.014431559617587e-7]
+max_relative_error = 1.5265962073803272e-16
+allocated_bytes = 113855768

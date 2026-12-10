@@ -1,0 +1,47 @@
+mean_seconds = 19.26467227266667
+small_grid_max_relative_error = 4.291734841013981e-15
+std_seconds = 0.037655524429975794
+atoms = 4
+full_mesh = [15, 15, 15]
+case = "GaN_wurtzite"
+discarded_compile_records = []
+speedup = 12.6010246597565
+threads = 40
+blas_threads = 1
+baseline_mean_seconds = 242.75461037
+n_ibz = 216
+
+[[baseline_records]]
+gc_seconds = 13.075959859
+seconds = 242.75461037
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [2.7199164502779686e-5, -8.254331108764589e-8, -1.0217371405122607e-7]
+kernel = "F1"
+allocated_bytes = 113478518096
+measurement_driver_sha256 = "8fe65ed8e8d033508d474351fc2bb73951220c3cfedf089a1cab0b101a515c3c"
+
+[[records]]
+gc_seconds = 0.099671816
+seconds = 19.22917871
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [2.7199164502779608e-5, -8.254331108764592e-8, -1.0217371405122608e-7]
+max_relative_error = 2.8650523856874973e-15
+allocated_bytes = 435321920
+[[records]]
+gc_seconds = 0.067053368
+seconds = 19.260668335
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [2.7199164502779608e-5, -8.254331108764592e-8, -1.0217371405122608e-7]
+max_relative_error = 2.8650523856874973e-15
+allocated_bytes = 435303152
+[[records]]
+gc_seconds = 0.060310986
+seconds = 19.304169773
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [2.7199164502779608e-5, -8.254331108764592e-8, -1.0217371405122608e-7]
+max_relative_error = 2.8650523856874973e-15
+allocated_bytes = 435300336

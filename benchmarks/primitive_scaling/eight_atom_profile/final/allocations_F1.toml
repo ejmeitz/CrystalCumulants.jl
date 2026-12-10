@@ -1,0 +1,16 @@
+sample_rate = 0.0001
+interpretation = "Samples are uniform by allocation event, not bytes; rare large buffers can be missed. Use measured allocation totals for bytes, sampled stacks to identify sources. Profiled wall times are not benchmark replacements."
+sampled_allocations = 9154
+
+[[groups]]
+type = "ComplexF64"
+site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/f1_covariance.jl:35 macro expansion"
+category = "F1_covariance_preparation"
+sampled_count = 9154
+sampled_bytes = 292928
+
+[profiled_call]
+gc_seconds = 0.741905545
+seconds = 58.632312251
+compile_seconds = 0.0
+allocated_bytes = 3401003376

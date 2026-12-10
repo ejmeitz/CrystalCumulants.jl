@@ -1,0 +1,67 @@
+passed = true
+
+[[cases]]
+folding_relative_error = 0.0
+modes = 3
+atoms = 1
+primitive_atoms = 1
+interaction_blocks = [79, 2935, 1255]
+n_ibz = 120
+case = "LJ_Ar_primitive"
+n_full = 3375
+
+    [cases.spectrum]
+    skipped_modes = 3
+    negative_modes = 0
+[[cases]]
+folding_relative_error = 0.0
+modes = 6
+atoms = 2
+primitive_atoms = 2
+interaction_blocks = [34, 266, 1522]
+n_ibz = 120
+case = "SW_Si_primitive"
+n_full = 3375
+
+    [cases.spectrum]
+    skipped_modes = 3
+    negative_modes = 0
+[[cases]]
+folding_relative_error = 1.03843709248522e-15
+modes = 12
+atoms = 4
+primitive_atoms = 1
+interaction_blocks = [316, 11740, 5020]
+n_ibz = 120
+case = "LJ_Ar_conventional"
+n_full = 3375
+
+    [cases.spectrum]
+    skipped_modes = 3
+    negative_modes = 0
+[[cases]]
+folding_relative_error = 0.0
+modes = 12
+atoms = 4
+primitive_atoms = 4
+interaction_blocks = [200, 1444, 3936]
+n_ibz = 216
+case = "GaN_wurtzite"
+n_full = 3375
+
+    [cases.spectrum]
+    skipped_modes = 3
+    negative_modes = 0
+[[cases]]
+folding_relative_error = 8.659826091693257e-16
+modes = 24
+atoms = 8
+primitive_atoms = 2
+interaction_blocks = [136, 1064, 6088]
+n_ibz = 120
+case = "SW_Si_conventional"
+n_full = 3375
+
+    [cases.spectrum]
+    skipped_modes = 3
+    negative_modes = 0

@@ -1,0 +1,56 @@
+scope = "F1 including covariance preparation and fused S/Cv; F2 unchanged"
+status = "passed"
+julia_version = "1.13.1"
+
+[[cases]]
+mean_seconds = 20.983046728666668
+small_grid_max_relative_error = 4.291734841013981e-15
+std_seconds = 0.4023465585782085
+atoms = 4
+full_mesh = [15, 15, 15]
+case = "GaN_wurtzite"
+discarded_compile_records = []
+speedup = 11.5690830559107
+threads = 40
+blas_threads = 1
+baseline_mean_seconds = 242.75461037
+n_ibz = 216
+
+    [[cases.baseline_records]]
+    gc_seconds = 13.075959859
+    seconds = 242.75461037
+    repetition = 1
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [2.7199164502779686e-5, -8.254331108764589e-8, -1.0217371405122607e-7]
+    kernel = "F1"
+    allocated_bytes = 113478518096
+    measurement_driver_sha256 = "8fe65ed8e8d033508d474351fc2bb73951220c3cfedf089a1cab0b101a515c3c"
+
+    [[cases.records]]
+    gc_seconds = 0.628645424
+    seconds = 20.738451262
+    repetition = 1
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [2.7199164502779608e-5, -8.254331108764592e-8, -1.0217371405122608e-7]
+    max_relative_error = 2.8650523856874973e-15
+    allocated_bytes = 2828402352
+    [[cases.records]]
+    gc_seconds = 0.596351804
+    seconds = 20.763273495
+    repetition = 2
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [2.7199164502779608e-5, -8.254331108764592e-8, -1.0217371405122608e-7]
+    max_relative_error = 2.8650523856874973e-15
+    allocated_bytes = 2828407648
+    [[cases.records]]
+    gc_seconds = 0.742361181
+    seconds = 21.447415429
+    repetition = 3
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [2.7199164502779608e-5, -8.254331108764592e-8, -1.0217371405122608e-7]
+    max_relative_error = 2.8650523856874973e-15
+    allocated_bytes = 2828393264
+
+[source_sha256]
+"free_energy.jl" = "b3ed3e8bd90adee8e206d65fbaa6157fd0473b57601c29fba05a12ea7e97635d"
+"f1_covariance.jl" = "98a1b37ae390195f5a62fd89e6879dbe6e1fc624a8aa464c0dc2174dd6a3099e"

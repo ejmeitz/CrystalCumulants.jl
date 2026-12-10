@@ -1,0 +1,76 @@
+{
+  "tutorial_commit": "d627fc6635785a7ac028cb837b5fb280ca70f1b9",
+  "tutorial_files": [
+    {
+      "path": "01_basics/GaN_infiles/infile.forces",
+      "git_blob_sha1": "05a467ae20c4e7d42affdb8a4ec381f5802d9985",
+      "bytes": 15656652
+    },
+    {
+      "path": "01_basics/GaN_infiles/infile.lotosplitting",
+      "git_blob_sha1": "f8b59e260593eb264e09d5e0acc225a8b282f4a8",
+      "bytes": 495
+    },
+    {
+      "path": "01_basics/GaN_infiles/infile.meta",
+      "git_blob_sha1": "1f2e1a040db81cd164a9c71172f4366212a193e6",
+      "bytes": 19
+    },
+    {
+      "path": "01_basics/GaN_infiles/infile.positions",
+      "git_blob_sha1": "be54d23a72826f90a1bedf1db931edc025b8ff04",
+      "bytes": 15656652
+    },
+    {
+      "path": "01_basics/GaN_infiles/infile.ssposcar",
+      "git_blob_sha1": "87322c94c93b1db6b90455b3ae736361be376e5e",
+      "bytes": 9133
+    },
+    {
+      "path": "01_basics/GaN_infiles/infile.stat",
+      "git_blob_sha1": "3beb5c64bb3b4a06ca7664fbfa752368ccf7c48c",
+      "bytes": 513981
+    },
+    {
+      "path": "01_basics/GaN_infiles/infile.stat.gnuplot",
+      "git_blob_sha1": "8ac3fb22ab27db9aca2020e2c6014141c53861f2",
+      "bytes": 1850
+    },
+    {
+      "path": "01_basics/GaN_infiles/infile.ucposcar",
+      "git_blob_sha1": "68f9c568b4c75af10b8f20449b978f2c77b45038",
+      "bytes": 577
+    },
+    {
+      "path": "07_Raman/example_GaN/.assets/infile.dielectric_tensor",
+      "git_blob_sha1": "49df0b103bd025b1af3431f2d046bdb48a25451c",
+      "bytes": 5184
+    },
+    {
+      "path": "07_Raman/example_GaN/.assets/infile.forceconstant",
+      "git_blob_sha1": "356260addc303d8d64df967d36644d5d20cc1d33",
+      "bytes": 270092
+    },
+    {
+      "path": "07_Raman/example_GaN/.assets/infile.forceconstant_thirdorder",
+      "git_blob_sha1": "0b090108dd9c33447599ee61a845f0a25a440c1b",
+      "bytes": 1577210
+    },
+    {
+      "path": "07_Raman/example_GaN/.assets/infile.ucposcar",
+      "git_blob_sha1": "c54cf988b523047769d8483a0b6e5e3e78f0d7c7",
+      "bytes": 577
+    }
+  ],
+  "packages": {
+    "CrystalCumulants": {
+      "git_head": "71e72cff1a90aebb1b55a9f28e1d99ebc2e4f6a6",
+      "archive_sha256": "193f1c5688f42aa28961ec9e3b0e209bb3d3c0f42fc3149cebe84440bf268c11"
+    },
+    "LatticeDynamicsToolkit": {
+      "git_head": "38cbb7a8e088f7f6aef1397624a2bbd99f476157",
+      "archive_sha256": "8dd5d3be8eae308f18b8d7495e3de1680fa5228bc1eb98b070be1bff6c13c0aa"
+    }
+  },
+  "source_scope": "Project.toml, src, ext where present, LICENSE, README.md; no local Manifest copied"
+}

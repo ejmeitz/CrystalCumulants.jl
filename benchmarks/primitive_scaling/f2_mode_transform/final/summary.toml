@@ -1,0 +1,145 @@
+scope = "F2 including mode-basis transforms and fused S/Cv; F1 unchanged"
+status = "passed"
+julia_version = "1.13.1"
+
+[[cases]]
+mean_seconds = 3.621930629
+small_grid_max_relative_error = 4.711103634121521e-16
+std_seconds = 0.03680809964113795
+atoms = 1
+full_mesh = [15, 15, 15]
+case = "LJ_Ar_primitive"
+speedup = 1.810977474687575
+threads = 40
+blas_threads = 1
+baseline_mean_seconds = 6.559234784
+n_ibz = 120
+
+    [[cases.baseline_records]]
+    gc_seconds = 1.878160911
+    seconds = 6.592859026
+    repetition = 1
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.9356335286905e-7, 7.014431559617588e-7]
+    kernel = "F2"
+    allocated_bytes = 19021172312
+    measurement_driver_sha256 = "4d9c5a9881218e4ee2158274ec9d6eecd84126d38ddb4848e205135c49efd5cb"
+    [[cases.baseline_records]]
+    gc_seconds = 1.879688235
+    seconds = 6.546239477
+    repetition = 2
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.9356335286905e-7, 7.014431559617588e-7]
+    kernel = "F2"
+    allocated_bytes = 19021174744
+    measurement_driver_sha256 = "4d9c5a9881218e4ee2158274ec9d6eecd84126d38ddb4848e205135c49efd5cb"
+    [[cases.baseline_records]]
+    gc_seconds = 1.882128843
+    seconds = 6.538605849
+    repetition = 3
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.9356335286905e-7, 7.014431559617588e-7]
+    kernel = "F2"
+    allocated_bytes = 19021172296
+    measurement_driver_sha256 = "4d9c5a9881218e4ee2158274ec9d6eecd84126d38ddb4848e205135c49efd5cb"
+
+    [[cases.records]]
+    gc_seconds = 0.031472147
+    seconds = 3.66340986
+    repetition = 1
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.935633528690499e-7, 7.014431559617587e-7]
+    max_relative_error = 1.5265962073803272e-16
+    allocated_bytes = 111866648
+    [[cases.records]]
+    gc_seconds = 0.012791402
+    seconds = 3.609218544
+    repetition = 2
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.935633528690499e-7, 7.014431559617587e-7]
+    max_relative_error = 1.5265962073803272e-16
+    allocated_bytes = 111865448
+    [[cases.records]]
+    gc_seconds = 0.014842173
+    seconds = 3.593163483
+    repetition = 3
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.935633528690499e-7, 7.014431559617587e-7]
+    max_relative_error = 1.5265962073803272e-16
+    allocated_bytes = 111865448
+
+    [[cases.discarded_compile_records]]
+    gc_seconds = 0.053773536
+    seconds = 3.877858222
+    repetition = 1
+    compile_seconds = 0.064322369
+    result_F_S_Cv_atomic_units = [-2.8026827313058225e-5, 6.935633528690499e-7, 7.014431559617587e-7]
+    max_relative_error = 1.5265962073803272e-16
+    allocated_bytes = 113855768
+[[cases]]
+mean_seconds = 4.687824205333333
+small_grid_max_relative_error = 4.954142590133524e-16
+std_seconds = 0.08399882465117985
+atoms = 2
+full_mesh = [15, 15, 15]
+case = "SW_Si_primitive"
+discarded_compile_records = []
+speedup = 15.89048839791903
+threads = 40
+blas_threads = 1
+baseline_mean_seconds = 74.49181614633333
+n_ibz = 120
+
+    [[cases.baseline_records]]
+    gc_seconds = 34.025847587
+    seconds = 74.891618632
+    repetition = 1
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-9.216559187317383e-5, 1.1516846525789433e-7, 1.1521220255641359e-7]
+    kernel = "F2"
+    allocated_bytes = 153889567672
+    [[cases.baseline_records]]
+    gc_seconds = 34.262491418
+    seconds = 74.613650643
+    repetition = 2
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-9.216559187317383e-5, 1.1516846525789433e-7, 1.1521220255641359e-7]
+    kernel = "F2"
+    allocated_bytes = 153889570920
+    [[cases.baseline_records]]
+    gc_seconds = 33.902762774
+    seconds = 73.970179164
+    repetition = 3
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-9.216559187317383e-5, 1.1516846525789433e-7, 1.1521220255641359e-7]
+    kernel = "F2"
+    allocated_bytes = 153889574280
+
+    [[cases.records]]
+    gc_seconds = 0.030782189
+    seconds = 4.78460627
+    repetition = 1
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-9.216559187317384e-5, 1.1516846525789433e-7, 1.152122025564136e-7]
+    max_relative_error = 1.470454090363572e-16
+    allocated_bytes = 116771192
+    [[cases.records]]
+    gc_seconds = 0.013294299
+    seconds = 4.633890023
+    repetition = 2
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-9.216559187317384e-5, 1.1516846525789433e-7, 1.152122025564136e-7]
+    max_relative_error = 1.470454090363572e-16
+    allocated_bytes = 116773576
+    [[cases.records]]
+    gc_seconds = 0.014679981
+    seconds = 4.644976323
+    repetition = 3
+    compile_seconds = 0.0
+    result_F_S_Cv_atomic_units = [-9.216559187317384e-5, 1.1516846525789433e-7, 1.152122025564136e-7]
+    max_relative_error = 1.470454090363572e-16
+    allocated_bytes = 116769976
+
+[source_sha256]
+"free_energy.jl" = "481146d59ce2e5228d92316ae6e2001700c43e2ad38c189256d56eb7a99147b7"
+"f2_mode_transform.jl" = "12fcae8c572c3267e1264fbbd7a39f8f6e83ec749ec3d03e24eeb5b41ed53694"

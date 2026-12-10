@@ -1,0 +1,85 @@
+atoms = 8
+full_mesh = [15, 15, 15]
+threads = 40
+blas_threads = 1
+status = "complete"
+n_ibz = 120
+source_sha256 = "bedc971e6c0c3a2e9ca862b50a7403a63245ca148e59bcbaea15ab5a44d27aa1"
+
+[[preparation]]
+method = "boxed"
+gc_seconds = 0.957132991
+seconds = 1.723964869
+required_output_bytes = 96629760
+repetition = 1
+allocated_bytes = 3188603104
+[[preparation]]
+method = "concrete"
+gc_seconds = 0.0
+seconds = 0.093048118
+required_output_bytes = 96629760
+repetition = 1
+allocated_bytes = 96669136
+[[preparation]]
+method = "concrete"
+gc_seconds = 0.0
+seconds = 0.074778586
+required_output_bytes = 96629760
+repetition = 2
+allocated_bytes = 96669136
+[[preparation]]
+method = "boxed"
+gc_seconds = 0.892765056
+seconds = 1.537816055
+required_output_bytes = 96629760
+repetition = 2
+allocated_bytes = 3188600272
+[[preparation]]
+method = "boxed"
+gc_seconds = 0.849245326
+seconds = 1.518794369
+required_output_bytes = 96629760
+repetition = 3
+allocated_bytes = 3188600272
+[[preparation]]
+method = "concrete"
+gc_seconds = 0.0
+seconds = 0.080022288
+required_output_bytes = 96629760
+repetition = 3
+allocated_bytes = 96669136
+
+[[records]]
+gc_seconds = 0.0
+seconds = 58.696710191
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1882944584157028e-5, 2.7039329754126324e-8, 2.697848964739968e-8]
+allocated_bytes = 309069008
+[[records]]
+gc_seconds = 0.0
+seconds = 82.706223494
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1882944584157028e-5, 2.7039329754126324e-8, 2.697848964739968e-8]
+allocated_bytes = 309082368
+[[records]]
+gc_seconds = 0.0
+seconds = 71.089850157
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1882944584157028e-5, 2.7039329754126324e-8, 2.697848964739968e-8]
+allocated_bytes = 309077536
+
+[[discarded_compile_records]]
+gc_seconds = 0.0
+seconds = 61.057835973
+repetition = 1
+compile_seconds = 0.198914762
+result_F_S_Cv_atomic_units = [-2.1882944584157028e-5, 2.7039329754126324e-8, 2.697848964739968e-8]
+allocated_bytes = 314930784
+
+[summary]
+mean_seconds = 70.83092794733334
+std_seconds = 12.006850660965492
+mean_allocated_bytes = 3.09076304e8

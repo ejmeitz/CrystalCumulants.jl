@@ -1,0 +1,140 @@
+scope = "Optimized reciprocal-space F1/F2 with fused S/Cv, covariance/scaled-eigenvector preparation, Fourier transforms and allocations; excludes phonons, occupations and compilation"
+n_full = 3375
+temperature_K = 1600.0
+julia_version = "1.13.1"
+modes = 24
+baseline_note = "Original eight-atom full-grid runtimes were never measured; earlier concurrency-pilot extrapolations are not timing baselines"
+atoms = 8
+primitive_atoms = 2
+full_mesh = [15, 15, 15]
+interaction_blocks = [136, 1064, 6088]
+measurement_started_unix = 1.796856503967968e9
+case = "SW_Si_conventional"
+discarded_compile_records = []
+threads = 40
+blas_threads = 1
+folding_relative_error = 8.659826091693257e-16
+status = "complete"
+n_ibz = 120
+
+[[records]]
+gc_seconds = 0.88801896
+seconds = 58.169364341
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1882944584157028e-5, 2.7039329754126324e-8, 2.697848964739968e-8]
+kernel = "F1"
+allocated_bytes = 3401000576
+
+    [records.process_memory_bytes]
+    VmRSS = 2398064640
+    VmHWM = 2398064640
+[[records]]
+gc_seconds = 0.040553302
+seconds = 32.688783372
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-9.271294524572047e-5, 1.1586031760128986e-7, 1.1590432637852393e-7]
+kernel = "F2"
+allocated_bytes = 233577864
+
+    [records.process_memory_bytes]
+    VmRSS = 2340306944
+    VmHWM = 2405457920
+[[records]]
+gc_seconds = 0.030043626
+seconds = 32.913319971
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-9.271294524572047e-5, 1.1586031760128986e-7, 1.1590432637852393e-7]
+kernel = "F2"
+allocated_bytes = 233575448
+
+    [records.process_memory_bytes]
+    VmRSS = 2341412864
+    VmHWM = 2405457920
+[[records]]
+gc_seconds = 0.831031302
+seconds = 68.450435554
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1882944584157028e-5, 2.7039329754126324e-8, 2.697848964739968e-8]
+kernel = "F1"
+allocated_bytes = 3401003872
+
+    [records.process_memory_bytes]
+    VmRSS = 2402652160
+    VmHWM = 2432221184
+[[records]]
+gc_seconds = 0.804933116
+seconds = 79.860685449
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1882944584157028e-5, 2.7039329754126324e-8, 2.697848964739968e-8]
+kernel = "F1"
+allocated_bytes = 3401013488
+
+    [records.process_memory_bytes]
+    VmRSS = 2403725312
+    VmHWM = 2526367744
+[[records]]
+gc_seconds = 0.026982294
+seconds = 33.0293003
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-9.271294524572047e-5, 1.1586031760128986e-7, 1.1590432637852393e-7]
+kernel = "F2"
+allocated_bytes = 233576648
+
+    [records.process_memory_bytes]
+    VmRSS = 2245390336
+    VmHWM = 2526367744
+
+[[summary]]
+mean_seconds = 68.826828448
+std_seconds = 10.8505578916746
+mean_allocated_bytes = 3.4010059786666665e9
+kernel = "F1"
+[[summary]]
+mean_seconds = 32.87713454766667
+std_seconds = 0.17311840806222348
+mean_allocated_bytes = 2.3357665333333334e8
+kernel = "F2"
+
+[[validation]]
+optimized = [-1.989497155946697e-5, 2.486871444933369e-8, 2.4868714449333678e-8]
+reference = [-1.9894971559466972e-5, 2.486871444933377e-8, 2.486871444933377e-8]
+kernel = "F1"
+max_relative_error = 3.7253324370541004e-15
+mesh = [3, 3, 3]
+quantum = false
+[[validation]]
+optimized = [-2.013713338375482e-5, 2.4883955884561826e-8, 2.4823476461965175e-8]
+reference = [-2.0137133383754868e-5, 2.4883955884561935e-8, 2.482347646196515e-8]
+kernel = "F1"
+max_relative_error = 4.387881145728121e-15
+mesh = [3, 3, 3]
+quantum = true
+[[validation]]
+optimized = [-9.236915360947666e-5, 1.1546144201184652e-7, 1.1546144201184652e-7]
+reference = [-9.236915360947667e-5, 1.1546144201184652e-7, 1.1546144201184652e-7]
+kernel = "F2"
+max_relative_error = 1.4672135259966673e-16
+mesh = [3, 3, 3]
+quantum = false
+[[validation]]
+optimized = [-8.973578938325553e-5, 1.1211189451143027e-7, 1.1215485175369791e-7]
+reference = [-8.973578938325561e-5, 1.1211189451143021e-7, 1.1215485175369789e-7]
+kernel = "F2"
+max_relative_error = 9.061620062104893e-16
+mesh = [3, 3, 3]
+quantum = true
+
+[spectrum]
+skipped_modes = 3
+negative_modes = 0
+
+[source_sha256]
+"free_energy.jl" = "481146d59ce2e5228d92316ae6e2001700c43e2ad38c189256d56eb7a99147b7"
+"f2_mode_transform.jl" = "12fcae8c572c3267e1264fbbd7a39f8f6e83ec749ec3d03e24eeb5b41ed53694"
+"f1_covariance.jl" = "a255a11998b1452af875e3bb207227c32e0fa20ada2647eccd61888b2b2c8686"

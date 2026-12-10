@@ -1,0 +1,58 @@
+scope = "Input parsing and actual 15^3 symmetry counts; no runtime measurements"
+
+[[cases]]
+spacegroup = 225
+name = "LJ_Argon_80K"
+primitive_atoms = 1
+IFC2 = "parsed"
+IFC3 = "parsed"
+IFC4 = "parsed"
+input_atoms = 1
+n_ibz = 120
+n_full = 3375
+[[cases]]
+spacegroup = 225
+name = "LJ_Neon_14K"
+primitive_atoms = 1
+IFC2 = "parsed"
+IFC3 = "parsed"
+IFC4 = "parsed"
+input_atoms = 1
+n_ibz = 120
+n_full = 3375
+[[cases]]
+spacegroup = 227
+name = "SW_Silicon_1600K"
+primitive_atoms = 2
+IFC2 = "parsed"
+IFC3 = "parsed"
+IFC4 = "parsed"
+input_atoms = 2
+n_ibz = 120
+n_full = 3375
+[[cases]]
+spacegroup = 186
+name = "GaN_reference"
+primitive_atoms = 4
+IFC2 = "parsed"
+IFC3 = "parsed"
+IFC4 = "not staged"
+input_atoms = 4
+n_ibz = 216
+n_full = 3375
+[[cases]]
+spacegroup = 225
+name = "LJ_Ar_conventional"
+primitive_atoms = 1
+input_atoms = 4
+n_ibz = 120
+n_full = 3375
+IFCs = "periodic remapping pending"
+[[cases]]
+spacegroup = 227
+name = "SW_Si_conventional"
+primitive_atoms = 2
+input_atoms = 8
+n_ibz = 120
+n_full = 3375
+IFCs = "periodic remapping pending"

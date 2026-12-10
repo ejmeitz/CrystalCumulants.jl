@@ -1,0 +1,480 @@
+full_mesh = [15, 15, 15]
+case = "SW_Si_conventional"
+threads = 40
+blas_threads = 1
+cold_setup_note = "Includes JIT, I/O, remapping and validation; not a warmed production setup measurement."
+status = "complete"
+
+[cold_input_load_remap_and_folding_check]
+gc_seconds = 0.0
+seconds = 0.393948116
+compile_seconds = 0.310512324
+allocated_bytes = 57853400
+
+[phases.occupations]
+median_seconds = 0.00176265
+mean_allocated_bytes = 2.050992e6
+
+    [[phases.occupations.records]]
+    gc_seconds = 0.0
+    seconds = 0.001933818
+    compile_seconds = 0.0
+    allocated_bytes = 2050992
+    [[phases.occupations.records]]
+    gc_seconds = 0.0
+    seconds = 0.00176265
+    compile_seconds = 0.0
+    allocated_bytes = 2050992
+    [[phases.occupations.records]]
+    gc_seconds = 0.0
+    seconds = 0.000917028
+    compile_seconds = 0.0
+    allocated_bytes = 2050992
+
+[phases.F2_scaled_eigenvectors]
+median_seconds = 0.015433953
+mean_allocated_bytes = 9.6658608e7
+
+    [[phases.F2_scaled_eigenvectors.records]]
+    gc_seconds = 0.0
+    seconds = 0.017853808
+    compile_seconds = 0.0
+    allocated_bytes = 96658608
+    [[phases.F2_scaled_eigenvectors.records]]
+    gc_seconds = 0.0
+    seconds = 0.015433953
+    compile_seconds = 0.0
+    allocated_bytes = 96658608
+    [[phases.F2_scaled_eigenvectors.records]]
+    gc_seconds = 0.0
+    seconds = 0.014236223
+    compile_seconds = 0.0
+    allocated_bytes = 96658608
+
+[phases.F1_covariances]
+median_seconds = 1.562971364
+mean_allocated_bytes = 3.188602096e9
+
+    [[phases.F1_covariances.records]]
+    gc_seconds = 0.880443213
+    seconds = 1.562971364
+    compile_seconds = 0.0
+    allocated_bytes = 3188603040
+    [[phases.F1_covariances.records]]
+    gc_seconds = 0.829277782
+    seconds = 1.536855311
+    compile_seconds = 0.0
+    allocated_bytes = 3188603040
+    [[phases.F1_covariances.records]]
+    gc_seconds = 0.853541744
+    seconds = 1.57003553
+    compile_seconds = 0.0
+    allocated_bytes = 3188600208
+
+[phases.phonons]
+median_seconds = 0.490877713
+mean_allocated_bytes = 8.01675104e8
+
+    [[phases.phonons.records]]
+    gc_seconds = 0.183987742
+    seconds = 0.574500734
+    compile_seconds = 0.0
+    allocated_bytes = 801675104
+    [[phases.phonons.records]]
+    gc_seconds = 0.098120932
+    seconds = 0.490877713
+    compile_seconds = 0.0
+    allocated_bytes = 801675104
+    [[phases.phonons.records]]
+    gc_seconds = 0.090156427
+    seconds = 0.470368015
+    compile_seconds = 0.0
+    allocated_bytes = 801675104
+
+[phases.mesh_adapter_including_validation]
+median_seconds = 0.402251839
+mean_allocated_bytes = 3.30242e7
+
+    [[phases.mesh_adapter_including_validation.records]]
+    gc_seconds = 0.0
+    seconds = 0.402025135
+    compile_seconds = 0.0
+    allocated_bytes = 33024200
+    [[phases.mesh_adapter_including_validation.records]]
+    gc_seconds = 0.0
+    seconds = 0.402251839
+    compile_seconds = 0.0
+    allocated_bytes = 33024200
+    [[phases.mesh_adapter_including_validation.records]]
+    gc_seconds = 0.0
+    seconds = 0.402818817
+    compile_seconds = 0.0
+    allocated_bytes = 33024200
+
+[allocations.F1]
+sample_rate = 0.0001
+interpretation = "Samples are uniform by allocation event, not bytes; rare large buffers can be missed. Use measured allocation totals for bytes, sampled stacks to identify sources. Profiled wall times are not benchmark replacements."
+sampled_allocations = 9154
+
+    [[allocations.F1.groups]]
+    type = "ComplexF64"
+    site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/f1_covariance.jl:35 macro expansion"
+    category = "F1_covariance_preparation"
+    sampled_count = 9154
+    sampled_bytes = 292928
+
+    [allocations.F1.profiled_call]
+    gc_seconds = 0.741905545
+    seconds = 58.632312251
+    compile_seconds = 0.0
+    allocated_bytes = 3401003376
+
+[allocations.F2]
+sample_rate = 0.0001
+interpretation = "Samples are uniform by allocation event, not bytes; rare large buffers can be missed. Use measured allocation totals for bytes, sampled stacks to identify sources. Profiled wall times are not benchmark replacements."
+sampled_allocations = 599
+
+    [[allocations.F2.groups]]
+    type = "ComplexF64"
+    site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/f2_mode_transform.jl:14 macro expansion"
+    category = "F2_eigenvector_preparation"
+    sampled_count = 263
+    sampled_bytes = 8416
+    [[allocations.F2.groups]]
+    type = "Matrix{ComplexF64}"
+    site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/f2_mode_transform.jl:32 _thirdorder_modes!"
+    category = "F2_mode_transforms"
+    sampled_count = 96
+    sampled_bytes = 4608
+    [[allocations.F2.groups]]
+    type = "Matrix{ComplexF64}"
+    site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/f2_mode_transform.jl:28 _thirdorder_modes!"
+    category = "F2_mode_transforms"
+    sampled_count = 96
+    sampled_bytes = 4608
+    [[allocations.F2.groups]]
+    type = "Tuple{Int64, Int64, Int64}"
+    site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/types/meshes.jl:203 fft_third_grid_index"
+    category = "q_coordinate_and_momentum"
+    sampled_count = 51
+    sampled_bytes = 1224
+    [[allocations.F2.groups]]
+    type = "Core.Box"
+    site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/types/meshes.jl:195 fft_third_grid_index"
+    category = "q_coordinate_and_momentum"
+    sampled_count = 48
+    sampled_bytes = 768
+    [[allocations.F2.groups]]
+    type = "Tuple{Int64, Int64, Int64}"
+    site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/types/meshes.jl:200 fft_third_grid_index"
+    category = "q_coordinate_and_momentum"
+    sampled_count = 45
+    sampled_bytes = 1440
+
+    [allocations.F2.profiled_call]
+    gc_seconds = 0.041568002
+    seconds = 31.819166933
+    compile_seconds = 0.0
+    allocated_bytes = 233579864
+
+[cpu.F1]
+nonidle_sample_count = 23094
+sample_count = 66000
+buffer_full = false
+interpretation = "Mutually exclusive algorithm-stack categories; include nested runtime costs. Nonidle shares are active sampled-stack shares, not wall-time fractions. Scheduler classification is heuristic; raw profiles are retained."
+
+    [cpu.F1.profiled_call]
+    recovered_raw_profile = true
+    wall_time_not_saved = true
+
+    [[cpu.F1.categories]]
+    samples = 42906
+    category = "scheduler_or_idle"
+    nonidle_sample_percent = 0.0
+    all_sample_percent = 65.00909090909092
+    [[cpu.F1.categories]]
+    samples = 16339
+    category = "F1_Fourier"
+    nonidle_sample_percent = 70.7499783493548
+    all_sample_percent = 24.756060606060608
+    [[cpu.F1.categories]]
+    samples = 5959
+    category = "F1_contraction"
+    nonidle_sample_percent = 25.80323893652031
+    all_sample_percent = 9.02878787878788
+    [[cpu.F1.categories]]
+    samples = 672
+    category = "F1_covariance_preparation"
+    nonidle_sample_percent = 2.9098467134320605
+    all_sample_percent = 1.018181818181818
+    [[cpu.F1.categories]]
+    samples = 108
+    category = "GC_runtime"
+    nonidle_sample_percent = 0.4676539360872954
+    all_sample_percent = 0.16363636363636364
+    [[cpu.F1.categories]]
+    samples = 13
+    category = "other_runtime"
+    nonidle_sample_percent = 0.05629167749198926
+    all_sample_percent = 0.019696969696969695
+    [[cpu.F1.categories]]
+    samples = 3
+    category = "kernel_other_or_dispatch"
+    nonidle_sample_percent = 0.012990387113535984
+    all_sample_percent = 0.004545454545454545
+
+    [[cpu.F1.top_leaf_frames]]
+    samples = 49838
+    location = "/usr/lib/x86_64-linux-gnu/libc.so.6:-1 "
+    [[cpu.F1.top_leaf_frames]]
+    samples = 5263
+    location = "./array.jl:1025 _setindex!"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 5025
+    location = "./float.jl:494 *"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 1246
+    location = "./float.jl:492 +"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 964
+    location = "./promotion.jl:641 =="
+    [[cpu.F1.top_leaf_frames]]
+    samples = 685
+    location = "./float.jl:493 -"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 391
+    location = "./range.jl:928 iterate"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 329
+    location = "./essentials.jl:10 size"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 296
+    location = "/cache/build/builder-amdci4-8/julialang/julia-ci/src/gc-stock.c:354 maybe_collect"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 248
+    location = "./tuple.jl:33 getindex"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 238
+    location = "./essentials.jl:0 pretransform_phi4!"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 194
+    location = "./essentials.jl:385 checkbounds"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 191
+    location = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/free_energy.jl:452 pretransform_phi4!"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 172
+    location = "./range.jl:0 pretransform_phi4!"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 90
+    location = "./float.jl:497 muladd"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 80
+    location = ":-1 "
+    [[cpu.F1.top_leaf_frames]]
+    samples = 70
+    location = "./essentials.jl:975 getindex"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 34
+    location = "./complex.jl:578 cis"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 34
+    location = "./special/trig.jl:177 sincos"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 31
+    location = "/usr/lib/x86_64-linux-gnu/libc.so.6:-1 __madvise"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 31
+    location = "./special/trig.jl:0 sincos"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 24
+    location = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/f1_covariance.jl:64 _contract_fourthorder_covariances"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 22
+    location = "./int.jl:87 +"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 20
+    location = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/f1_covariance.jl:0 _contract_fourthorder_covariances"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 17
+    location = "/cache/build/builder-amdci4-8/julialang/julia-ci/src/gc-stock.h:350 set_page_metadata"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 15
+    location = "./float.jl:622 <"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 14
+    location = "./int.jl:393 &"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 13
+    location = "/cache/build/builder-amdci4-8/julialang/julia-ci/src/gc-stock.h:160 push_lf_back"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 13
+    location = "/cache/build/builder-amdci4-8/julialang/julia-ci/src/gf.c:4228 sig_match_fast"
+    [[cpu.F1.top_leaf_frames]]
+    samples = 12
+    location = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/f1_covariance.jl:35 macro expansion"
+
+[cpu.F2]
+nonidle_sample_count = 22879
+sample_count = 47453
+buffer_full = false
+interpretation = "Mutually exclusive algorithm-stack categories; include nested runtime costs. Nonidle shares are active sampled-stack shares, not wall-time fractions. Scheduler classification is heuristic; raw profiles are retained."
+
+    [cpu.F2.profiled_call]
+    gc_seconds = 0.063895768
+    seconds = 30.534823179
+    compile_seconds = 0.0
+    allocated_bytes = 233578424
+
+    [[cpu.F2.categories]]
+    samples = 24574
+    category = "scheduler_or_idle"
+    nonidle_sample_percent = 0.0
+    all_sample_percent = 51.785977704254734
+    [[cpu.F2.categories]]
+    samples = 16816
+    category = "F2_thermal_branch_loop"
+    nonidle_sample_percent = 73.4997158966738
+    all_sample_percent = 35.43716940973174
+    [[cpu.F2.categories]]
+    samples = 4530
+    category = "F2_mode_transforms"
+    nonidle_sample_percent = 19.799816425543074
+    all_sample_percent = 9.54628790592797
+    [[cpu.F2.categories]]
+    samples = 796
+    category = "F2_Fourier"
+    nonidle_sample_percent = 3.4791730407797545
+    all_sample_percent = 1.6774492655891091
+    [[cpu.F2.categories]]
+    samples = 511
+    category = "other_runtime"
+    nonidle_sample_percent = 2.233489225927707
+    all_sample_percent = 1.0768549933618528
+    [[cpu.F2.categories]]
+    samples = 190
+    category = "kernel_other_or_dispatch"
+    nonidle_sample_percent = 0.8304558765680318
+    all_sample_percent = 0.40039618148483763
+    [[cpu.F2.categories]]
+    samples = 27
+    category = "q_coordinate_and_momentum"
+    nonidle_sample_percent = 0.11801215088072031
+    all_sample_percent = 0.05689840473731903
+    [[cpu.F2.categories]]
+    samples = 7
+    category = "GC_runtime"
+    nonidle_sample_percent = 0.030595742820927488
+    all_sample_percent = 0.01475143826523086
+    [[cpu.F2.categories]]
+    samples = 2
+    category = "F2_eigenvector_preparation"
+    nonidle_sample_percent = 0.008741640805979282
+    all_sample_percent = 0.004214696647208817
+
+    [[cpu.F2.top_leaf_frames]]
+    samples = 25940
+    location = "/usr/lib/x86_64-linux-gnu/libc.so.6:-1 "
+    [[cpu.F2.top_leaf_frames]]
+    samples = 3319
+    location = "./complex.jl:478 inv"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 2629
+    location = "./float.jl:698 abs"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 2332
+    location = "./float.jl:494 *"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 2331
+    location = "/home/emeitz/.julia/juliaup/julia-1.13.1+0.x64.linux.gnu/bin/../lib/julia/libopenblas64_.so:-1 zgemm_kernel_n_SKYLAKEX"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 1888
+    location = "./float.jl:495 /"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 1487
+    location = "./float.jl:492 +"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 1101
+    location = "./essentials.jl:854 ifelse"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 855
+    location = "./float.jl:623 <="
+    [[cpu.F2.top_leaf_frames]]
+    samples = 498
+    location = "./complex.jl:477 inv"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 483
+    location = "./complex.jl:472 inv"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 452
+    location = "./complex.jl:347 /"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 446
+    location = "/home/emeitz/.julia/juliaup/julia-1.13.1+0.x64.linux.gnu/bin/../lib/julia/libopenblas64_.so:-1 zgemm_itcopy_SKYLAKEX"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 429
+    location = "./complex.jl:0 inv"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 328
+    location = "./essentials.jl:975 getindex"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 312
+    location = "/home/emeitz/.julia/juliaup/julia-1.13.1+0.x64.linux.gnu/bin/../lib/julia/libopenblas64_.so:-1 zgemm_beta_SKYLAKEX"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 283
+    location = "./array.jl:1025 _setindex!"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 261
+    location = "/home/emeitz/.julia/juliaup/julia-1.13.1+0.x64.linux.gnu/bin/../lib/julia/libopenblas64_.so:-1 zgemm_oncopy_SKYLAKEX"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 195
+    location = "./float.jl:0 macro expansion"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 194
+    location = "./essentials.jl:385 checkbounds"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 187
+    location = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/free_energy.jl:0 macro expansion"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 168
+    location = "./float.jl:493 -"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 163
+    location = "./complex.jl:14 Complex"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 127
+    location = "./float.jl:497 muladd"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 119
+    location = "./int.jl:559 <"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 77
+    location = "/usr/lib/x86_64-linux-gnu/libc.so.6:-1 pthread_mutex_lock"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 56
+    location = "./essentials.jl:10 size"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 52
+    location = "./float.jl:622 <"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 51
+    location = "./math.jl:646 sqrt"
+    [[cpu.F2.top_leaf_frames]]
+    samples = 46
+    location = "./abstractarray.jl:728 checkbounds_indices"
+
+[[unprofiled_baseline_summary]]
+mean_seconds = 68.826828448
+std_seconds = 10.8505578916746
+mean_allocated_bytes = 3.4010059786666665e9
+kernel = "F1"
+[[unprofiled_baseline_summary]]
+mean_seconds = 32.87713454766667
+std_seconds = 0.17311840806222348
+mean_allocated_bytes = 2.3357665333333334e8
+kernel = "F2"
+
+[source_sha256]
+"free_energy.jl" = "481146d59ce2e5228d92316ae6e2001700c43e2ad38c189256d56eb7a99147b7"
+"f2_mode_transform.jl" = "12fcae8c572c3267e1264fbbd7a39f8f6e83ec749ec3d03e24eeb5b41ed53694"
+"f1_covariance.jl" = "a255a11998b1452af875e3bb207227c32e0fa20ada2647eccd61888b2b2c8686"

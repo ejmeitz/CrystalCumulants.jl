@@ -1,0 +1,63 @@
+{
+  "full_mesh": [
+    15,
+    15,
+    15
+  ],
+  "ordinate": "raw elapsed wall time in seconds",
+  "abscissa": "atoms in computational cell",
+  "color": "measured N_IBZ",
+  "normalize_times": false,
+  "graphene": false,
+  "polar_corrections": false,
+  "timings": "separate F1 and F2 calls; current kernels also evaluate S and Cv",
+  "exclude_from_timing": [
+    "JIT compilation",
+    "IFC fitting",
+    "file loading"
+  ],
+  "cases": [
+    {
+      "name": "LJ_Ar_primitive",
+      "atoms": 1,
+      "primitive_atoms": 1,
+      "source": "data/existing/LJ_Argon_80K",
+      "status": "IFC2_IFC3_IFC4_available"
+    },
+    {
+      "name": "SW_Si_primitive",
+      "atoms": 2,
+      "primitive_atoms": 2,
+      "source": "data/existing/SW_Silicon_1600K",
+      "status": "IFC2_IFC3_IFC4_available"
+    },
+    {
+      "name": "LJ_Ar_conventional",
+      "atoms": 4,
+      "primitive_atoms": 1,
+      "source": "data/existing/LJ_Argon_80K",
+      "status": "periodic_IFC_remapping_pending"
+    },
+    {
+      "name": "GaN_wurtzite",
+      "atoms": 4,
+      "primitive_atoms": 4,
+      "source": "data/generated/GaN_nonpolar",
+      "status": "IFC2_IFC3_IFC4_validated_for_timing",
+      "n_ibz": 216,
+      "full_mesh": [
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "name": "SW_Si_conventional",
+      "atoms": 8,
+      "primitive_atoms": 2,
+      "source": "data/existing/SW_Silicon_1600K",
+      "status": "periodic_IFC_remapping_pending"
+    }
+  ],
+  "optional_dataset": "data/existing/LJ_Neon_14K"
+}

@@ -1,0 +1,62 @@
+mean_seconds = 3.7345291636666667
+small_grid_max_relative_error = 1.5177441925899028e-15
+std_seconds = 0.13867531873832525
+atoms = 2
+full_mesh = [15, 15, 15]
+case = "SW_Si_primitive"
+discarded_compile_records = []
+speedup = 2.0194941625774288
+threads = 40
+blas_threads = 1
+baseline_mean_seconds = 7.541859846
+n_ibz = 120
+
+[[baseline_records]]
+gc_seconds = 1.464517949
+seconds = 7.721825678
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1656270060066575e-5, 2.6757675888662882e-8, 2.6696854016628577e-8]
+kernel = "F1"
+allocated_bytes = 14336126096
+[[baseline_records]]
+gc_seconds = 1.363867119
+seconds = 7.510917538
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1656270060066575e-5, 2.6757675888662882e-8, 2.6696854016628577e-8]
+kernel = "F1"
+allocated_bytes = 14336129440
+[[baseline_records]]
+gc_seconds = 1.320883938
+seconds = 7.392836322
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1656270060066575e-5, 2.6757675888662882e-8, 2.6696854016628577e-8]
+kernel = "F1"
+allocated_bytes = 14336128304
+
+[[records]]
+gc_seconds = 0.080499578
+seconds = 3.710956891
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1656270060066555e-5, 2.6757675888662892e-8, 2.6696854016628584e-8]
+max_relative_error = 9.387023101262856e-16
+allocated_bytes = 350267184
+[[records]]
+gc_seconds = 0.048005563
+seconds = 3.883479818
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1656270060066555e-5, 2.6757675888662892e-8, 2.6696854016628584e-8]
+max_relative_error = 9.387023101262856e-16
+allocated_bytes = 350264144
+[[records]]
+gc_seconds = 0.0552897
+seconds = 3.609150782
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-2.1656270060066555e-5, 2.6757675888662892e-8, 2.6696854016628584e-8]
+max_relative_error = 9.387023101262856e-16
+allocated_bytes = 350266544

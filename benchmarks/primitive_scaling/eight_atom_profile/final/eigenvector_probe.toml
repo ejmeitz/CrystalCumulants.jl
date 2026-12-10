@@ -1,0 +1,8 @@
+actual_value_type = "SMatrix{24, 24, ComplexF64, 576}"
+concrete_access_allocated_bytes = 0
+field_access_allocated_bytes = 1848208
+scope = "Isolated getter allocation probe, not an end-to-end speedup measurement or production change"
+element_reads = 57600
+results_identical = true
+declared_field_is_concrete = false
+declared_field_type = "SMatrix{24, 24, ComplexF64}"

@@ -1,0 +1,13 @@
+scope = "Extrapolated cost only, never a plotted runtime"
+q2_samples = 4
+n_ibz = 120
+threads = 40
+
+[[records]]
+seconds = 54.658298751
+estimated_full_seconds = 46117.93957115625
+kernel = "F1"
+[[records]]
+seconds = 11.816791888
+estimated_full_seconds = 9970.4181555
+kernel = "F2"

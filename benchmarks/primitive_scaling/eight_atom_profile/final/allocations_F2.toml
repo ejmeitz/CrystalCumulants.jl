@@ -1,0 +1,46 @@
+sample_rate = 0.0001
+interpretation = "Samples are uniform by allocation event, not bytes; rare large buffers can be missed. Use measured allocation totals for bytes, sampled stacks to identify sources. Profiled wall times are not benchmark replacements."
+sampled_allocations = 599
+
+[[groups]]
+type = "ComplexF64"
+site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/f2_mode_transform.jl:14 macro expansion"
+category = "F2_eigenvector_preparation"
+sampled_count = 263
+sampled_bytes = 8416
+[[groups]]
+type = "Matrix{ComplexF64}"
+site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/f2_mode_transform.jl:32 _thirdorder_modes!"
+category = "F2_mode_transforms"
+sampled_count = 96
+sampled_bytes = 4608
+[[groups]]
+type = "Matrix{ComplexF64}"
+site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/anharmonic/f2_mode_transform.jl:28 _thirdorder_modes!"
+category = "F2_mode_transforms"
+sampled_count = 96
+sampled_bytes = 4608
+[[groups]]
+type = "Tuple{Int64, Int64, Int64}"
+site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/types/meshes.jl:203 fft_third_grid_index"
+category = "q_coordinate_and_momentum"
+sampled_count = 51
+sampled_bytes = 1224
+[[groups]]
+type = "Core.Box"
+site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/types/meshes.jl:195 fft_third_grid_index"
+category = "q_coordinate_and_momentum"
+sampled_count = 48
+sampled_bytes = 768
+[[groups]]
+type = "Tuple{Int64, Int64, Int64}"
+site = "/home/emeitz/repos/cumulant-scaling-20261209/optimizations/f1_type_stable/vendor/LatticeDynamicsToolkit.jl/src/types/meshes.jl:200 fft_third_grid_index"
+category = "q_coordinate_and_momentum"
+sampled_count = 45
+sampled_bytes = 1440
+
+[profiled_call]
+gc_seconds = 0.041568002
+seconds = 31.819166933
+compile_seconds = 0.0
+allocated_bytes = 233579864
