@@ -1,0 +1,13 @@
+*/raw/
+*/prepared/
+*/fit/
+*/conversion/
+*/generated/
+vendor/
+.venv/
+converter_julia/
+nep_venv/
+/probe_hiphive.py
+*.log
+*.tar.gz
+__pycache__/

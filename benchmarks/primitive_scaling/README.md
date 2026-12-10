@@ -9,6 +9,10 @@ reviewed status and measurement limitations. No per-worker thread pinning or
 pinning dependency is included in the accepted implementation. The one-off
 pinning diagnostic is retained as results only, not a production protocol.
 
+The next dataset assessment is in [candidates/README.md](candidates/README.md).
+Eight-atom conventional silicon has been removed from the planned comparison;
+its old measurements remain archived. No new full benchmark sweep has started.
+
 The campaign sections below describe the original baseline setup. That campaign
 was stopped before completion; its partial plot is not a final optimized scaling
 figure. Optimized eight-atom measurements are available separately under

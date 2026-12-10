@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-09",
+  "full_mesh": [15, 15, 15],
+  "workers_for_future_benchmark": 40,
+  "launch_benchmarks": false,
+  "removed_future_case": "SW_Si_conventional",
+  "cases": [
+    {"name": "beta_Zr", "primitive_atoms": 1, "space_group": 229, "n_ibz": 120, "status": "fit_prepared_not_run", "priority": "strong"},
+    {"name": "MgO", "primitive_atoms": 2, "space_group": 225, "n_ibz": 120, "status": "fit_prepared_not_run", "priority": "strong"},
+    {"name": "LiCoO2", "primitive_atoms": 4, "space_group": 166, "n_ibz": 344, "status": "converted_harmonic_check_passed_kernel_validation_pending", "priority": "strong"},
+    {"name": "SnSe", "primitive_atoms": 8, "space_group": 62, "n_ibz": 512, "status": "converted_harmonic_check_passed_kernel_validation_pending", "priority": "strong"},
+    {"name": "CsPbBr3", "primitive_atoms": 10, "space_group": 127, "n_ibz": 288, "status": "source_staged_generation_fit_and_stability_checks_pending", "priority": "conditional"}
+  ]
+}

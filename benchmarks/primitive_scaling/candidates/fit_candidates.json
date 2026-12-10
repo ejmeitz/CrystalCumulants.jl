@@ -1,0 +1,5 @@
+{
+  "beta_Zr": {"rc2_A": 100.0, "rc3_A": 5.2, "rc4_A": 3.7, "stride": 4, "mpi_ranks": 8, "temperature_K": 1300.0, "input_subdir": "raw", "note": "1300 K is the published directory label; raw infile.meta uses the sentinel -314.15. Set a documented working copy only. Cutoffs include Zr shells through 5.105 and 3.610 A."},
+  "MgO": {"rc2_A": 100.0, "rc3_A": 4.4, "rc4_A": 3.2, "stride": 2, "mpi_ranks": 8, "temperature_K": 307.0668660633561, "input_subdir": "raw", "note": "Nonpolar timing fit to supplied forces; retain original polar IFCs in raw. Cutoffs include shells through 4.239 and 2.997 A."},
+  "CsPbBr3": {"rc2_A": 7.5, "rc3_A": 4.5, "rc4_A": 3.8, "stride": 1, "mpi_ranks": 8, "temperature_K": 300.0, "input_subdir": "generated", "note": "Provisional cutoffs only. Generate a fixed-cell NEP dataset first; random-displacement fitting is not proof of finite-temperature phase stability."}
+}

@@ -56,7 +56,7 @@
       "atoms": 8,
       "primitive_atoms": 2,
       "source": "data/existing/SW_Silicon_1600K",
-      "status": "periodic_IFC_remapping_pending"
+      "status": "removed_from_future_comparison_preserve_historical_results"
     }
   ],
   "optional_dataset": "data/existing/LJ_Neon_14K"

@@ -1,0 +1,9 @@
+cutoffs_A = [8.61805238417298, 3.6837021351493604, 3.119003732787042]
+orders = [2, 3, 4]
+primitive_atoms = 4
+converter_commit = "ab856a8f3b13d789184a6537562ffe605bbf0c99"
+polar_note = "Published CONTROL sets nonanalytic=true but supplies no Born/dielectric arrays; this conversion is nonpolar."
+units = "eV/angstrom^order"
+status = "converted_pending_full_grid_harmonic_check"
+supercell_atoms = 108
+blocks = [602, 1372, 4636]

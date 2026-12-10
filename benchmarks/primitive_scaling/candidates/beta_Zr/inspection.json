@@ -1,0 +1,47 @@
+{
+  "atoms": 1,
+  "primitive_atoms": 1,
+  "spacegroup": 229,
+  "international": "Im-3m",
+  "symmetry_operations": 48,
+  "n_ibz": 120,
+  "cell_A": [
+    [
+      -1.805,
+      1.805,
+      1.805
+    ],
+    [
+      1.805,
+      -1.805,
+      1.805
+    ],
+    [
+      1.805,
+      1.805,
+      -1.805
+    ]
+  ],
+  "scaled_positions": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "symbols": [
+    "Zr"
+  ],
+  "supercell_atoms": 128,
+  "frames": 2048,
+  "metadata_temperature_K": -314.15,
+  "infile.positions_rows": 262144,
+  "infile.forces_rows": 262144,
+  "neighbor_shells_A": [
+    3.1264,
+    3.61,
+    5.1053,
+    5.9865,
+    6.2527
+  ]
+}

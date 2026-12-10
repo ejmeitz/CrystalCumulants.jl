@@ -1,0 +1,25 @@
+[
+  {
+    "case": "CsPbBr3",
+    "name": "CsPbBr3-CX-tetragonal-P4mbm.xyz",
+    "url": "https://zenodo.org/records/7454224/files/CsPbBr3-CX-tetragonal-P4mbm.xyz?download=1",
+    "md5": "b662dda3c0b97fc4fd18acdd11038d9a",
+    "bytes": 1654,
+    "sha256": "c0260f769638a9bb8cf14c2d78d5acd7f39dc89b299348abc46437a24164a08d"
+  },
+  {
+    "case": "CsPbBr3",
+    "name": "CsPbBr3-CX.db",
+    "url": "https://zenodo.org/records/7454224/files/CsPbBr3-CX.db?download=1",
+    "md5": "32ff37b59fff57ff6d5b29a137ddcd0f",
+    "bytes": 27684864,
+    "sha256": "f9574abfafb018c8b8ce0b9eb4b058c96395a40b82d95ca326c8fa78944bcc2c"
+  },
+  {
+    "case": "CsPbBr3",
+    "name": "nep-CsPbBr3-CX.txt",
+    "url": "https://zenodo.org/records/7454224/files/nep-CsPbBr3-CX.txt?download=1",
+    "bytes": 52624,
+    "sha256": "38d9ecf12612ec04a0ebbbcc6ca921182d04a50f8ed9889dbb4e14670724fe2e"
+  }
+]
