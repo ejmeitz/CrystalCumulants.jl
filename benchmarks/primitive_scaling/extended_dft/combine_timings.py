@@ -46,6 +46,7 @@ def main():
     (evidence/'extended_input_summary.json').write_text(json.dumps(input_summary,indent=2)+'\n')
     (evidence/'audit.json').write_text(json.dumps(dict(cases=audit,source_sha256=reference_hashes),indent=2)+'\n')
     subprocess.run([sys.executable,str(pub/'plot.py')],check=True)
+    subprocess.run([sys.executable,str(pub/'plot.py'),'--runtime-only'],check=True)
     summary=json.loads((pub/'summary.json').read_text());sw=summary['software']
     memory=build_report(documents)
     (pub/'memory_summary.json').write_text(json.dumps(memory,indent=2)+'\n')

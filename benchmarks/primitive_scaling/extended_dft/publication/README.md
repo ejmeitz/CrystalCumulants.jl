@@ -12,6 +12,8 @@ The new force fits use initial short-range cutoffs, not physically converged fre
 
 ## Replot
 
+For the standalone runtime figure, run `python plot.py --runtime-only`. This creates `figures/total_runtime.pdf`, `.svg`, `.png`, and a preview PNG, retaining the N_IBZ color bar, error bars and selected material labels. The combined version is retained separately. Suggested accompanying memory statement: "The maximum recorded peak process resident memory across all benchmarks was 6.17 GB using 40 Julia workers, including shared data and per-worker buffers."
+
 Run `python plot.py` with Python 3.11+, NumPy and Matplotlib. All plotting inputs are in this folder. `style.json` controls typography, dimensions and label offsets; vector PDF/SVG and 300 dpi PNG figures go in `figures/`. The default contains no trend line. Optional `--guide-power 4` explicitly adds a fixed fourth-power reference. `summary.json` records means, spread and memory measurements. Replotting invalidates the delivered SHA256 manifest until it is rebuilt.
 
 gpu02 directory: `/home/emeitz/repos/cumulant-scaling-20261209/extended_dft/publication/`.

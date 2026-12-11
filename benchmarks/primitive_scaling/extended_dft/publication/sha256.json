@@ -1,5 +1,5 @@
 {
-  "README.md": "2f161450795678649b735dca43ef863e2e9d37f64b9bb65b5836b1f19da96bcd",
+  "README.md": "fcec51c13f808ba2894773ac3acece740777d2b87885ef8002afda4bcdaf1d37",
   "data/BeTe.toml": "b74d7acdb5140ae196073cb45ebb514e5f5348df9b50d3c4b77a0642b30243f8",
   "data/Ca2NH.toml": "3d1d4d25ae14edb062b05b23587e80d061badf562917484ae4c9d8b32414716e",
   "data/CaF2.toml": "be164d5a262d7f1a9616f59637af445f2172a1e44803d8d38254787e468357d6",
@@ -58,15 +58,20 @@
   "figures/F2_scaling.pdf": "c9831523fd315c8b4c39dcfc35671a6354f184f4b50989442fd8dd96c0856559",
   "figures/F2_scaling.png": "ea7b3fc0a4f2d0b47b9ccaa1fc0a5d4fda8ac687bda83643f2ba39b7620f0e4e",
   "figures/F2_scaling.svg": "8ab7b2788949df1331a597f05d8fee2461a424a1622a26201ee9db10a925a2eb",
-  "figures/total_time_peak_memory.pdf": "8640de32fd23433f92ab1a89551eb5c04dd04e6ef6fa41bbc8081856c30eee4b",
-  "figures/total_time_peak_memory.png": "4b29e0bfa5e61023634e839cbba4156c923958afc1e7dc7f94f57e3b3336f1fd",
-  "figures/total_time_peak_memory.svg": "14e119bed3acb468b8231c96c00be743a43406b7216b2b916b8b8305b2eed149",
-  "figures/total_time_peak_memory_preview.png": "9755d19f9a14398c845f0a17b5feb6ebc0adf73da18e841716e798a26abd10f6",
+  "figures/total_runtime.pdf": "7df6d61c37759815741d999105f8149954725f54d67879aa222992ee3848a3ca",
+  "figures/total_runtime.png": "152e19bbe85df6e2821da8056d15e98df77d8fce2bf573a5285b984c6f88dfb0",
+  "figures/total_runtime.svg": "558220bf7f75795c65aab5bf063a4f99a0905de95c62d6fe85e6084918be7fdc",
+  "figures/total_runtime_preview.png": "bafe01fa2a32312da92dff6c249a8c48e093ec5eb1e59452d6fa498480fef53a",
+  "figures/total_time_peak_memory.pdf": "ef37f1a2d42e3daf53f7064c629769f40d852f93e11cf7e7e0b19b320f8e35d0",
+  "figures/total_time_peak_memory.png": "bc0cfed01250f8944b5440142a5900f9796aea0485152587afd993ea43df8903",
+  "figures/total_time_peak_memory.svg": "4da7420c911ba3d09cbc7fb2f331eec3de0555f2c0371a3eb296a462bc6bff4a",
+  "figures/total_time_peak_memory_preview.png": "6726ac64cfb10505e2d4955beab73177bcd13def0fa104728ee32cf200aad972",
   "memory_summary.json": "8c5c3b8e53bd30ba36cf1c23f3f80c396f8a9000872326e92f1ce62a99b24d4b",
   "memory_summary.md": "81d24cf42efac51c876275e950ad8afa7a598b71be3f9d9f8a3ab4f6444be59e",
-  "plot.py": "1c8d1a30df7baa4309c9da4f74ce3c09539acd3552ef6416ca8ae989b0d54611",
+  "plot.py": "f41b066ac9e9696749daa6a99193ecdb93e4b302895358d3145552e47a8bac72",
   "requirements.lock.txt": "e0a6e0971cdc91dd2ed51cbbb7e6b00ad106bf5b4d82564a119af07ef4b545cd",
   "requirements.txt": "f659a06d1ecb52aebeaecf40f4549d87e9453857345b53b0589571969c55428f",
+  "runtime_summary.json": "b84219bba75fb1728044ac9c63c80f005863c9065b61aa3e619881be13f4c8bb",
   "style.json": "77d1ad2272689c917908539238292a7ae98fe6375a7ce9e273ba31f0997ec558",
-  "summary.json": "bf136a4d48a31a565150b629016b6236def02fecea597858c19cf2a115895942"
+  "summary.json": "1bebe6167f7c9a6e0d85ad905b4ed26e0fcddf628074c5c8c44634d5b76c4e7f"
 }

@@ -62,6 +62,7 @@ def fit_trend(rows,fixed_power=None):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--runtime-only',action='store_true',help='Export a standalone runtime panel with color bar')
     group=parser.add_mutually_exclusive_group()
     group.add_argument('--guide-power',type=float);group.add_argument('--no-guide',action='store_true')
     args=parser.parse_args()
@@ -71,24 +72,30 @@ def main():
     style=json.loads((ROOT/'style.json').read_text());plt.rcParams.update(style['rcParams'])
     out=ROOT/'figures';out.mkdir(exist_ok=True)
     norm=Normalize(120,512);cmap=plt.get_cmap('viridis')
-    fig,axes=plt.subplots(1,2,figsize=style['combined_size_inches'],layout='constrained')
+    if args.runtime_only:
+        fig,ax=plt.subplots(figsize=style['single_size_inches'],layout='constrained')
+        axes=np.array([ax])
+    else:
+        fig,axes=plt.subplots(1,2,figsize=style['combined_size_inches'],layout='constrained')
     for ax,letter,title in zip(axes,'ab',[r'$F_1+F_2$','Peak memory (40 workers)']):
         ax.set(xscale='log',yscale='log',xlim=(.78,21),xlabel=r'Primitive-cell atoms, $N$')
-        ax.set_title(title,pad=14)
-        ax.text(0,1.035,f'({letter})',transform=ax.transAxes,fontsize=23,fontweight='bold')
+        if not args.runtime_only:
+            ax.set_title(title,pad=14)
+            ax.text(0,1.035,f'({letter})',transform=ax.transAxes,fontsize=23,fontweight='bold')
         ax.xaxis.set_major_locator(FixedLocator([1,2,4,8,16]))
         ax.xaxis.set_major_formatter(FixedFormatter(['1','2','4','8','16']))
         ax.xaxis.set_minor_locator(FixedLocator([]))
         ax.tick_params(which='both',direction='in',top=True,right=True);ax.grid(False)
-    axes[0].set(ylabel='Total run time (s)',ylim=(1.5,6500))
+    axes[0].set(ylabel=r'$F_1+F_2$ runtime [s]',ylim=(1.5,6500))
     axes[0].yaxis.set_major_locator(LogLocator(base=10))
     axes[0].yaxis.set_major_formatter(LogFormatterMathtext(base=10))
     axes[0].yaxis.set_minor_locator(LogLocator(base=10,subs=np.arange(2,10)))
     axes[0].yaxis.set_minor_formatter(NullFormatter())
-    axes[1].set(yscale='linear',ylabel='Peak process memory (GB)',ylim=(0,7.2))
-    axes[1].yaxis.set_major_locator(FixedLocator([0,2,4,6]))
-    axes[1].yaxis.set_major_formatter(FixedFormatter(['0','2','4','6']))
-    axes[1].yaxis.set_minor_locator(FixedLocator([]))
+    if not args.runtime_only:
+        axes[1].set(yscale='linear',ylabel='Peak Memory -- 40 workers [GB]',ylim=(0,7.2))
+        axes[1].yaxis.set_major_locator(FixedLocator([0,2,4,6]))
+        axes[1].yaxis.set_major_formatter(FixedFormatter(['0','2','4','6']))
+        axes[1].yaxis.set_minor_locator(FixedLocator([]))
     if show_guide:
         x=np.geomspace(1,16,200)
         label=('Empirical' if args.guide_power is None else 'Reference')+rf': $\propto N^{{{fit["guide_exponent"]:.1f}}}$'
@@ -99,7 +106,8 @@ def main():
         color=cmap(norm(r['n_ibz']))
         axes[0].errorbar(r['n'],r['mean_seconds'],yerr=r['std_seconds'],fmt='o',
             ms=style['marker_size'],color=color,mec='black',mew=1.1,ecolor='.2',elinewidth=1.5,capsize=5,zorder=3)
-        axes[1].plot(r['n'],r['peak_process_rss_GB'],'o',ms=style['marker_size'],color=color,mec='black',mew=1.1,zorder=3)
+        if not args.runtime_only:
+            axes[1].plot(r['n'],r['peak_process_rss_GB'],'o',ms=style['marker_size'],color=color,mec='black',mew=1.1,zorder=3)
         if r['case'] in LABELS:
             dx,dy=style.get('label_offsets',{}).get('total',{}).get(r['case'],OFFSETS[r['case']])
             axes[0].annotate(LABELS[r['case']],(r['n'],r['mean_seconds']),xytext=(dx,dy),
@@ -110,9 +118,10 @@ def main():
     cb=fig.colorbar(ScalarMappable(norm=norm,cmap=cmap),ax=axes.tolist(),label=r'$N_{\mathrm{IBZ}}$',
                    ticks=sorted(set(r['n_ibz'] for r in rows)),fraction=.035,pad=.035,aspect=25)
     cb.ax.tick_params(labelsize=18,width=1.4,length=6);cb.outline.set_linewidth(1.4)
+    stem='total_runtime' if args.runtime_only else 'total_time_peak_memory'
     for ext in ('png','pdf','svg'):
-        fig.savefig(out/f'total_time_peak_memory.{ext}',dpi=300,bbox_inches='tight',pad_inches=.04)
-    fig.savefig(out/'total_time_peak_memory_preview.png',dpi=130,bbox_inches='tight',pad_inches=.04)
+        fig.savefig(out/f'{stem}.{ext}',dpi=300,bbox_inches='tight',pad_inches=.04)
+    fig.savefig(out/f'{stem}_preview.png',dpi=130,bbox_inches='tight',pad_inches=.04)
     plt.close(fig)
     summary=dict(cases=CASES,rows=rows,trends={'total':fit} if show_guide else {},guide_shown=show_guide,
         guide_type='fixed_power_reference' if show_guide else 'none',
@@ -123,7 +132,8 @@ def main():
         axis_scales=dict(atom_count='log',runtime='log',memory='linear'),
         labels='Selected materials are labeled; all 18 materials plotted at true atom counts. Some memory markers overlap.',
         software=dict(python=platform.python_version(),numpy=np.__version__,matplotlib=matplotlib.__version__))
-    (ROOT/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    summary['figure']=stem
+    (ROOT/('runtime_summary.json' if args.runtime_only else 'summary.json')).write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(dict(cases=len(rows),guide_shown=show_guide),indent=2))
 
 if __name__=='__main__':main()

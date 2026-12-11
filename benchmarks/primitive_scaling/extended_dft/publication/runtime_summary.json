@@ -1,0 +1,614 @@
+{
+  "cases": [
+    "LJ_Ar_primitive",
+    "LJ_Ne_primitive",
+    "beta_Zr",
+    "SW_Si_primitive",
+    "MgO",
+    "GaN_wurtzite",
+    "LiCoO2",
+    "SnSe",
+    "BeTe",
+    "CaF2",
+    "LiYS2",
+    "Li4NCl",
+    "Cu3VSe4",
+    "CuAlSe2",
+    "Rb2AlTlH6",
+    "MgAl2O4",
+    "CuSbS2",
+    "Ca2NH"
+  ],
+  "rows": [
+    {
+      "case": "LJ_Ar_primitive",
+      "n": 1,
+      "n_ibz": 120,
+      "mean_seconds": 6.479674046333334,
+      "std_seconds": 0.095342798197801,
+      "repetitions_seconds": [
+        6.589663283,
+        6.420553288000001,
+        6.428805568
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          2.946794758,
+          2.837724285,
+          2.855047048
+        ],
+        "F2": [
+          3.642868525,
+          3.582829003,
+          3.57375852
+        ]
+      },
+      "peak_process_rss_bytes": 1989095424,
+      "peak_process_rss_GB": 1.989095424,
+      "interaction_blocks": [
+        79,
+        2935,
+        1255
+      ]
+    },
+    {
+      "case": "LJ_Ne_primitive",
+      "n": 1,
+      "n_ibz": 120,
+      "mean_seconds": 2.7570831086666665,
+      "std_seconds": 0.014734493367952111,
+      "repetitions_seconds": [
+        2.748775229,
+        2.748378602,
+        2.774095495
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          0.918665431,
+          0.900121532,
+          0.94124058
+        ],
+        "F2": [
+          1.830109798,
+          1.84825707,
+          1.832854915
+        ]
+      },
+      "peak_process_rss_bytes": 2055942144,
+      "peak_process_rss_GB": 2.055942144,
+      "interaction_blocks": [
+        55,
+        1423,
+        421
+      ]
+    },
+    {
+      "case": "beta_Zr",
+      "n": 1,
+      "n_ibz": 120,
+      "mean_seconds": 2.6924617870000005,
+      "std_seconds": 0.052670031373396695,
+      "repetitions_seconds": [
+        2.656392899,
+        2.668088582,
+        2.75290388
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          1.453666862,
+          1.468589294,
+          1.541923303
+        ],
+        "F2": [
+          1.202726037,
+          1.199499288,
+          1.210980577
+        ]
+      },
+      "peak_process_rss_bytes": 2043285504,
+      "peak_process_rss_GB": 2.043285504,
+      "interaction_blocks": [
+        59,
+        343,
+        675
+      ]
+    },
+    {
+      "case": "SW_Si_primitive",
+      "n": 2,
+      "n_ibz": 120,
+      "mean_seconds": 8.234170138666666,
+      "std_seconds": 0.009495615521594522,
+      "repetitions_seconds": [
+        8.244836242,
+        8.226636543,
+        8.231037631
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          3.540917096,
+          3.57093468,
+          3.587768332
+        ],
+        "F2": [
+          4.703919146,
+          4.655701863,
+          4.643269299
+        ]
+      },
+      "peak_process_rss_bytes": 2079940608,
+      "peak_process_rss_GB": 2.079940608,
+      "interaction_blocks": [
+        34,
+        266,
+        1522
+      ]
+    },
+    {
+      "case": "MgO",
+      "n": 2,
+      "n_ibz": 120,
+      "mean_seconds": 9.877907445333333,
+      "std_seconds": 0.08132130959447559,
+      "repetitions_seconds": [
+        9.79109404,
+        9.890318505,
+        9.952309791
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          5.370026002,
+          5.462895386,
+          5.542296487
+        ],
+        "F2": [
+          4.421068038,
+          4.427423119,
+          4.410013304
+        ]
+      },
+      "peak_process_rss_bytes": 2053410816,
+      "peak_process_rss_GB": 2.053410816,
+      "interaction_blocks": [
+        186,
+        1046,
+        2318
+      ]
+    },
+    {
+      "case": "GaN_wurtzite",
+      "n": 4,
+      "n_ibz": 216,
+      "mean_seconds": 34.721774884999995,
+      "std_seconds": 0.061906913477219716,
+      "repetitions_seconds": [
+        34.792237773,
+        34.676117416,
+        34.696969466
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          19.200510488,
+          19.101039026,
+          19.134138145
+        ],
+        "F2": [
+          15.591727285,
+          15.57507839,
+          15.562831321
+        ]
+      },
+      "peak_process_rss_bytes": 2127228928,
+      "peak_process_rss_GB": 2.127228928,
+      "interaction_blocks": [
+        200,
+        1444,
+        3936
+      ]
+    },
+    {
+      "case": "LiCoO2",
+      "n": 4,
+      "n_ibz": 344,
+      "mean_seconds": 57.484955039,
+      "std_seconds": 0.26785686981643225,
+      "repetitions_seconds": [
+        57.197166820999996,
+        57.726985578,
+        57.530712718000004
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          33.978752207,
+          34.53679139,
+          34.400466921
+        ],
+        "F2": [
+          23.218414614,
+          23.190194188,
+          23.130245797
+        ]
+      },
+      "peak_process_rss_bytes": 2116481024,
+      "peak_process_rss_GB": 2.116481024,
+      "interaction_blocks": [
+        602,
+        1372,
+        4636
+      ]
+    },
+    {
+      "case": "SnSe",
+      "n": 8,
+      "n_ibz": 512,
+      "mean_seconds": 467.6314025883333,
+      "std_seconds": 62.67799760670957,
+      "repetitions_seconds": [
+        396.88997558799997,
+        516.241045934,
+        489.763186243
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          240.832550697,
+          360.253517106,
+          334.067099585
+        ],
+        "F2": [
+          156.057424891,
+          155.987528828,
+          155.696086658
+        ]
+      },
+      "peak_process_rss_bytes": 2465443840,
+      "peak_process_rss_GB": 2.46544384,
+      "interaction_blocks": [
+        664,
+        7280,
+        7600
+      ]
+    },
+    {
+      "case": "BeTe",
+      "n": 2,
+      "n_ibz": 120,
+      "mean_seconds": 5.181931757666667,
+      "std_seconds": 0.03555834968015409,
+      "repetitions_seconds": [
+        5.169921257,
+        5.153933962,
+        5.221940054
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          0.779778743,
+          0.777964157,
+          0.822670829
+        ],
+        "F2": [
+          4.390142514,
+          4.375969805,
+          4.399269225
+        ]
+      },
+      "peak_process_rss_bytes": 2062520320,
+      "peak_process_rss_GB": 2.06252032,
+      "interaction_blocks": [
+        174,
+        1166,
+        346
+      ]
+    },
+    {
+      "case": "CaF2",
+      "n": 3,
+      "n_ibz": 120,
+      "mean_seconds": 19.178815565666667,
+      "std_seconds": 0.20920647283134508,
+      "repetitions_seconds": [
+        19.096951899,
+        19.022919801,
+        19.416574996999998
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          12.619148152,
+          12.557317094,
+          12.925657196
+        ],
+        "F2": [
+          6.477803747,
+          6.465602707,
+          6.490917801
+        ]
+      },
+      "peak_process_rss_bytes": 2075213824,
+      "peak_process_rss_GB": 2.075213824,
+      "interaction_blocks": [
+        393,
+        3471,
+        5251
+      ]
+    },
+    {
+      "case": "LiYS2",
+      "n": 4,
+      "n_ibz": 344,
+      "mean_seconds": 26.39865471766667,
+      "std_seconds": 0.018294195902385714,
+      "repetitions_seconds": [
+        26.419778553,
+        26.388216449999998,
+        26.38796915
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          3.170112251,
+          3.117090366,
+          3.152455312
+        ],
+        "F2": [
+          23.249666302,
+          23.271126084,
+          23.235513838
+        ]
+      },
+      "peak_process_rss_bytes": 2086686720,
+      "peak_process_rss_GB": 2.08668672,
+      "interaction_blocks": [
+        108,
+        700,
+        172
+      ]
+    },
+    {
+      "case": "Li4NCl",
+      "n": 6,
+      "n_ibz": 344,
+      "mean_seconds": 73.32432151333333,
+      "std_seconds": 0.1482487445153162,
+      "repetitions_seconds": [
+        73.40199224599999,
+        73.417596454,
+        73.15337584
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          18.801831553,
+          18.727249623,
+          18.567213188
+        ],
+        "F2": [
+          54.600160693,
+          54.690346831,
+          54.586162652
+        ]
+      },
+      "peak_process_rss_bytes": 2161549312,
+      "peak_process_rss_GB": 2.161549312,
+      "interaction_blocks": [
+        68,
+        408,
+        760
+      ]
+    },
+    {
+      "case": "Cu3VSe4",
+      "n": 8,
+      "n_ibz": 120,
+      "mean_seconds": 69.96443619,
+      "std_seconds": 1.1714436390772276,
+      "repetitions_seconds": [
+        68.651419213,
+        70.33939537,
+        70.902493987
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          35.557351825,
+          37.23754134,
+          37.952123656
+        ],
+        "F2": [
+          33.094067388,
+          33.10185403,
+          32.950370331
+        ]
+      },
+      "peak_process_rss_bytes": 2321514496,
+      "peak_process_rss_GB": 2.321514496,
+      "interaction_blocks": [
+        796,
+        4088,
+        748
+      ]
+    },
+    {
+      "case": "CuAlSe2",
+      "n": 8,
+      "n_ibz": 288,
+      "mean_seconds": 198.349129304,
+      "std_seconds": 18.84519698468615,
+      "repetitions_seconds": [
+        181.530460324,
+        218.71633692,
+        194.80059066799998
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          99.437934109,
+          136.824852979,
+          112.266715815
+        ],
+        "F2": [
+          82.092526215,
+          81.891483941,
+          82.533874853
+        ]
+      },
+      "peak_process_rss_bytes": 2326990848,
+      "peak_process_rss_GB": 2.326990848,
+      "interaction_blocks": [
+        640,
+        1592,
+        2160
+      ]
+    },
+    {
+      "case": "Rb2AlTlH6",
+      "n": 10,
+      "n_ibz": 120,
+      "mean_seconds": 205.88484892333335,
+      "std_seconds": 2.409003661275838,
+      "repetitions_seconds": [
+        208.648387386,
+        204.228416236,
+        204.777743148
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          146.323682578,
+          141.965530578,
+          142.491937083
+        ],
+        "F2": [
+          62.324704808,
+          62.262885658,
+          62.285806065
+        ]
+      },
+      "peak_process_rss_bytes": 2775560192,
+      "peak_process_rss_GB": 2.775560192,
+      "interaction_blocks": [
+        1154,
+        6268,
+        9120
+      ]
+    },
+    {
+      "case": "MgAl2O4",
+      "n": 14,
+      "n_ibz": 120,
+      "mean_seconds": 629.0150297393333,
+      "std_seconds": 96.4248011947082,
+      "repetitions_seconds": [
+        589.896667888,
+        738.8518801629999,
+        558.296541167
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          420.36326341,
+          569.091416014,
+          388.700171938
+        ],
+        "F2": [
+          169.533404478,
+          169.760464149,
+          169.596369229
+        ]
+      },
+      "peak_process_rss_bytes": 4533866496,
+      "peak_process_rss_GB": 4.533866496,
+      "interaction_blocks": [
+        2146,
+        3590,
+        13702
+      ]
+    },
+    {
+      "case": "CuSbS2",
+      "n": 16,
+      "n_ibz": 512,
+      "mean_seconds": 3331.3409124369996,
+      "std_seconds": 484.0519542253922,
+      "repetitions_seconds": [
+        3048.212280907,
+        3890.259906977,
+        3055.550549427
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          1958.344690266,
+          2791.431485284,
+          1957.219525451
+        ],
+        "F2": [
+          1089.867590641,
+          1098.828421693,
+          1098.331023976
+        ]
+      },
+      "peak_process_rss_bytes": 6151159808,
+      "peak_process_rss_GB": 6.151159808,
+      "interaction_blocks": [
+        720,
+        304,
+        408
+      ]
+    },
+    {
+      "case": "Ca2NH",
+      "n": 16,
+      "n_ibz": 120,
+      "mean_seconds": 1011.7259993373333,
+      "std_seconds": 169.99570034843117,
+      "repetitions_seconds": [
+        1198.014146646,
+        972.164411312,
+        864.999440054
+      ],
+      "kernel_repetitions_seconds": {
+        "F1": [
+          935.240374708,
+          709.006113415,
+          602.409672955
+        ],
+        "F2": [
+          262.773771938,
+          263.158297897,
+          262.589767099
+        ]
+      },
+      "peak_process_rss_bytes": 6172614656,
+      "peak_process_rss_GB": 6.172614656,
+      "interaction_blocks": [
+        1372,
+        5440,
+        12040
+      ]
+    }
+  ],
+  "trends": {},
+  "guide_shown": false,
+  "guide_type": "none",
+  "full_mesh": [
+    15,
+    15,
+    15
+  ],
+  "workers": 40,
+  "blas_threads": 1,
+  "quantum": true,
+  "repetitions": 3,
+  "source_sha256": {
+    "free_energy.jl": "481146d59ce2e5228d92316ae6e2001700c43e2ad38c189256d56eb7a99147b7",
+    "f2_mode_transform.jl": "12fcae8c572c3267e1264fbbd7a39f8f6e83ec749ec3d03e24eeb5b41ed53694",
+    "f1_covariance.jl": "bedc971e6c0c3a2e9ca862b50a7403a63245ca148e59bcbaea15ab5a44d27aa1"
+  },
+  "error_bars": "Sample standard deviation of three paired F1+F2 totals; every warmed run retained.",
+  "total_time": "Sum of separately timed F1 and F2 calls matched by repetition; includes fused S/Cv.",
+  "memory": "Maximum recorded process VmHWM, divided by 1e9 for decimal GB; includes initialization, compilation, warmup, both kernels, shared data and per-worker buffers for 40 Julia threads in one process. No multiplication or division by worker count.",
+  "axis_scales": {
+    "atom_count": "log",
+    "runtime": "log",
+    "memory": "linear"
+  },
+  "labels": "Selected materials are labeled; all 18 materials plotted at true atom counts. Some memory markers overlap.",
+  "software": {
+    "python": "3.13.14",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.1"
+  },
+  "figure": "total_runtime"
+}
