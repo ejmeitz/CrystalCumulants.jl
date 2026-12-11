@@ -579,21 +579,9 @@
       ]
     }
   ],
-  "trends": {
-    "total": {
-      "empirical_exponent": 2.1497957247081083,
-      "empirical_prefactor_seconds": 2.29398232485723,
-      "log_space_r_squared": 0.9201568947332431,
-      "exponent_equal_weight_per_size": 2.161529778521821,
-      "guide_exponent": 2.1497957247081083,
-      "guide_prefactor_seconds": 2.29398232485723,
-      "observations": 18,
-      "fit_definition": "Unweighted least squares of log(mean F1+F2 seconds) on log(primitive atoms); one observation per material.",
-      "interpretation": "Descriptive across heterogeneous materials, not asymptotic complexity; no normalization."
-    }
-  },
-  "guide_shown": true,
-  "guide_type": "empirical",
+  "trends": {},
+  "guide_shown": false,
+  "guide_type": "none",
   "full_mesh": [
     15,
     15,
@@ -610,7 +598,12 @@
   },
   "error_bars": "Sample standard deviation of three paired F1+F2 totals; every warmed run retained.",
   "total_time": "Sum of separately timed F1 and F2 calls matched by repetition; includes fused S/Cv.",
-  "memory": "Maximum recorded process VmHWM, divided by 1e9 for decimal GB; includes initialization, compilation, warmup and both kernels. No multiplication by worker count.",
+  "memory": "Maximum recorded process VmHWM, divided by 1e9 for decimal GB; includes initialization, compilation, warmup, both kernels, shared data and per-worker buffers for 40 Julia threads in one process. No multiplication or division by worker count.",
+  "axis_scales": {
+    "atom_count": "log",
+    "runtime": "log",
+    "memory": "linear"
+  },
   "labels": "Selected materials are labeled; all 18 materials plotted at true atom counts. Some memory markers overlap.",
   "software": {
     "python": "3.13.14",

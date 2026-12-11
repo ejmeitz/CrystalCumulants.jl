@@ -1,5 +1,5 @@
 {
-  "README.md": "0d12fda59efa3ba4cee377e7dec17e96b3eaf80f68630bfcd084c4ad2694b480",
+  "README.md": "2f161450795678649b735dca43ef863e2e9d37f64b9bb65b5836b1f19da96bcd",
   "data/BeTe.toml": "b74d7acdb5140ae196073cb45ebb514e5f5348df9b50d3c4b77a0642b30243f8",
   "data/Ca2NH.toml": "3d1d4d25ae14edb062b05b23587e80d061badf562917484ae4c9d8b32414716e",
   "data/CaF2.toml": "be164d5a262d7f1a9616f59637af445f2172a1e44803d8d38254787e468357d6",
@@ -58,15 +58,15 @@
   "figures/F2_scaling.pdf": "c9831523fd315c8b4c39dcfc35671a6354f184f4b50989442fd8dd96c0856559",
   "figures/F2_scaling.png": "ea7b3fc0a4f2d0b47b9ccaa1fc0a5d4fda8ac687bda83643f2ba39b7620f0e4e",
   "figures/F2_scaling.svg": "8ab7b2788949df1331a597f05d8fee2461a424a1622a26201ee9db10a925a2eb",
-  "figures/total_time_peak_memory.pdf": "c803a70d889e8b3d5aab8aa4843b3020e3aeb69d2dd1a9bfd73d088ec704fac6",
-  "figures/total_time_peak_memory.png": "6918c0e9213b7fe8a317decd47f282d8a138991270050b7fd18530a9883fd22c",
-  "figures/total_time_peak_memory.svg": "47572e8bf411073b8baf507913270b4b0f69f657ce84c2636563a54032608c16",
-  "figures/total_time_peak_memory_preview.png": "3b032ed316030908ade375e9fe6bafd26b87b1cb76240183b9adb8f658ea30b2",
+  "figures/total_time_peak_memory.pdf": "8640de32fd23433f92ab1a89551eb5c04dd04e6ef6fa41bbc8081856c30eee4b",
+  "figures/total_time_peak_memory.png": "4b29e0bfa5e61023634e839cbba4156c923958afc1e7dc7f94f57e3b3336f1fd",
+  "figures/total_time_peak_memory.svg": "14e119bed3acb468b8231c96c00be743a43406b7216b2b916b8b8305b2eed149",
+  "figures/total_time_peak_memory_preview.png": "9755d19f9a14398c845f0a17b5feb6ebc0adf73da18e841716e798a26abd10f6",
   "memory_summary.json": "8c5c3b8e53bd30ba36cf1c23f3f80c396f8a9000872326e92f1ce62a99b24d4b",
   "memory_summary.md": "81d24cf42efac51c876275e950ad8afa7a598b71be3f9d9f8a3ab4f6444be59e",
-  "plot.py": "b9ddebdd5753e2aa883107269a48dd905b6cce7b7a4b089f465177cfa2cc35f3",
+  "plot.py": "1c8d1a30df7baa4309c9da4f74ce3c09539acd3552ef6416ca8ae989b0d54611",
   "requirements.lock.txt": "e0a6e0971cdc91dd2ed51cbbb7e6b00ad106bf5b4d82564a119af07ef4b545cd",
   "requirements.txt": "f659a06d1ecb52aebeaecf40f4549d87e9453857345b53b0589571969c55428f",
   "style.json": "77d1ad2272689c917908539238292a7ae98fe6375a7ce9e273ba31f0997ec558",
-  "summary.json": "144015701d7052403efad9482321599f7dcfaee7adf3451354bbdfd46647c97f"
+  "summary.json": "bf136a4d48a31a565150b629016b6236def02fecea597858c19cf2a115895942"
 }

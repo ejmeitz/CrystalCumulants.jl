@@ -1,4 +1,4 @@
-"""Replot total F1+F2 time and peak memory; supports --guide-power N or --no-guide."""
+"""Replot measured total F1+F2 time and peak memory without a fitted trend by default."""
 from pathlib import Path
 import argparse,json,platform,tomllib
 import numpy as np
@@ -65,12 +65,14 @@ def main():
     group=parser.add_mutually_exclusive_group()
     group.add_argument('--guide-power',type=float);group.add_argument('--no-guide',action='store_true')
     args=parser.parse_args()
-    rows,hashes=load_data();fit=fit_trend(rows,args.guide_power)
+    rows,hashes=load_data()
+    show_guide=args.guide_power is not None and not args.no_guide
+    fit=fit_trend(rows,args.guide_power) if show_guide else None
     style=json.loads((ROOT/'style.json').read_text());plt.rcParams.update(style['rcParams'])
     out=ROOT/'figures';out.mkdir(exist_ok=True)
     norm=Normalize(120,512);cmap=plt.get_cmap('viridis')
     fig,axes=plt.subplots(1,2,figsize=style['combined_size_inches'],layout='constrained')
-    for ax,letter,title in zip(axes,'ab',[r'$F_1+F_2$','Peak memory']):
+    for ax,letter,title in zip(axes,'ab',[r'$F_1+F_2$','Peak memory (40 workers)']):
         ax.set(xscale='log',yscale='log',xlim=(.78,21),xlabel=r'Primitive-cell atoms, $N$')
         ax.set_title(title,pad=14)
         ax.text(0,1.035,f'({letter})',transform=ax.transAxes,fontsize=23,fontweight='bold')
@@ -83,11 +85,11 @@ def main():
     axes[0].yaxis.set_major_formatter(LogFormatterMathtext(base=10))
     axes[0].yaxis.set_minor_locator(LogLocator(base=10,subs=np.arange(2,10)))
     axes[0].yaxis.set_minor_formatter(NullFormatter())
-    axes[1].set(ylabel='Peak process memory (GB)',ylim=(1.65,8))
-    axes[1].yaxis.set_major_locator(FixedLocator([2,3,4,6,8]))
-    axes[1].yaxis.set_major_formatter(FixedFormatter(['2','3','4','6','8']))
+    axes[1].set(yscale='linear',ylabel='Peak process memory (GB)',ylim=(0,7.2))
+    axes[1].yaxis.set_major_locator(FixedLocator([0,2,4,6]))
+    axes[1].yaxis.set_major_formatter(FixedFormatter(['0','2','4','6']))
     axes[1].yaxis.set_minor_locator(FixedLocator([]))
-    if not args.no_guide:
+    if show_guide:
         x=np.geomspace(1,16,200)
         label=('Empirical' if args.guide_power is None else 'Reference')+rf': $\propto N^{{{fit["guide_exponent"]:.1f}}}$'
         axes[0].plot(x,fit['guide_prefactor_seconds']*x**fit['guide_exponent'],
@@ -112,15 +114,16 @@ def main():
         fig.savefig(out/f'total_time_peak_memory.{ext}',dpi=300,bbox_inches='tight',pad_inches=.04)
     fig.savefig(out/'total_time_peak_memory_preview.png',dpi=130,bbox_inches='tight',pad_inches=.04)
     plt.close(fig)
-    summary=dict(cases=CASES,rows=rows,trends={'total':fit},guide_shown=not args.no_guide,
-        guide_type='empirical' if args.guide_power is None else 'fixed_power_reference',
+    summary=dict(cases=CASES,rows=rows,trends={'total':fit} if show_guide else {},guide_shown=show_guide,
+        guide_type='fixed_power_reference' if show_guide else 'none',
         full_mesh=[15]*3,workers=40,blas_threads=1,quantum=True,repetitions=3,source_sha256=hashes,
         error_bars='Sample standard deviation of three paired F1+F2 totals; every warmed run retained.',
         total_time='Sum of separately timed F1 and F2 calls matched by repetition; includes fused S/Cv.',
-        memory='Maximum recorded process VmHWM, divided by 1e9 for decimal GB; includes initialization, compilation, warmup and both kernels. No multiplication by worker count.',
+        memory='Maximum recorded process VmHWM, divided by 1e9 for decimal GB; includes initialization, compilation, warmup, both kernels, shared data and per-worker buffers for 40 Julia threads in one process. No multiplication or division by worker count.',
+        axis_scales=dict(atom_count='log',runtime='log',memory='linear'),
         labels='Selected materials are labeled; all 18 materials plotted at true atom counts. Some memory markers overlap.',
         software=dict(python=platform.python_version(),numpy=np.__version__,matplotlib=matplotlib.__version__))
     (ROOT/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
-    print(json.dumps(fit,indent=2))
+    print(json.dumps(dict(cases=len(rows),guide_shown=show_guide),indent=2))
 
 if __name__=='__main__':main()
