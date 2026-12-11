@@ -78,7 +78,7 @@ def main():
     else:
         fig,axes=plt.subplots(1,2,figsize=style['combined_size_inches'],layout='constrained')
     for ax,letter,title in zip(axes,'ab',[r'$F_1+F_2$','Peak memory (40 workers)']):
-        ax.set(xscale='log',yscale='log',xlim=(.78,21),xlabel=r'Primitive-cell atoms, $N$')
+        ax.set(xscale='log',yscale='log',xlim=(.78,21),xlabel=r'Primitive cell atoms, $N$')
         if not args.runtime_only:
             ax.set_title(title,pad=14)
             ax.text(0,1.035,f'({letter})',transform=ax.transAxes,fontsize=23,fontweight='bold')
@@ -86,7 +86,7 @@ def main():
         ax.xaxis.set_major_formatter(FixedFormatter(['1','2','4','8','16']))
         ax.xaxis.set_minor_locator(FixedLocator([]))
         ax.tick_params(which='both',direction='in',top=True,right=True);ax.grid(False)
-    axes[0].set(ylabel=r'$F_1+F_2$ runtime [s]',ylim=(1.5,6500))
+    axes[0].set(ylabel=r'$F_1$ & $F_2$ total runtime [s]',ylim=(1.5,6500))
     axes[0].yaxis.set_major_locator(LogLocator(base=10))
     axes[0].yaxis.set_major_formatter(LogFormatterMathtext(base=10))
     axes[0].yaxis.set_minor_locator(LogLocator(base=10,subs=np.arange(2,10)))
