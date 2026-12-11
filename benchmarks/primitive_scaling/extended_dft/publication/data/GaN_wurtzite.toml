@@ -1,0 +1,156 @@
+scope = "F1/F2 with fused S/Cv, internal preparation, Fourier transforms and allocations; excludes file loading, phonons, occupations and compilation"
+temperature_K = 300.0
+julia_version = "1.13.1"
+atoms = 4
+primitive_atoms = 4
+full_mesh = [15, 15, 15]
+interaction_blocks = [200, 1444, 3936]
+case = "GaN_wurtzite"
+discarded_compile_records = []
+threads = 40
+blas_threads = 1
+repetition_note = "Three warmed deterministic repetitions, not independent stochastic seeds"
+folding_relative_error = 0.0
+status = "complete"
+n_ibz = 216
+
+[input_sha256]
+"infile.forceconstant_fourthorder" = "674a3f7dce19a6b5a4e86c150be23fd5b919e71bff459f31971b1e6d9c1a40a7"
+"infile.ucposcar" = "452e0e9b800cb563cafeae3c11e6a79dee525d981280ec5f3dd70d7fba9830a8"
+"infile.forceconstant_thirdorder" = "5ea1c3000240939aa7ff769b4cf9f8d7a51b39e15059f1c3d4b16972829b45e9"
+"infile.forceconstant" = "6d9ead2d5745a58f02575a82a6b7c689752dd0cc8bbb9a49b08a3aea829b4756"
+
+[[records]]
+gc_seconds = 0.0
+seconds = 19.200510488
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [2.7199164502779608e-5, -8.254331108764592e-8, -1.0217371405122608e-7]
+kernel = "F1"
+allocated_bytes = 38227312
+
+    [records.process_memory_bytes]
+    VmRSS = 2040688640
+    VmHWM = 2127228928
+[[records]]
+gc_seconds = 0.039215384
+seconds = 15.591727285
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-9.451650585123617e-6, 5.233738357855275e-8, 6.597725426214667e-8]
+kernel = "F2"
+allocated_bytes = 226684824
+
+    [records.process_memory_bytes]
+    VmRSS = 2028367872
+    VmHWM = 2127228928
+[[records]]
+gc_seconds = 0.030241123
+seconds = 15.57507839
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-9.451650585123617e-6, 5.233738357855275e-8, 6.597725426214667e-8]
+kernel = "F2"
+allocated_bytes = 226692024
+
+    [records.process_memory_bytes]
+    VmRSS = 2028949504
+    VmHWM = 2127228928
+[[records]]
+gc_seconds = 0.0
+seconds = 19.101039026
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [2.7199164502779608e-5, -8.254331108764592e-8, -1.0217371405122608e-7]
+kernel = "F1"
+allocated_bytes = 38224880
+
+    [records.process_memory_bytes]
+    VmRSS = 2040512512
+    VmHWM = 2127228928
+[[records]]
+gc_seconds = 0.0
+seconds = 19.134138145
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [2.7199164502779608e-5, -8.254331108764592e-8, -1.0217371405122608e-7]
+kernel = "F1"
+allocated_bytes = 38229776
+
+    [records.process_memory_bytes]
+    VmRSS = 2040553472
+    VmHWM = 2127228928
+[[records]]
+gc_seconds = 0.028404045
+seconds = 15.562831321
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-9.451650585123617e-6, 5.233738357855275e-8, 6.597725426214667e-8]
+kernel = "F2"
+allocated_bytes = 226687208
+
+    [records.process_memory_bytes]
+    VmRSS = 2030878720
+    VmHWM = 2127228928
+
+[[summary]]
+median_seconds = 19.134138145
+mean_seconds = 19.145229219666668
+std_seconds = 0.05065473216838217
+mean_allocated_bytes = 3.8227322666666664e7
+kernel = "F1"
+[[summary]]
+median_seconds = 15.57507839
+mean_seconds = 15.576545665333333
+std_seconds = 0.014503753188404626
+mean_allocated_bytes = 2.2668801866666666e8
+kernel = "F2"
+
+[[validation]]
+optimized = [1.3210558083764757e-5, -8.807038722509839e-8, -8.807038722509839e-8]
+reference = [1.3210558083764774e-5, -8.807038722509839e-8, -8.807038722509839e-8]
+max_absolute_error = 1.6940658945086007e-20
+kernel = "F1"
+mesh = [3, 3, 3]
+quantum = false
+[[validation]]
+optimized = [2.698399741801874e-5, -8.146622864734627e-8, -1.0123134616455939e-7]
+reference = [2.698399741801872e-5, -8.14662286473463e-8, -1.0123134616455948e-7]
+max_absolute_error = 2.0328790734103208e-20
+kernel = "F1"
+mesh = [3, 3, 3]
+quantum = true
+[[validation]]
+optimized = [-8.266023403741102e-6, 5.51068226916072e-8, 5.51068226916072e-8]
+reference = [-8.266023403741102e-6, 5.510682269160721e-8, 5.510682269160721e-8]
+max_absolute_error = 6.617444900424222e-24
+kernel = "F2"
+mesh = [3, 3, 3]
+quantum = false
+[[validation]]
+optimized = [-8.987418011071146e-6, 4.907022252456899e-8, 6.22573788550447e-8]
+reference = [-8.987418011071148e-6, 4.9070222524569e-8, 6.225737885504471e-8]
+max_absolute_error = 1.6940658945086007e-21
+kernel = "F2"
+mesh = [3, 3, 3]
+quantum = true
+
+[[warmup_records]]
+seconds = 19.096992978
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [2.7199164502779608e-5, -8.254331108764592e-8, -1.0217371405122608e-7]
+kernel = "F1"
+[[warmup_records]]
+seconds = 15.638600286
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-9.451650585123617e-6, 5.233738357855275e-8, 6.597725426214667e-8]
+kernel = "F2"
+
+[spectrum]
+skipped_modes = 3
+negative_modes = 0
+
+[source_sha256]
+"free_energy.jl" = "481146d59ce2e5228d92316ae6e2001700c43e2ad38c189256d56eb7a99147b7"
+"f2_mode_transform.jl" = "12fcae8c572c3267e1264fbbd7a39f8f6e83ec749ec3d03e24eeb5b41ed53694"
+"f1_covariance.jl" = "bedc971e6c0c3a2e9ca862b50a7403a63245ca148e59bcbaea15ab5a44d27aa1"

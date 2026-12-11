@@ -1,0 +1,129 @@
+reference_validation_policy = "No new reference run; unchanged kernels validated previously and on smallest new cases"
+scope = "F1/F2 with fused S/Cv, internal preparation, Fourier transforms and allocations; excludes file loading, phonons, occupations and compilation"
+temperature_K = 300.0
+julia_version = "1.13.1"
+atoms = 4
+primitive_atoms = 4
+full_mesh = [15, 15, 15]
+interaction_blocks = [108, 700, 172]
+case = "LiYS2"
+discarded_compile_records = []
+threads = 40
+blas_threads = 1
+repetition_note = "Three warmed deterministic repetitions, not independent stochastic seeds"
+validation = []
+folding_relative_error = 0.0
+status = "complete"
+n_ibz = 344
+
+[input_sha256]
+"infile.forceconstant_fourthorder" = "c3c6fdd302c0d1d08ed65d6c8604009cf7cc4cca4ceffc530d76d3724cf1a267"
+"infile.ucposcar" = "fb7545ae4a86859d73ac2e75b30ff76ffbb3113a9c8eba18abcf83bbe36001db"
+"infile.forceconstant_thirdorder" = "a360a36a1ac411514d222d3cd753d603f2f5539226e127900d021fc24478fe01"
+"infile.forceconstant" = "98f216b1543c2bde5f90dddbf4a3569c04969d2bc0d6e56a735b9380ad8bfd74"
+
+[[records]]
+gc_seconds = 0.0
+seconds = 3.170112251
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [0.0001080108354144778, -6.196039230500078e-7, -6.259186086164758e-7]
+kernel = "F1"
+allocated_bytes = 39092736
+
+    [records.process_memory_bytes]
+    VmRSS = 2004230144
+    VmHWM = 2066599936
+[[records]]
+gc_seconds = 0.051457059
+seconds = 23.249666302
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-6.800809517437563e-5, 4.5030983135213646e-7, 4.549193478646835e-7]
+kernel = "F2"
+allocated_bytes = 345176088
+
+    [records.process_memory_bytes]
+    VmRSS = 1992871936
+    VmHWM = 2066599936
+[[records]]
+gc_seconds = 0.061466821
+seconds = 23.271126084
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-6.800809517437563e-5, 4.5030983135213646e-7, 4.549193478646835e-7]
+kernel = "F2"
+allocated_bytes = 345180856
+
+    [records.process_memory_bytes]
+    VmRSS = 1991655424
+    VmHWM = 2066599936
+[[records]]
+gc_seconds = 0.0
+seconds = 3.117090366
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [0.0001080108354144778, -6.196039230500078e-7, -6.259186086164758e-7]
+kernel = "F1"
+allocated_bytes = 39094000
+
+    [records.process_memory_bytes]
+    VmRSS = 2004086784
+    VmHWM = 2066599936
+[[records]]
+gc_seconds = 0.0
+seconds = 3.152455312
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [0.0001080108354144778, -6.196039230500078e-7, -6.259186086164758e-7]
+kernel = "F1"
+allocated_bytes = 39084304
+
+    [records.process_memory_bytes]
+    VmRSS = 2004209664
+    VmHWM = 2066599936
+[[records]]
+gc_seconds = 0.047676017
+seconds = 23.235513838
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-6.800809517437563e-5, 4.5030983135213646e-7, 4.549193478646835e-7]
+kernel = "F2"
+allocated_bytes = 345179608
+
+    [records.process_memory_bytes]
+    VmRSS = 1993416704
+    VmHWM = 2086686720
+
+[[summary]]
+median_seconds = 3.152455312
+mean_seconds = 3.1465526429999997
+std_seconds = 0.026999281439160208
+mean_allocated_bytes = 3.9090346666666664e7
+kernel = "F1"
+[[summary]]
+median_seconds = 23.249666302
+mean_seconds = 23.252102074666666
+std_seconds = 0.017930637402331067
+mean_allocated_bytes = 3.451788506666667e8
+kernel = "F2"
+
+[[warmup_records]]
+seconds = 3.822431301
+compile_seconds = 3.864217509
+result_F_S_Cv_atomic_units = [0.0001080108354144778, -6.196039230500078e-7, -6.259186086164758e-7]
+kernel = "F1"
+[[warmup_records]]
+seconds = 24.791899713
+compile_seconds = 2.563182546
+result_F_S_Cv_atomic_units = [-6.800809517437563e-5, 4.5030983135213646e-7, 4.549193478646835e-7]
+kernel = "F2"
+
+[spectrum]
+skipped_modes = 3
+negative_modes = 0
+
+[source_sha256]
+"free_energy.jl" = "481146d59ce2e5228d92316ae6e2001700c43e2ad38c189256d56eb7a99147b7"
+"f2_mode_transform.jl" = "12fcae8c572c3267e1264fbbd7a39f8f6e83ec749ec3d03e24eeb5b41ed53694"
+"f1_covariance.jl" = "bedc971e6c0c3a2e9ca862b50a7403a63245ca148e59bcbaea15ab5a44d27aa1"

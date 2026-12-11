@@ -1,0 +1,129 @@
+reference_validation_policy = "No new reference run; unchanged kernels validated previously and on smallest new cases"
+scope = "F1/F2 with fused S/Cv, internal preparation, Fourier transforms and allocations; excludes file loading, phonons, occupations and compilation"
+temperature_K = 300.0
+julia_version = "1.13.1"
+atoms = 10
+primitive_atoms = 10
+full_mesh = [15, 15, 15]
+interaction_blocks = [1154, 6268, 9120]
+case = "Rb2AlTlH6"
+discarded_compile_records = []
+threads = 40
+blas_threads = 1
+repetition_note = "Three warmed deterministic repetitions, not independent stochastic seeds"
+validation = []
+folding_relative_error = 0.0
+status = "complete"
+n_ibz = 120
+
+[input_sha256]
+"infile.forceconstant_fourthorder" = "7fa74e43a773609f1261773d9cc5a8d3edc5e5835332b6856efeaff3484d3d15"
+"infile.ucposcar" = "c2892bd2b0a906192e1fc619503a5d5274d36c993d8ff27e93ee8579a5e3b960"
+"infile.forceconstant_thirdorder" = "67a1d2f4f9c816a45e782b39adee053d4c20a23a009517cac6479bca0586dbfc"
+"infile.forceconstant" = "8ff0e76ba5cc91d752a2541c712ebc8c63c4fdb768dd61a181ed8cff9fd9fe30"
+
+[[records]]
+gc_seconds = 0.024678065
+seconds = 146.323682578
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [0.0003441585498462363, -1.7773785139402595e-6, -1.7558361550973516e-6]
+kernel = "F1"
+allocated_bytes = 669517424
+
+    [records.process_memory_bytes]
+    VmRSS = 2719096832
+    VmHWM = 2763587584
+[[records]]
+gc_seconds = 0.0
+seconds = 62.324704808
+repetition = 1
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-0.00019276582744217005, 1.1398576183689522e-6, 1.2108847551113736e-6]
+kernel = "F2"
+allocated_bytes = 313261992
+
+    [records.process_memory_bytes]
+    VmRSS = 2775560192
+    VmHWM = 2775560192
+[[records]]
+gc_seconds = 0.020253871
+seconds = 62.262885658
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-0.00019276582744217005, 1.1398576183689522e-6, 1.2108847551113736e-6]
+kernel = "F2"
+allocated_bytes = 313266808
+
+    [records.process_memory_bytes]
+    VmRSS = 2679783424
+    VmHWM = 2763587584
+[[records]]
+gc_seconds = 0.0233724
+seconds = 141.965530578
+repetition = 2
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [0.0003441585498462363, -1.7773785139402595e-6, -1.7558361550973516e-6]
+kernel = "F1"
+allocated_bytes = 669511424
+
+    [records.process_memory_bytes]
+    VmRSS = 2721021952
+    VmHWM = 2763587584
+[[records]]
+gc_seconds = 0.0
+seconds = 142.491937083
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [0.0003441585498462363, -1.7773785139402595e-6, -1.7558361550973516e-6]
+kernel = "F1"
+allocated_bytes = 669528400
+
+    [records.process_memory_bytes]
+    VmRSS = 2721087488
+    VmHWM = 2763587584
+[[records]]
+gc_seconds = 0.021037285
+seconds = 62.285806065
+repetition = 3
+compile_seconds = 0.0
+result_F_S_Cv_atomic_units = [-0.00019276582744217005, 1.1398576183689522e-6, 1.2108847551113736e-6]
+kernel = "F2"
+allocated_bytes = 313257160
+
+    [records.process_memory_bytes]
+    VmRSS = 2680934400
+    VmHWM = 2763587584
+
+[[summary]]
+median_seconds = 142.491937083
+mean_seconds = 143.59371674633334
+std_seconds = 2.3788255576391357
+mean_allocated_bytes = 6.695190826666666e8
+kernel = "F1"
+[[summary]]
+median_seconds = 62.285806065
+mean_seconds = 62.291132177
+std_seconds = 0.031251838801228365
+mean_allocated_bytes = 3.132619866666667e8
+kernel = "F2"
+
+[[warmup_records]]
+seconds = 137.52922029
+compile_seconds = 3.073341532
+result_F_S_Cv_atomic_units = [0.0003441585498462363, -1.7773785139402595e-6, -1.7558361550973516e-6]
+kernel = "F1"
+[[warmup_records]]
+seconds = 63.76385182
+compile_seconds = 2.58256378
+result_F_S_Cv_atomic_units = [-0.00019276582744217005, 1.1398576183689522e-6, 1.2108847551113736e-6]
+kernel = "F2"
+
+[spectrum]
+skipped_modes = 3
+negative_modes = 0
+
+[source_sha256]
+"free_energy.jl" = "481146d59ce2e5228d92316ae6e2001700c43e2ad38c189256d56eb7a99147b7"
+"f2_mode_transform.jl" = "12fcae8c572c3267e1264fbbd7a39f8f6e83ec749ec3d03e24eeb5b41ed53694"
+"f1_covariance.jl" = "bedc971e6c0c3a2e9ca862b50a7403a63245ca148e59bcbaea15ab5a44d27aa1"

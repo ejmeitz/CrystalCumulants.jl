@@ -1,9 +1,9 @@
-"""Audit and combine eight historical and nine new cases without altering data."""
+"""Audit and combine eight historical and ten new cases without altering data."""
 from pathlib import Path
 import json,hashlib,shutil,subprocess,sys,tomllib,zipfile
 from memory_summary import build_report
 ROOT=Path(__file__).resolve().parent
-NEW=['BeTe','CaF2','LiYS2','Li4NCl','Cu3VSe4','CuAlSe2','Rb2AlTlH6','MgAl2O4','CuSbS2']
+NEW=['BeTe','CaF2','LiYS2','Li4NCl','Cu3VSe4','CuAlSe2','Rb2AlTlH6','MgAl2O4','CuSbS2','Ca2NH']
 OLD=['LJ_Ar_primitive','LJ_Ne_primitive','beta_Zr','SW_Si_primitive','MgO','GaN_wurtzite','LiCoO2','SnSe']
 def main():
     pub=ROOT/'publication';data=pub/'data';evidence=pub/'evidence'
@@ -34,16 +34,25 @@ def main():
             reference_checks=len(d['validation']),max_compile_seconds=max(r['compile_seconds'] for r in d['records']),
             idle_fraction=idle['idle_fraction']))
     shutil.copy2(original/'evidence/hardware.json',evidence/'hardware.json')
-    shutil.copy2(ROOT/'final/summary.json',evidence/'extended_input_summary.json')
+    input_summary=json.loads((ROOT/'final/summary.json').read_text())
+    for name in NEW:
+        if any(r['case']==name for r in input_summary['rows']):continue
+        v=tomllib.loads((ROOT/name/'validation.toml').read_text())
+        c=json.loads((ROOT/name/'conversion.json').read_text())
+        input_summary['rows'].append(dict(case=name,n_primitive=v['n_primitive'],n_ibz=v['n_ibz'],
+            source='published IFCs',ready_for_kernel_validation=v['ready_for_kernel_validation'],
+            negative_modes=v['negative_modes'],skipped_modes=v['skipped_modes'],
+            interaction_blocks=v['interaction_blocks'],max_cluster_diameter_A=c['cutoffs_A']))
+    (evidence/'extended_input_summary.json').write_text(json.dumps(input_summary,indent=2)+'\n')
     (evidence/'audit.json').write_text(json.dumps(dict(cases=audit,source_sha256=reference_hashes),indent=2)+'\n')
     subprocess.run([sys.executable,str(pub/'plot.py')],check=True)
     summary=json.loads((pub/'summary.json').read_text());sw=summary['software']
     memory=build_report(documents)
     (pub/'memory_summary.json').write_text(json.dumps(memory,indent=2)+'\n')
     lines=['# Peak process memory','',memory['interpretation'],'',
-           '| Material | Primitive atoms | Peak resident memory (GiB) |',
+           '| Material | Primitive atoms | Peak resident memory (GB) |',
            '|---|---:|---:|']
-    lines.extend(f"| {r['case']} | {r['n_primitive']} | {r['peak_process_rss_GiB']:.3f} |" for r in memory['rows'])
+    lines.extend(f"| {r['case']} | {r['n_primitive']} | {r['peak_process_rss_GiB']*2**30/1e9:.3f} |" for r in memory['rows'])
     lines+=['',memory['allocations_note'],'']
     (pub/'memory_summary.md').write_text('\n'.join(lines))
     (pub/'requirements.lock.txt').write_text(f"# Python {sw['python']}\nnumpy=={sw['numpy']}\nmatplotlib=={sw['matplotlib']}\n")
@@ -52,5 +61,5 @@ def main():
     (pub/'sha256.json').write_text(json.dumps(manifest,indent=2)+'\n')
     with zipfile.ZipFile(ROOT/'combined_benchmark_publication.zip','w',zipfile.ZIP_DEFLATED) as z:
         for p in paths+[pub/'sha256.json']:z.write(p,Path('publication')/p.relative_to(pub))
-    print('Combined 17 cases, original measurements preserved',flush=True)
+    print(f'Combined {len(OLD)+len(NEW)} cases, original measurements preserved',flush=True)
 if __name__=='__main__':main()

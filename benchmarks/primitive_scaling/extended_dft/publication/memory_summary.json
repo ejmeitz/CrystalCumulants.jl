@@ -1,0 +1,407 @@
+{
+  "metric": "Linux VmHWM: peak process resident set, recorded in bytes after timed calls",
+  "interpretation": "Whole-process high-water mark including loading, compilation, any reference checks, warmup and both kernels. Not a separate peak for F1 or F2. Not virtual address-space size.",
+  "allocations_note": "Julia allocated_bytes is cumulative allocation traffic during each timed call, not peak resident or live memory.",
+  "partial_note": "An unfinished material may reach a higher peak later. Maximum is taken across saved observations.",
+  "largest_observed": {
+    "case": "Ca2NH",
+    "n_primitive": 16,
+    "status": "complete",
+    "saved_repetitions": 6,
+    "peak_process_rss_bytes": 6172614656,
+    "peak_process_rss_GiB": 5.748695373535156,
+    "maximum_saved_current_rss_bytes": 6172614656,
+    "allocation_traffic_bytes": {
+      "F1": [
+        3784260992,
+        3784214160,
+        3784201104
+      ],
+      "F2": [
+        709406440,
+        709399256,
+        709392104
+      ]
+    }
+  },
+  "rows": [
+    {
+      "case": "LJ_Ar_primitive",
+      "n_primitive": 1,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 1989095424,
+      "peak_process_rss_GiB": 1.8524894714355469,
+      "maximum_saved_current_rss_bytes": 1989095424,
+      "allocation_traffic_bytes": {
+        "F1": [
+          1660544,
+          1660544,
+          1660544
+        ],
+        "F2": [
+          111865464,
+          111865464,
+          111865464
+        ]
+      }
+    },
+    {
+      "case": "LJ_Ne_primitive",
+      "n_primitive": 1,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2055942144,
+      "peak_process_rss_GiB": 1.9147453308105469,
+      "maximum_saved_current_rss_bytes": 2055942144,
+      "allocation_traffic_bytes": {
+        "F1": [
+          1660544,
+          1660544,
+          1660544
+        ],
+        "F2": [
+          111865464,
+          111865464,
+          111865464
+        ]
+      }
+    },
+    {
+      "case": "beta_Zr",
+      "n_primitive": 1,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2043285504,
+      "peak_process_rss_GiB": 1.9029579162597656,
+      "maximum_saved_current_rss_bytes": 2043285504,
+      "allocation_traffic_bytes": {
+        "F1": [
+          1660544,
+          1660544,
+          1660544
+        ],
+        "F2": [
+          111865464,
+          111866664,
+          111865464
+        ]
+      }
+    },
+    {
+      "case": "BeTe",
+      "n_primitive": 2,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2062520320,
+      "peak_process_rss_GiB": 1.9208717346191406,
+      "maximum_saved_current_rss_bytes": 2062520320,
+      "allocation_traffic_bytes": {
+        "F1": [
+          6966656,
+          6966656,
+          6966656
+        ],
+        "F2": [
+          116769992,
+          116768792,
+          116771224
+        ]
+      }
+    },
+    {
+      "case": "MgO",
+      "n_primitive": 2,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2053410816,
+      "peak_process_rss_GiB": 1.9123878479003906,
+      "maximum_saved_current_rss_bytes": 2053410816,
+      "allocation_traffic_bytes": {
+        "F1": [
+          6970320,
+          6969056,
+          6970240
+        ],
+        "F2": [
+          116773624,
+          116771160,
+          116768792
+        ]
+      }
+    },
+    {
+      "case": "SW_Si_primitive",
+      "n_primitive": 2,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2079940608,
+      "peak_process_rss_GiB": 1.9370956420898438,
+      "maximum_saved_current_rss_bytes": 2079940608,
+      "allocation_traffic_bytes": {
+        "F1": [
+          6966656,
+          6970288,
+          6970288
+        ],
+        "F2": [
+          116772376,
+          116772392,
+          116771208
+        ]
+      }
+    },
+    {
+      "case": "CaF2",
+      "n_primitive": 3,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2075213824,
+      "peak_process_rss_GiB": 1.9326934814453125,
+      "maximum_saved_current_rss_bytes": 2075213824,
+      "allocation_traffic_bytes": {
+        "F1": [
+          17895904,
+          17898304,
+          17918784
+        ],
+        "F2": [
+          125324936,
+          125324952,
+          125323720
+        ]
+      }
+    },
+    {
+      "case": "GaN_wurtzite",
+      "n_primitive": 4,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2127228928,
+      "peak_process_rss_GiB": 1.9811363220214844,
+      "maximum_saved_current_rss_bytes": 2040688640,
+      "allocation_traffic_bytes": {
+        "F1": [
+          38227312,
+          38224880,
+          38229776
+        ],
+        "F2": [
+          226684824,
+          226692024,
+          226687208
+        ]
+      }
+    },
+    {
+      "case": "LiCoO2",
+      "n_primitive": 4,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2116481024,
+      "peak_process_rss_GiB": 1.9711265563964844,
+      "maximum_saved_current_rss_bytes": 2033602560,
+      "allocation_traffic_bytes": {
+        "F1": [
+          39158960,
+          39144336,
+          39151616
+        ],
+        "F2": [
+          345173608,
+          345172424,
+          345169960
+        ]
+      }
+    },
+    {
+      "case": "LiYS2",
+      "n_primitive": 4,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2086686720,
+      "peak_process_rss_GiB": 1.9433784484863281,
+      "maximum_saved_current_rss_bytes": 2004230144,
+      "allocation_traffic_bytes": {
+        "F1": [
+          39092736,
+          39094000,
+          39084304
+        ],
+        "F2": [
+          345176088,
+          345180856,
+          345179608
+        ]
+      }
+    },
+    {
+      "case": "Li4NCl",
+      "n_primitive": 6,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2161549312,
+      "peak_process_rss_GiB": 2.0130996704101562,
+      "maximum_saved_current_rss_bytes": 2137792512,
+      "allocation_traffic_bytes": {
+        "F1": [
+          125176752,
+          125185184,
+          125178208
+        ],
+        "F2": [
+          385310120,
+          385303976,
+          385302728
+        ]
+      }
+    },
+    {
+      "case": "Cu3VSe4",
+      "n_primitive": 8,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2321514496,
+      "peak_process_rss_GiB": 2.162078857421875,
+      "maximum_saved_current_rss_bytes": 2321514496,
+      "allocation_traffic_bytes": {
+        "F1": [
+          309076304,
+          309084672,
+          309087136
+        ],
+        "F2": [
+          233577720,
+          233576680,
+          233580280
+        ]
+      }
+    },
+    {
+      "case": "CuAlSe2",
+      "n_primitive": 8,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2326990848,
+      "peak_process_rss_GiB": 2.1671791076660156,
+      "maximum_saved_current_rss_bytes": 2326990848,
+      "allocation_traffic_bytes": {
+        "F1": [
+          313735488,
+          313775360,
+          313757456
+        ],
+        "F2": [
+          392665912,
+          392680328,
+          392675496
+        ]
+      }
+    },
+    {
+      "case": "SnSe",
+      "n_primitive": 8,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2465443840,
+      "peak_process_rss_GiB": 2.296123504638672,
+      "maximum_saved_current_rss_bytes": 2396950528,
+      "allocation_traffic_bytes": {
+        "F1": [
+          319937200,
+          319980976,
+          320069360
+        ],
+        "F2": [
+          604803352,
+          604812952,
+          604810520
+        ]
+      }
+    },
+    {
+      "case": "Rb2AlTlH6",
+      "n_primitive": 10,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 2775560192,
+      "peak_process_rss_GiB": 2.584941864013672,
+      "maximum_saved_current_rss_bytes": 2775560192,
+      "allocation_traffic_bytes": {
+        "F1": [
+          669517424,
+          669511424,
+          669528400
+        ],
+        "F2": [
+          313261992,
+          313266808,
+          313257160
+        ]
+      }
+    },
+    {
+      "case": "MgAl2O4",
+      "n_primitive": 14,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 4533866496,
+      "peak_process_rss_GiB": 4.222492218017578,
+      "maximum_saved_current_rss_bytes": 4533866496,
+      "allocation_traffic_bytes": {
+        "F1": [
+          2287728912,
+          2287710896,
+          2287688096
+        ],
+        "F2": [
+          548675592,
+          548681368,
+          548679112
+        ]
+      }
+    },
+    {
+      "case": "Ca2NH",
+      "n_primitive": 16,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 6172614656,
+      "peak_process_rss_GiB": 5.748695373535156,
+      "maximum_saved_current_rss_bytes": 6172614656,
+      "allocation_traffic_bytes": {
+        "F1": [
+          3784260992,
+          3784214160,
+          3784201104
+        ],
+        "F2": [
+          709406440,
+          709399256,
+          709392104
+        ]
+      }
+    },
+    {
+      "case": "CuSbS2",
+      "n_primitive": 16,
+      "status": "complete",
+      "saved_repetitions": 6,
+      "peak_process_rss_bytes": 6151159808,
+      "peak_process_rss_GiB": 5.7287139892578125,
+      "maximum_saved_current_rss_bytes": 6151159808,
+      "allocation_traffic_bytes": {
+        "F1": [
+          3827931184,
+          3827937728,
+          3827872880
+        ],
+        "F2": [
+          1113645800,
+          1113665768,
+          1113667704
+        ]
+      }
+    }
+  ]
+}
