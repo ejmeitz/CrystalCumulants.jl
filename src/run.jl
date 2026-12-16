@@ -30,6 +30,7 @@ Parameters:
 - `size_study:Bool = false`: Whether to calculate the constant correction as a function of the number of samples (log-spaced).
 - `harmonic_q_mesh::AbstractVector{<:Integer} = [30, 30, 30]`: The q-mesh to use for the harmonic contribution.
 - `free_energy_q_mesh::AbstractVector{<:Integer} = [25, 25, 25]`: The q-mesh to use for the cumulant corrections.
+- `q2_batch_size::Integer = 64` limits the number of full-grid points processed together in F1 and F2.
 - `n_threads::Integer = Threads.nthreads()`: The number of threads to use for parallelization.
 """
 function crystal_thermodynamic_properties(
@@ -47,6 +48,7 @@ function crystal_thermodynamic_properties(
     size_study::Bool = false,
     harmonic_q_mesh::AbstractVector{<:Integer} = [30,30,30],
     free_energy_q_mesh::AbstractVector{<:Integer} = [25,25,25],
+    q2_batch_size::Integer = 64,
     n_threads::Integer = Threads.nthreads(),
 )
 
@@ -84,6 +86,7 @@ function crystal_thermodynamic_properties(
             quantum = quantum,
             harmonic_q_mesh = harmonic_q_mesh,
             free_energy_q_mesh = free_energy_q_mesh,
+            q2_batch_size = q2_batch_size,
             use_hot = false
         )
 

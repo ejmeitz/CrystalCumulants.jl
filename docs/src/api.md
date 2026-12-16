@@ -53,7 +53,14 @@ Calculate thermodynamic properties across a temperature range using the free ene
 | `size_study` | `false` | If enabled, write 0th-order correction vs. sample count |
 | `harmonic_q_mesh` | `[30, 30, 30]` | q-mesh for the harmonic contribution |
 | `free_energy_q_mesh` | `[25, 25, 25]` | q-mesh for 1st- and 2nd-order corrections |
+| `q2_batch_size` | `64` | Maximum number of full-grid points processed together per task |
 | `n_threads` | all Julia threads | Parallel thread count (be sure to set `JULIA_NUM_THREADS` / `PYTHON_JULIACALL_THREADS`) |
+
+### Choosing a batch size
+
+The batch size affects runtime and memory use. Every setting visits the same q-points and uses the same quadrature weights. Start with the default. To tune for a particular material, compare warmed runs with the same mesh and thread count. Choose the smaller batch when timings agree within run-to-run variation.
+
+For a primitive cell with `N` atoms, the second-order Fourier buffer needs `16 × (3N)³` bytes per point per task. Julia limits this buffer to 8 MiB per task, with space for at least one point. For example, an eight-atom cell fits up to 37 points. The other work arrays and shared data use additional memory.
 
 ### Output files
 

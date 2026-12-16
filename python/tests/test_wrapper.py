@@ -35,6 +35,21 @@ def test_call_kwargs_drops_none():
     assert _julia.call_kwargs(a=1, b=None) == {"a": 1}
 
 
+@pytest.mark.parametrize("batch", [None, 7])
+def test_thermodynamics_batch_keyword(batch):
+    ca = MagicMock()
+    with patch.object(_julia, "_JL", MagicMock()), patch.object(_julia, "_CA", ca):
+        cumulant_analysis.crystal_thermodynamic_properties(
+            [24], "out", "uc", "sc", "fc2", "fc3", "fc4", "potential",
+            q2_batch_size=batch,
+        )
+    kwargs = ca.crystal_thermodynamic_properties.call_args.kwargs
+    if batch is None:
+        assert "q2_batch_size" not in kwargs
+    else:
+        assert kwargs["q2_batch_size"] == batch
+
+
 def test_lazy_julia_init():
     assert _julia._JL is None
     assert _julia._CA is None

@@ -13,10 +13,14 @@ function estimate(
         write_result::Bool = true,
         harmonic_q_mesh::AbstractVector{<:Integer} = [30,30,30],
         free_energy_q_mesh::AbstractVector{<:Integer} = [25,25,25],
+        q2_batch_size::Integer = 64,
         use_hot::Bool = false
     )
 
     T = Float64(T)
+    if q2_batch_size isa Bool || q2_batch_size < 1
+        throw(ArgumentError("q2_batch_size must be a positive integer"))
+    end
     
     if !needs_true_V(ce)
         error("The provided SamplingCumulantEstimator, $(typeof(ce)), does not use the true potential energies V. You probably didnt meant to call this method.")
@@ -77,6 +81,7 @@ function estimate(
         ifc_kwargs.ifc3,
         ifc_kwargs.ifc4;
         mesh = free_energy_q_mesh,
+        q2_batch_size = q2_batch_size,
         quantum = quantum,
         n_threads = n_threads
     )

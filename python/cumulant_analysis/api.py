@@ -28,6 +28,7 @@ def crystal_thermodynamic_properties(
     size_study: bool = False,
     harmonic_q_mesh: Sequence[int] = (30, 30, 30),
     free_energy_q_mesh: Sequence[int] = (25, 25, 25),
+    q2_batch_size: int | None = None,
     n_threads: int | None = None,
 ) -> None:
     """Calculate thermodynamic properties across a temperature range.
@@ -65,6 +66,9 @@ def crystal_thermodynamic_properties(
         q-mesh used for the harmonic contribution.
     free_energy_q_mesh:
         q-mesh used for cumulant corrections.
+    q2_batch_size:
+        Upper limit on the number of full-grid points processed together
+        for the cumulant corrections. None uses the Julia default (64).
     n_threads:
         Number of Julia threads to use. Defaults to all available Julia threads.
 
@@ -85,6 +89,8 @@ def crystal_thermodynamic_properties(
     }
     if n_threads is not None:
         kwargs["n_threads"] = n_threads
+    if q2_batch_size is not None:
+        kwargs["q2_batch_size"] = q2_batch_size
 
     ca.crystal_thermodynamic_properties(
         to_julia_vector(temperatures),
