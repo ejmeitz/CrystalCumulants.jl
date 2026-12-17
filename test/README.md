@@ -6,11 +6,6 @@ For the batched implementation, use LatticeDynamicsToolkit's
 `codex/separable-q-batches` branch. The tests require the LAMMPS lj/cut and sw
 pair styles and use one Julia worker for the estimator.
 
-Each test extracts one temperature from an existing archive in `paper/` into
-a temporary directory. The IFCs and structures match the corresponding
-[kALDo fixtures](https://github.com/nanotheorygroup/kaldo/tree/cbfbd2b5dd9c4b8f6d564296b74195b9bc91715c/kaldo/tests/cumulant_fixtures).
-No benchmark directories, external potentials or cluster paths are needed.
-
 | System | Temperature | Statistics | Archive |
 | --- | ---: | --- | --- |
 | LJ neon | 14 K | Quantum | LJ_Neon.tar.gz |
@@ -20,11 +15,9 @@ No benchmark directories, external potentials or cluster paths are needed.
 - Harmonic values use the first column of each archived `*_mean.txt`
   on the original 30³ grid. The absolute tolerance accounts for seven decimal
   places in those files.
-- For the 5³ cumulant grid, rows 2 and 3 of the kALDo reference tables in
+- For the 5³ cumulant grid, rows 2 and 3 of the reference tables in
   `fixtures/` give the separate quartic and cubic contributions to F, U, S
   and Cv. The archive's cumulant columns use the larger production grid.
-  See `fixtures/LICENSE.kaldo` for attribution. The SW parameters are from
-  the LAMMPS Si.sw potential distributed with those fixtures.
 - Only the classical argon test checks the sampled offset. The reference
   comes from the 100,000-configuration row of
   `LJ_ANALYTICAL_sTDEP_FINAL/T80/outfile.nsamples_study_corrections`.
