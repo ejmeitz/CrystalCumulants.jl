@@ -26,6 +26,9 @@ Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
 [weakdeps]
 CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
 
+[sources]
+LatticeDynamicsToolkit = {url = "https://github.com/ejmeitz/LatticeDynamicsToolkit.jl.git", rev = "f29835baf0b5abfd01fc9b6036183951afebcba7"}
+
 [compat]
 AtomsBase = "0.5.1"
 AtomsCalculators = "0.2.3"
@@ -35,6 +38,7 @@ DelimitedFiles = "1"
 FileIO = "1.17.0"
 HDF5 = "0.17.2"
 LAMMPS = "0.10"
+LatticeDynamicsToolkit = "0.1.4"
 LinearAlgebra = "1"
 OrderedCollections = "1.8.1"
 Printf = "1"

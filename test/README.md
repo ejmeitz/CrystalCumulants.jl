@@ -1,9 +1,8 @@
 # Thermodynamic regression tests
 
-Run `using Pkg; Pkg.test("CrystalCumulants")` in a Julia environment with
-CrystalCumulants and its matching LatticeDynamicsToolkit checkout developed.
-For the batched implementation, use LatticeDynamicsToolkit's
-`codex/separable-q-batches` branch. The tests require the LAMMPS lj/cut and sw
+From the repository root on Julia 1.11 or newer, run
+`julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'`.
+The tests require the LAMMPS lj/cut and sw
 pair styles and use one Julia worker for the estimator.
 
 | System | Temperature | Statistics | Archive |
