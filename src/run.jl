@@ -27,7 +27,7 @@ Parameters:
     `pot_cmds = pot_cmds = ["pair_style lj/cut 6.955", "pair_coeff * * 0.0032135 2.782", "pair_modify shift yes"]`
 - `nconf::Int = 100_000`: The number of configurations to sample for the constant correction.
 - `v0_batch_size` limits configurations per worker when evaluating V3 and V4
-  for V0. The default uses up to 128, with direct contractions for short runs.
+  for V0. The default uses up to 64, with direct contractions for short runs.
   Set it to 1 to force direct contractions. This leaves `nconf` unchanged.
 - `nboot::Int = 2500`: The number of bootstrap samples to use for error estimation of the constant correction.
 - `size_study:Bool = false`: Whether to calculate the constant correction as a function of the number of samples (log-spaced).

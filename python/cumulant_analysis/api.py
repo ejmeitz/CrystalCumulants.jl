@@ -60,7 +60,7 @@ def crystal_thermodynamic_properties(
         Number of configurations sampled for the constant correction.
     v0_batch_size:
         Maximum configurations per worker for the V3 and V4 evaluations
-        in V0 sampling. Automatic mode uses up to 128 and direct contractions
+        in V0 sampling. Automatic mode uses up to 64 and direct contractions
         for short runs. Set to 1 to force direct contractions. The total
         number of samples is set by nconf.
     nboot:
