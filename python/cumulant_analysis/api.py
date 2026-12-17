@@ -24,6 +24,7 @@ def crystal_thermodynamic_properties(
     *,
     quantum: bool = False,
     nconf: int = 100_000,
+    v0_batch_size: int | None = None,
     nboot: int = 2500,
     size_study: bool = False,
     harmonic_q_mesh: Sequence[int] = (30, 30, 30),
@@ -57,6 +58,11 @@ def crystal_thermodynamic_properties(
         Whether to use quantum statistics.
     nconf:
         Number of configurations sampled for the constant correction.
+    v0_batch_size:
+        Maximum configurations per worker for the V3 and V4 evaluations
+        in V0 sampling. Automatic mode uses up to 128 and direct contractions
+        for short runs. Set to 1 to force direct contractions. The total
+        number of samples is set by nconf.
     nboot:
         Number of bootstrap samples for error estimation of the constant correction.
     size_study:
@@ -85,6 +91,8 @@ def crystal_thermodynamic_properties(
     }
     if n_threads is not None:
         kwargs["n_threads"] = n_threads
+    if v0_batch_size is not None:
+        kwargs["v0_batch_size"] = v0_batch_size
 
     ca.crystal_thermodynamic_properties(
         to_julia_vector(temperatures),

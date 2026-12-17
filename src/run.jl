@@ -26,6 +26,9 @@ Parameters:
 - `pot_cmds::Union{String, Vector{String}}`: The LAMMPS potential commands to calculate the potential energy. For example,
     `pot_cmds = pot_cmds = ["pair_style lj/cut 6.955", "pair_coeff * * 0.0032135 2.782", "pair_modify shift yes"]`
 - `nconf::Int = 100_000`: The number of configurations to sample for the constant correction.
+- `v0_batch_size` limits configurations per worker when evaluating V3 and V4
+  for V0. The default uses up to 128, with direct contractions for short runs.
+  Set it to 1 to force direct contractions. This leaves `nconf` unchanged.
 - `nboot::Int = 2500`: The number of bootstrap samples to use for error estimation of the constant correction.
 - `size_study:Bool = false`: Whether to calculate the constant correction as a function of the number of samples (log-spaced).
 - `harmonic_q_mesh::AbstractVector{<:Integer} = [30, 30, 30]`: The q-mesh to use for the harmonic contribution.
@@ -43,6 +46,7 @@ function crystal_thermodynamic_properties(
     pot_cmds::Union{String, Vector{String}};
     quantum::Bool = false,
     nconf::Int = 100_000,
+    v0_batch_size::Union{Nothing,Integer} = nothing,
     nboot::Int = 2500,
     size_study::Bool = false,
     harmonic_q_mesh::AbstractVector{<:Integer} = [30,30,30],
@@ -80,6 +84,7 @@ function crystal_thermodynamic_properties(
             ucposcar_path = ucposcar_path_T,
             ssposcar_path = ssposcar_path_T,
             n_threads = n_threads,
+            v0_batch_size = v0_batch_size,
             size_study = size_study,
             quantum = quantum,
             harmonic_q_mesh = harmonic_q_mesh,

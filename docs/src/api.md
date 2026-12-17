@@ -49,11 +49,26 @@ Calculate thermodynamic properties across a temperature range using the free ene
 |---------|---------|-------------|
 | `quantum` | `false` | Use quantum (`true`) or classical (`false`) statistics |
 | `nconf` | `100_000` | Configurations sampled for the 0th-order correction |
+| `v0_batch_size` | automatic | Maximum configurations per worker evaluated together for V3 and V4 during V0 sampling |
 | `nboot` | `2500` | Bootstrap samples for 0th-order standard error |
 | `size_study` | `false` | If enabled, write 0th-order correction vs. sample count |
 | `harmonic_q_mesh` | `[30, 30, 30]` | q-mesh for the harmonic contribution |
 | `free_energy_q_mesh` | `[25, 25, 25]` | q-mesh for 1st- and 2nd-order corrections |
 | `n_threads` | all Julia threads | Parallel thread count (be sure to set `JULIA_NUM_THREADS` / `PYTHON_JULIACALL_THREADS`) |
+
+### V0 batch size
+
+The batched LatticeDynamicsToolkit implementation uses up to 128 configurations
+per worker. It uses direct contractions when there are fewer than 128 samples
+in total or fewer than 32 samples per worker on average. Set `v0_batch_size=1`
+to force direct contractions, or use a larger positive integer to request
+batching even for short runs. The final batch can be smaller.
+
+For large supercells, try `v0_batch_size=64` to halve the displacement buffer
+relative to 128. The buffer uses about `24 × atoms in the supercell × batch size`
+bytes per worker. This setting leaves `nconf`, the number of LAMMPS evaluations,
+and the F1 and F2 calculations unchanged. Julia and Python accept the same keyword.
+LatticeDynamicsToolkit v0.1.4 predates batching and supports only the default call.
 
 ### Output files
 
