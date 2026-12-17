@@ -70,6 +70,15 @@ bytes per worker. This setting leaves `nconf`, the number of LAMMPS evaluations,
 and the F1 and F2 calculations unchanged. Julia and Python accept the same keyword.
 LatticeDynamicsToolkit v0.1.4 predates batching and supports only the default call.
 
+### Bootstrap uncertainties
+
+The V0 bootstrap uses up to `n_threads` workers for `nboot` resamples.
+Each resample draws whole configurations with replacement, keeping the
+energies and temperature derivatives paired. For a fixed input dataset and
+RNG state, each resample has its own seed and gives the same result regardless
+of worker scheduling. The new seed assignment changes the individual draws
+relative to the previous serial bootstrap. It leaves the point estimates unchanged.
+
 ### Output files
 
 For each property, the code writes `F_mean.txt`, `U_mean.txt`, `S_mean.txt`, and `Cv_mean.txt` with rows broken down into harmonic (`F0`, etc.), 0th-order offset, 1st-order, 2nd-order, and total. Only the 0th-order correction has an associated bootstrap standard error. HDF5 versions (`.h5`) are also written.

@@ -100,13 +100,13 @@ function estimate(
             ce,
             n_atoms,
             L,
-            use_hot
+            use_hot; n_threads
         )
 
     write_result && save.(res, Ref(outpath), Ref(ce.n_boot))
 
     # Compute some statistics to assess convergence with N
-    size_study && do_size_study(ce, outpath, V, V₂, V₃, V₄, V_ref, dV_ref_dT, T, n_atoms, use_hot)
+    size_study && do_size_study(ce, outpath, V, V₂, V₃, V₄, V_ref, dV_ref_dT, T, n_atoms, use_hot; n_threads)
 
     return res, ifc_kwargs.ifc2
 end
