@@ -36,7 +36,7 @@ To install into another environment or use Julia 1.10, add the toolkit explicitl
 
 ```julia
 using Pkg
-Pkg.add(; url = "https://github.com/ejmeitz/LatticeDynamicsToolkit.jl.git", rev = "f29835baf0b5abfd01fc9b6036183951afebcba7")
+Pkg.add(; url = "https://github.com/ejmeitz/LatticeDynamicsToolkit.jl.git", rev = "v0.1.4")
 Pkg.add(; url = "https://github.com/ejmeitz/CrystalCumulants.jl.git", rev = "v0.1.1")
 ```
 

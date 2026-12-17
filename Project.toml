@@ -27,7 +27,7 @@ Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
 CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
 
 [sources]
-LatticeDynamicsToolkit = {url = "https://github.com/ejmeitz/LatticeDynamicsToolkit.jl.git", rev = "f29835baf0b5abfd01fc9b6036183951afebcba7"}
+LatticeDynamicsToolkit = {url = "https://github.com/ejmeitz/LatticeDynamicsToolkit.jl.git", rev = "v0.1.4"}
 
 [compat]
 AtomsBase = "0.5.1"
