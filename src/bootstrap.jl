@@ -3,6 +3,63 @@ function calculate_cumulants(V, V₂, V₃, V₄, V_ref, dV_ref_dT, T, ce::Analy
     return constant_corrections(c0, T)
 end
 
+# In a resample, X is the V0 residual, Y is V_ref, and Z is dV_ref/dT.
+# Center within that resample. The second derivative uses the mixed central
+# moment E[(X - mean(X)) * (Y - mean(Y))^2] and the explicit Z covariance.
+function _resampled_corrections(rows, idxs, T)
+    n = length(idxs)
+    sx = sy = sz = 0.0
+    @inbounds @simd for i in eachindex(idxs)
+        x, y, z = rows[idxs[i]]
+        sx += x
+        sy += y
+        sz += z
+    end
+    mx, my, mz = sx / n, sy / n, sz / n
+    xy = xyy = xz = 0.0
+    @inbounds @simd for i in eachindex(idxs)
+        x, y, z = rows[idxs[i]]
+        dx, dy = x - mx, y - my
+        xy += dx * dy
+        xyy += dx * dy * dy
+        xz += dx * (z - mz)
+    end
+    scale = 1 / (kB * T^2)
+    dV = scale * (xy / n)
+    d2V = -2 * dV / T + scale^2 * (xyy / n) + scale * (xz / n)
+    return constant_corrections(CumulantData{0,Float64,Float64,Float64}(mx, dV, d2V), T)
+end
+
+function _bootstrap!(dest, data, T, ce, use_hot, n_threads, progress)
+    n_threads > 0 || throw(ArgumentError("n_threads must be positive"))
+    V, V₂, V₃, V₄, V_ref, dV_ref_dT = data
+    all(v -> length(v) == length(V), data) || throw(DimensionMismatch("Unpaired bootstrap inputs"))
+    rows = use_hot ? nothing : map(tuple, V₀_rv(ce, V, V₂, V₃, V₄), V_ref, dV_ref_dT)
+    # One seed per replicate keeps resamples independent of task scheduling.
+    seeds = rand(UInt64, ce.n_boot)
+    nt = min(Threads.nthreads(), n_threads, ce.n_boot)
+    ΔFs, ΔSs, ΔUs, ΔCᵥs = dest
+    progress_lock = ReentrantLock()
+    @sync for worker in 1:nt
+        Threads.@spawn begin
+            # Only this task writes its index buffer and its strided result slots.
+            idxs = Vector{Int}(undef, length(V))
+            for i in worker:nt:ce.n_boot
+                sample!(Xoshiro(seeds[i]), 1:length(V), idxs; replace=true)
+                result = if use_hot
+                    calculate_cumulants(map(v -> v[idxs], data)..., T, ce, true)
+                else
+                    _resampled_corrections(rows, idxs, T)
+                end
+                ΔFs[i], ΔSs[i], ΔUs[i], ΔCᵥs[i] = result
+                lock(progress_lock) do
+                    next!(progress)
+                end
+            end
+        end
+    end
+end
+
 # F0/S0/U0/Cv0 should be per atom
 function bootstrap_corrections(
         V, V₂, V₃, V₄, V_ref, dV_ref_dT, T,
@@ -10,7 +67,8 @@ function bootstrap_corrections(
         ac, # analytical corrections
         ce::AnalyticalEstimator, 
         Nat::Int, ::Type{L},
-        use_hot
+        use_hot;
+        n_threads::Integer = Threads.nthreads()
     ) where {L <: Limit}
 
     F_const, S_const, U_const, Cv_const = 
@@ -28,17 +86,12 @@ function bootstrap_corrections(
     Cᵥ_total_point = Cᵥ₀ + (Cv_const/kBNat) + ac.Cv3 + ac.Cv4
 
     # Estimate standard error by bootstrapping
-    is = zeros(Int, length(V))
     ΔFs = zeros(ce.n_boot); ΔSs = zeros(ce.n_boot)
     ΔUs = zeros(ce.n_boot); ΔCᵥs = zeros(ce.n_boot)
 
     p = Progress(ce.n_boot, "Bootstrapping Corrections")
-    for i in 1:ce.n_boot
-        sample!(1:length(V), is; replace = true)
-        ΔFs[i], ΔSs[i], ΔUs[i], ΔCᵥs[i] =
-             calculate_cumulants(V[is], V₂[is], V₃[is], V₄[is], V_ref[is], dV_ref_dT[is], T, ce, use_hot)
-        next!(p)
-    end
+    _bootstrap!((ΔFs, ΔSs, ΔUs, ΔCᵥs), (V, V₂, V₃, V₄, V_ref, dV_ref_dT),
+                T, ce, use_hot, n_threads, p)
     finish!(p)
 
     # Sampling error is only from the constant corrections
@@ -73,7 +126,8 @@ end
 
 # Potentially useful for gauging convergence of different approaches
 # Bootstrap estimates error on zeroth-order corrections (F, S, U, Cv) vs sample size
-function do_size_study(ce::AnalyticalEstimator, outpath, V, V₂, V₃, V₄, V_ref, dV_ref_dT, T, n_atoms, use_hot)
+function do_size_study(ce::AnalyticalEstimator, outpath, V, V₂, V₃, V₄, V_ref, dV_ref_dT, T, n_atoms, use_hot;
+                       n_threads::Integer = Threads.nthreads())
 
     min_samples = (length(V) < 500) ? 10 : 100
 
@@ -107,23 +161,9 @@ function do_size_study(ce::AnalyticalEstimator, outpath, V, V₂, V₃, V₄, V_
         F_point[i], S_point[i], U_point[i], Cv_point[i] = constant_corrections(c0, T)
 
         # Do bootstrap to estimate standard error
-        boot_idxs = zeros(Int, N)
-        for j in 1:ce.n_boot
-
-            sample!(1:N, boot_idxs; replace = true)
-
-            V_samples = V_sub[boot_idxs]
-            V₂_samples = V₂_sub[boot_idxs]
-            V₃_samples = V₃_sub[boot_idxs]
-            V₄_samples = V₄_sub[boot_idxs]
-            V_ref_samples = V_ref_sub[boot_idxs]
-            dV_ref_dT_samples = dV_ref_dT_sub[boot_idxs]
-
-            c0 = CumulantData(V_samples, V₂_samples, V₃_samples, V₄_samples, V_ref_samples, dV_ref_dT_samples, T, Val{0}(), ce, use_hot = use_hot)
-            Fs[i, j], Ss[i, j], Us[i, j], Cvs[i, j] = constant_corrections(c0, T)
-
-            next!(p)
-        end
+        dest = map(a -> view(a, i, :), (Fs, Ss, Us, Cvs))
+        _bootstrap!(dest, (V_sub, V₂_sub, V₃_sub, V₄_sub, V_ref_sub, dV_ref_dT_sub),
+                    T, ce, use_hot, n_threads, p)
     end
     finish!(p)
 

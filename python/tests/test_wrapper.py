@@ -14,6 +14,24 @@ def test_public_api_exports():
     assert hasattr(cumulant_analysis, "crystal_thermodynamic_properties")
 
 
+@pytest.mark.parametrize("width", [None, 1, 64])
+def test_v0_batch_size(width):
+    jl, ca = MagicMock(), MagicMock()
+    with patch.object(_julia, "get_jl", return_value=(jl, ca)), patch(
+        "cumulant_analysis.api.get_jl", return_value=(jl, ca)
+    ):
+        cumulant_analysis.crystal_thermodynamic_properties(
+            [80], "out", "uc", "sc", "fc2", "fc3", "fc4", "potential",
+            nconf=1000, v0_batch_size=width,
+        )
+    kwargs = ca.crystal_thermodynamic_properties.call_args.kwargs
+    assert kwargs["nconf"] == 1000
+    if width is None:
+        assert "v0_batch_size" not in kwargs
+    else:
+        assert kwargs["v0_batch_size"] == width
+
+
 def test_to_julia_path_string():
     assert _julia.to_julia_path("/tmp/out") == "/tmp/out"
 

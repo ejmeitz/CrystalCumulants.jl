@@ -8,6 +8,8 @@ using p7zip_jll: p7zip
 
 const FIXTURES = joinpath(@__DIR__, "fixtures")
 
+include("bootstrap.jl")
+
 # Extract only the selected temperature from the existing paper archives.
 function material_test(material, prefix, T, reference, potential; quantum=false, nconf=4)
     archive = joinpath(@__DIR__, "..", "paper", material * ".tar.gz")

@@ -8,6 +8,7 @@ function estimate(
         ucposcar_path::String = joinpath(outpath, "infile.ucposcar"),
         ssposcar_path::String = joinpath(outpath, "infile.ssposcar"),
         n_threads::Int = Threads.nthreads(),
+        v0_batch_size::Union{Nothing,Integer} = nothing,
         size_study::Bool = false,
         quantum::Bool = false,
         write_result::Bool = true,
@@ -17,6 +18,9 @@ function estimate(
     )
 
     T = Float64(T)
+    if !isnothing(v0_batch_size) && v0_batch_size < 1
+        throw(ArgumentError("v0_batch_size must be positive"))
+    end
     
     if !needs_true_V(ce)
         error("The provided SamplingCumulantEstimator, $(typeof(ce)), does not use the true potential energies V. You probably didnt meant to call this method.")
@@ -42,6 +46,8 @@ function estimate(
     ifc_kwargs = LatticeDynamicsToolkit.build_kwargs(ifcs...)
     
     make_calc = (sc) -> LAMMPSCalculator(sc, lammps_potential_cmds)
+    # Omit the keyword on default calls for compatibility with LDT v0.1.4.
+    sampling_kwargs = isnothing(v0_batch_size) ? (;) : (; v0_batch_size)
 
     @info "Calculating Harmonic Properties"
     F₀, S₀, U₀, Cᵥ₀ = Hartree_to_eV .* harmonic_properties(T, uc, ifc_kwargs.ifc2, harmonic_q_mesh, L;
@@ -53,6 +59,7 @@ function estimate(
         sc,
         make_calc;
         ifc_kwargs...,
+        sampling_kwargs...,
         n_threads = n_threads
     )
 
@@ -93,13 +100,13 @@ function estimate(
             ce,
             n_atoms,
             L,
-            use_hot
+            use_hot; n_threads
         )
 
     write_result && save.(res, Ref(outpath), Ref(ce.n_boot))
 
     # Compute some statistics to assess convergence with N
-    size_study && do_size_study(ce, outpath, V, V₂, V₃, V₄, V_ref, dV_ref_dT, T, n_atoms, use_hot)
+    size_study && do_size_study(ce, outpath, V, V₂, V₃, V₄, V_ref, dV_ref_dT, T, n_atoms, use_hot; n_threads)
 
     return res, ifc_kwargs.ifc2
 end
