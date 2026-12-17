@@ -25,9 +25,18 @@ CrystalCumulants.jl depends on [LatticeDynamicsToolkit.jl](https://github.com/ej
 
 **Requirements:** Julia 1.10+
 
+For a checkout of this repository on Julia 1.11 or newer, run the following
+from the repository root. Pkg reads the toolkit revision from `Project.toml`.
+
+```bash
+julia --project=. -e 'using Pkg; Pkg.instantiate()'
+```
+
+To install into another environment or use Julia 1.10, add the toolkit explicitly.
+
 ```julia
 using Pkg
-Pkg.add(; url = "https://github.com/ejmeitz/LatticeDynamicsToolkit.jl.git", rev = "v0.1.3")
+Pkg.add(; url = "https://github.com/ejmeitz/LatticeDynamicsToolkit.jl.git", rev = "v0.1.4")
 Pkg.add(; url = "https://github.com/ejmeitz/CrystalCumulants.jl.git", rev = "v0.1.1")
 ```
 
